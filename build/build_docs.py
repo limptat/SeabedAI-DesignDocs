@@ -382,7 +382,7 @@ readme = (DS / "README.md").read_text()
 rest = readme[readme.index("## "):]
 LEAD = "SeabedAI is ASH's Interpret product: AI interpretation of side-scan, sub-bottom and multibeam survey data, released only after specialists approve it, with evidence and confidence on every result."
 FACTS = [("Name", "SeabedAI"), ("Tagline", "Know what lies below"),
-         ("Look", "The seabed floor: rippled sand in fine lines fading into deep water, with light from the surface drifting slowly across it"),
+         ("Look", "The seabed floor: rippled sand in fine lines fading into deep water, light from the surface drifting slowly across it, and the sand now and then lifting over something hidden beneath it"),
          ("Line", "Seabed intelligence from every survey line"),
          ("Personality", "Observant, precise, calm, trustworthy, technical"),
          ("Modes", "Dark by default, with a light mode for bright rooms and printed charts")]

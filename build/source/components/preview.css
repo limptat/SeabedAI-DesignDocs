@@ -38,10 +38,10 @@
     --color-electric: #00CCFF;
     --color-aqua: #45D6C5;
     --color-ice: #E8F2F6;
-    --color-abyss: #04111A;
-    --color-trench: #0A1B26;
-    --color-hull: #112532;
-    --color-deep: #01080D;
+    --color-abyss: #030F18;
+    --color-trench: #071A27;
+    --color-hull: #0F2838;
+    --color-deep: #03253F;
     --color-ok: #4ADE80;
     --color-warn: #FBBF24;
     --color-alert: #F87171;
@@ -49,8 +49,8 @@
     --color-ok-mark: #4ADE80;
     --color-warn-mark: #FBBF24;
     --color-alert-mark: #F87171;
-    --color-on-mark: #04111A;
-    --color-mist: #8B9FAD;
+    --color-on-mark: #030F18;
+    --color-mist: #8CA3B3;
     --color-shade: #000;
     --animate-beacon: beacon 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
   }
@@ -344,13 +344,13 @@
     }
   }
   .bg-abyss\/85 {
-    background-color: color-mix(in srgb, #04111A 85%, transparent);
+    background-color: color-mix(in srgb, #030F18 85%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-abyss) 85%, transparent);
     }
   }
   .bg-hull\/95 {
-    background-color: color-mix(in srgb, #112532 95%, transparent);
+    background-color: color-mix(in srgb, #0F2838 95%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-hull) 95%, transparent);
     }
@@ -671,9 +671,9 @@
   [data-color-mode="dark"] {
     color-scheme: dark;
     --color-ice: #E8F2F6;
-    --color-abyss: #04111A;
-    --color-trench: #0A1B26;
-    --color-hull: #112532;
+    --color-abyss: #030F18;
+    --color-trench: #071A27;
+    --color-hull: #0F2838;
     --color-electric: #00CCFF;
     --color-aqua: #45D6C5;
     --color-ok: #4ADE80;
@@ -683,8 +683,8 @@
     --color-ok-mark: #4ADE80;
     --color-warn-mark: #FBBF24;
     --color-alert-mark: #F87171;
-    --color-on-mark: #04111A;
-    --color-mist: #8B9FAD;
+    --color-on-mark: #030F18;
+    --color-mist: #8CA3B3;
     --color-shade: #000;
     color: var(--color-ice);
   }
@@ -702,7 +702,7 @@
     }
   }
   dialog::backdrop {
-    background: rgb(4 17 26 / 0.72);
+    background: rgb(3 15 24 / 0.72);
     backdrop-filter: blur(4px);
   }
   [data-color-mode="light"] dialog::backdrop {
@@ -984,7 +984,7 @@
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-ice) 14.000000000000002%, transparent);
     }
-    background-color: color-mix(in srgb, #04111A 70%, transparent);
+    background-color: color-mix(in srgb, #030F18 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-abyss) 70%, transparent);
     }
@@ -1175,7 +1175,7 @@
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-ice) 8%, transparent);
     }
-    background-color: color-mix(in srgb, #04111A 60%, transparent);
+    background-color: color-mix(in srgb, #030F18 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-abyss) 60%, transparent);
     }
@@ -3018,6 +3018,7 @@
   --floor-wash: 0.08;
   --floor-snow: #E8F2F6;
   --floor-snow-alpha: 0.32;
+  --floor-form-alpha: 0.9;
 }
 [data-color-mode="light"] .floor-panel {
   --floor-line: #00338F;
@@ -3027,9 +3028,10 @@
   --floor-wash: 0.05;
   --floor-snow: #00338F;
   --floor-snow-alpha: 0.22;
+  --floor-form-alpha: 0.85;
 }
 .floor-sky {
-  background: radial-gradient(60% 40% at 55% -8%, rgb(0 204 255 / 0.10), transparent 70%), radial-gradient(80% 45% at 50% 30%, rgb(2 107 227 / 0.10), transparent 70%), radial-gradient(100% 60% at 30% 115%, rgb(0 51 143 / 0.40), transparent 70%);
+  background: radial-gradient(60% 40% at 55% -8%, rgb(0 204 255 / 0.14), transparent 70%), linear-gradient(to bottom, #0B4F79 0%, #073B60 38%, var(--color-deep) 78%);
 }
 [data-color-mode="light"] .floor-sky {
   background: radial-gradient(60% 40% at 55% -8%, rgb(255 255 255 / 0.9), transparent 70%), radial-gradient(80% 45% at 50% 30%, rgb(2 107 227 / 0.05), transparent 70%), radial-gradient(100% 60% at 30% 115%, rgb(0 51 143 / 0.08), transparent 70%);
@@ -3044,6 +3046,19 @@
 @media (prefers-reduced-motion: reduce) {
   .floor-lines, .floor-light {
     transition: none;
+  }
+}
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea {
+    font-size: 1rem;
+  }
+  .link, .toggle, .switch, .tap {
+    position: relative;
+  }
+  .link::before, .toggle::before, .switch::before, .tap::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -0.375rem;
   }
 }
 @property --tw-border-style {

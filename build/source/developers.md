@@ -44,10 +44,10 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-electric: #00CCFF;   /* Electric Cyan: focus, selection */
   --color-aqua: #45D6C5;       /* Aqua Teal: brand, never a status */
   --color-ice: #E8F2F6;        /* text; hairlines and tints at low opacity */
-  --color-abyss: #04111A;      /* page background */
-  --color-trench: #0A1B26;     /* panels, dialogs */
-  --color-hull: #112532;       /* menus, toasts, raised controls */
-  --color-deep: #01080D;       /* the deepest water: brand ground */
+  --color-abyss: #030F18;      /* page background */
+  --color-trench: #071A27;     /* panels, dialogs */
+  --color-hull: #0F2838;       /* menus, toasts, raised controls */
+  --color-deep: #03253F;       /* deep ocean: brand ground */
   --color-ok: #4ADE80;         /* done, valid, approved */
   --color-warn: #FBBF24;       /* needs attention, waiting */
   --color-alert: #F87171;      /* blocked, errors, destructive actions */
@@ -55,8 +55,8 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-ok-mark: #4ADE80;    /* solid mark: done */
   --color-warn-mark: #FBBF24;  /* solid mark: needs attention */
   --color-alert-mark: #F87171; /* solid mark: blocked */
-  --color-on-mark: #04111A;    /* icon on a solid mark */
-  --color-mist: #8B9FAD;       /* neutral metadata */
+  --color-on-mark: #030F18;    /* icon on a solid mark */
+  --color-mist: #8CA3B3;       /* neutral metadata */
   --color-shade: #000000;      /* shadow colour */
 }
 
@@ -91,9 +91,9 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
     --color-electric: #00CCFF;
     --color-aqua: #45D6C5;
     --color-ice: #E8F2F6;
-    --color-abyss: #04111A;
-    --color-trench: #0A1B26;
-    --color-hull: #112532;
+    --color-abyss: #030F18;
+    --color-trench: #071A27;
+    --color-hull: #0F2838;
     --color-ok: #4ADE80;
     --color-warn: #FBBF24;
     --color-alert: #F87171;
@@ -101,8 +101,8 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
     --color-ok-mark: #4ADE80;
     --color-warn-mark: #FBBF24;
     --color-alert-mark: #F87171;
-    --color-on-mark: #04111A;
-    --color-mist: #8B9FAD;
+    --color-on-mark: #030F18;
+    --color-mist: #8CA3B3;
     --color-shade: #000000;
     color: var(--color-ice);
   }
@@ -120,10 +120,10 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-electric: #00CCFF;   /* Electric Cyan: focus, selection */
   --color-aqua: #45D6C5;       /* Aqua Teal: brand, never a status */
   --color-ice: #E8F2F6;        /* text; hairlines and tints at low opacity */
-  --color-abyss: #04111A;      /* page background */
-  --color-trench: #0A1B26;     /* panels, dialogs */
-  --color-hull: #112532;       /* menus, toasts, raised controls */
-  --color-deep: #01080D;       /* the deepest water: brand ground */
+  --color-abyss: #030F18;      /* page background */
+  --color-trench: #071A27;     /* panels, dialogs */
+  --color-hull: #0F2838;       /* menus, toasts, raised controls */
+  --color-deep: #03253F;       /* deep ocean: brand ground */
   --color-ok: #4ADE80;         /* done, valid, approved */
   --color-warn: #FBBF24;       /* needs attention, waiting */
   --color-alert: #F87171;      /* blocked, errors, destructive actions */
@@ -131,8 +131,8 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-ok-mark: #4ADE80;    /* solid mark: done */
   --color-warn-mark: #FBBF24;  /* solid mark: needs attention */
   --color-alert-mark: #F87171; /* solid mark: blocked */
-  --color-on-mark: #04111A;    /* icon on a solid mark */
-  --color-mist: #8B9FAD;       /* neutral metadata */
+  --color-on-mark: #030F18;    /* icon on a solid mark */
+  --color-mist: #8CA3B3;       /* neutral metadata */
   --color-shade: #000000;      /* shadow colour */
   --shadow-panel: none;
   --shadow-tip: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
@@ -212,10 +212,10 @@ export const SEABEDAI_COLORS = {
     electric: '#00CCFF',
     aqua: '#45D6C5',
     ice: '#E8F2F6',
-    abyss: '#04111A',
-    trench: '#0A1B26',
-    hull: '#112532',
-    deep: '#01080D',
+    abyss: '#030F18',
+    trench: '#071A27',
+    hull: '#0F2838',
+    deep: '#03253F',
     ok: '#4ADE80',
     warn: '#FBBF24',
     alert: '#F87171',
@@ -223,8 +223,8 @@ export const SEABEDAI_COLORS = {
     'ok-mark': '#4ADE80',
     'warn-mark': '#FBBF24',
     'alert-mark': '#F87171',
-    'on-mark': '#04111A',
-    mist: '#8B9FAD',
+    'on-mark': '#030F18',
+    mist: '#8CA3B3',
     shade: '#000000',
   },
   light: {
@@ -236,7 +236,7 @@ export const SEABEDAI_COLORS = {
     abyss: '#EEF4F7',
     trench: '#FFFFFF',
     hull: '#FFFFFF',
-    deep: '#01080D',
+    deep: '#03253F',
     ok: '#15803D',
     warn: '#B45309',
     alert: '#C8323F',
@@ -269,10 +269,10 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "electric": { "$type": "color", "$value": "#00CCFF" },
       "aqua": { "$type": "color", "$value": "#45D6C5" },
       "ice": { "$type": "color", "$value": "#E8F2F6" },
-      "abyss": { "$type": "color", "$value": "#04111A" },
-      "trench": { "$type": "color", "$value": "#0A1B26" },
-      "hull": { "$type": "color", "$value": "#112532" },
-      "deep": { "$type": "color", "$value": "#01080D" },
+      "abyss": { "$type": "color", "$value": "#030F18" },
+      "trench": { "$type": "color", "$value": "#071A27" },
+      "hull": { "$type": "color", "$value": "#0F2838" },
+      "deep": { "$type": "color", "$value": "#03253F" },
       "ok": { "$type": "color", "$value": "#4ADE80" },
       "warn": { "$type": "color", "$value": "#FBBF24" },
       "alert": { "$type": "color", "$value": "#F87171" },
@@ -280,8 +280,8 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "ok-mark": { "$type": "color", "$value": "#4ADE80" },
       "warn-mark": { "$type": "color", "$value": "#FBBF24" },
       "alert-mark": { "$type": "color", "$value": "#F87171" },
-      "on-mark": { "$type": "color", "$value": "#04111A" },
-      "mist": { "$type": "color", "$value": "#8B9FAD" },
+      "on-mark": { "$type": "color", "$value": "#030F18" },
+      "mist": { "$type": "color", "$value": "#8CA3B3" },
       "shade": { "$type": "color", "$value": "#000000" }
     }
   },
@@ -295,7 +295,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "abyss": { "$type": "color", "$value": "#EEF4F7" },
       "trench": { "$type": "color", "$value": "#FFFFFF" },
       "hull": { "$type": "color", "$value": "#FFFFFF" },
-      "deep": { "$type": "color", "$value": "#01080D" },
+      "deep": { "$type": "color", "$value": "#03253F" },
       "ok": { "$type": "color", "$value": "#15803D" },
       "warn": { "$type": "color", "$value": "#B45309" },
       "alert": { "$type": "color", "$value": "#C8323F" },

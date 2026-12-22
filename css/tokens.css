@@ -8,10 +8,10 @@
   --color-electric: #00CCFF;   /* Electric Cyan: focus, selection */
   --color-aqua: #45D6C5;       /* Aqua Teal: brand, never a status */
   --color-ice: #E8F2F6;        /* text; hairlines and tints at low opacity */
-  --color-abyss: #04111A;      /* page background */
-  --color-trench: #0A1B26;     /* panels, dialogs */
-  --color-hull: #112532;       /* menus, toasts, raised controls */
-  --color-deep: #01080D;       /* the deepest water: brand ground */
+  --color-abyss: #030F18;      /* page background */
+  --color-trench: #071A27;     /* panels, dialogs */
+  --color-hull: #0F2838;       /* menus, toasts, raised controls */
+  --color-deep: #03253F;       /* deep ocean: brand ground */
   --color-ok: #4ADE80;         /* done, valid, approved */
   --color-warn: #FBBF24;       /* needs attention, waiting */
   --color-alert: #F87171;      /* blocked, errors, destructive actions */
@@ -19,8 +19,8 @@
   --color-ok-mark: #4ADE80;    /* solid mark: done */
   --color-warn-mark: #FBBF24;  /* solid mark: needs attention */
   --color-alert-mark: #F87171; /* solid mark: blocked */
-  --color-on-mark: #04111A;    /* icon on a solid mark */
-  --color-mist: #8B9FAD;       /* neutral metadata */
+  --color-on-mark: #030F18;    /* icon on a solid mark */
+  --color-mist: #8CA3B3;       /* neutral metadata */
   --color-shade: #000000;      /* shadow colour */
   --shadow-panel: none;
   --shadow-tip: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
