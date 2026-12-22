@@ -106,7 +106,7 @@ TYPE_GROUPS = [
            "Login hero headline only, at font-stretch 125%, in two lines. Fluid in the app: clamp(2.2275rem, 4.6656vw, 4.05rem); 4.05rem is its largest size.", ls="-0.025em"),
         st("type-page-title", "2rem", 1.25, 600, "No surveys yet",
            "The one headline of a page or empty state, at font-stretch 112%.", ls="-0.01em"),
-        st("type-brand-title", "1.8rem", 1.25, 600, "SeabedAI Platform",
+        st("type-brand-title", "1.8rem", 1.25, 600, "SeabedAI",
            "Product name at the top of the login entry panel, at font-stretch 112%.", ls="-0.01em"),
     ]},
     {"name": "Headings", "family": "sans", "styles": [
