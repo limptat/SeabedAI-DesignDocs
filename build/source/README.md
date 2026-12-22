@@ -1,0 +1,84 @@
+SeabedAI is the *Interpret* product in the ASH portfolio, between AIROV (*Acquire*) and Smart GeoRisk (*Decide*): **seabed intelligence from every survey line**. It ingests raw survey data (side-scan sonar, boomer and sub-bottom profiles, multibeam bathymetry, GNSS positioning and ROV video), runs model-assisted interpretation, and releases only what specialists approve, with evidence and confidence on every result. Six modules: Geophysics, Hydrography, Positioning, Live, DataHub and ROC. The demo seats are one for each working module: the geophysicist, the hydrographic surveyor, the positioning surveyor and the data manager. Tagline: **Know what lies below**. The visual direction is *the seabed floor*: the solid ground at the bottom of the sea, rippled sand in fine lines fading into deep water, with light from the surface drifting slowly across it. Personality: observant, precise, calm, trustworthy, technical. The product is dark by default, with a light mode for bright rooms and printed charts. Write the name as one word, with *AI* in capitals: **SeabedAI**. Never split it (*Seabed AI*) or shorten it. SeabedAI is an ASH product and shares its component classes and token roles with AIROV and Smart GeoRisk. The description comes from the ASH Product Portfolio (December 2026); the four seats are to confirm against SeabedAI's role guides.
+
+Developers: the **For developers** section has every token as copy-ready Tailwind, CSS, TypeScript and DTCG JSON.
+
+## Colour
+
+- Dark mode is the default and the brand's home. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`; never write a separate light colour into a component.
+- Token names describe a **role**, not a hue: `color-ice` is the text colour (near-white in dark mode, deep-water navy in light), `color-abyss` is the page (deep water in dark, a pale sea mist in light).
+- Grounds, from back to front: `color-abyss` page → `color-trench` panels and dialogs → `color-hull` menus, toasts and raised controls. `color-deep`, the deepest water, is for large brand moments only (the login brand panel).
+- Text is `color-ice`. Secondary text is `color-ice` at reduced opacity: 70% for supporting lines, 60–65% for paragraphs, 50–55% for metadata. In light mode, use 72% or more for anything under 24px so it stays at least 4.5:1.
+- Hairlines and tints are `color-ice` at low opacity, never a grey: 7% panel borders, 8–10% control borders, 14% field borders; 3–6% fills on quiet buttons, 10% when pressed.
+- One primary action per view, in `color-sea` with a white label.
+- `color-electric` is for focus, selection, signal and **AI on the seabed**: detection boxes and their labels, and traced lines (a pipeline). On the login floor it is the light glinting on the ripple crests.
+- **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours (Signature Blue, Sea Blue, Electric Cyan, Aqua Teal) never show a status.
+- Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
+- **AI confidence is written, not coloured.** A detection says its confidence as a number (*Boulder 92%*); below 75% its box is dashed and it says *Possible* (*Possible debris 68%*). Confidence never borrows a status colour: a low-confidence target is not an error.
+- SeabedAI has no domain colour scale yet. When the workspace needs one (target classes, a depth ramp for bathymetry, sediment classes), it gets its own tokens, kept apart from the status colours, and every colour comes with its word.
+- Status pills put the status colour on a 10% tint of itself with a 30% border (`.pill-live`, `.pill-warn`, `.pill-alert`, `.pill-info`).
+- `color-signature` (ASH Signature Blue) carries the brand in large moments, such as the depth rising behind the login's seabed floor. It is too dark for text in dark mode.
+- Live dots in light mode are `color-ok-mark` (`#16A34A`), a brighter green than text-safe `color-ok`: they are marks, not text (3.30:1 on white).
+- People's names are `color-signature` by day (11.2:1 on white), wherever they appear; at night they keep the text colour.
+- Tables never alternate row colours: rows are split by a hairline, and only hover and the selected row get a tint.
+
+## Type
+
+- Two families, the same as AIROV and Smart GeoRisk: **Archivo** (`--font-sans`) for everything, **JetBrains Mono** (`--font-mono`) for machine values: IDs, keys, file names (*SSS_L07.xtf*), survey lines (*Line 7*), detection labels (*Boulder 92%*), coordinates and measurements. Both are variable fonts in `fonts/`.
+- Archivo's width axis gives headlines their presence: set `type-display` at `font-stretch: 125%`, `type-page-title` and `type-brand-title` at 112%. Everything else stays at 100%.
+- Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
+- Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
+- UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. Paragraphs of explanation take line height 1.625.
+- A note (information that isn't an action: who does something when it isn't you, when something becomes available, a short hint) starts with **Note:** and stays in the caption size and colour (`.note`; the word *Note:* in `.note-label`, medium weight).
+- Mono values are never truncated silently: wrap keys with `break-all` or truncate with a copy button next to them.
+
+## Space, size and shape
+
+- Everything sits on a 4px grid (the `space-*` tokens are Tailwind's steps).
+- Controls share fixed heights: `size-control` 40px for buttons, fields, value boxes and tabs; `size-control-sm` 32px in dense toolbars; `size-control-lg` 48px for the one main action of a form or an empty state, and the login fields. The app header is `size-header`, 64px.
+- Panels pad `space-5`; dialogs `space-6`. Pages use a `space-4` gutter on phones and `space-6` from 1024px.
+- Corners grow with the size of the surface: `radius-md` small controls, tooltips and detection labels, `radius-lg` buttons and fields, `radius-xl` menus and toasts, `radius-2xl` panels and dialogs, `radius-full` pills, toggles, avatars and dots.
+- The layout works from 360px wide. Mosaic and chart views are built for large screens.
+
+## Surfaces and elevation
+
+- In dark mode, depth comes from the three grounds and hairlines, not shadows. Panels have a 7% `color-ice` border and no shadow.
+- Only floating layers cast shadows: `shadow-tip`, `shadow-menu`, `shadow-toast`, `shadow-dialog`. In light mode panels get the faint `shadow-panel`.
+- Labels and legends on a mosaic are floating layers: the deepest ground at 80% (white at 86% by day), `radius-md`, text in the signal colour.
+- Dialogs dim the page with `color-abyss` at 72% and a 4px blur (light mode: deep-water navy at 32%).
+- Toasts and the sticky header are slightly translucent (`color-hull` at 95%, `color-abyss` at 85%) with a backdrop blur.
+
+## States
+
+- **Focus**: every interactive element shows a solid 2px `color-electric` outline with a 2px offset on keyboard focus (`:focus-visible`). Fields show focus with a `color-electric` border and a 4px ring at 15%.
+- **Hover**: raise the fill or text one step (`color-ice` 6% → 10% fill; 60% → 100% text). Primary buttons go to `#0A78F2` on hover and `#0560C9` when pressed.
+- **Current / selected**: full-strength text plus a 2px underline, `color-electric` in dark mode and `color-sea` in light (`.nav-link`, `.tab`). A selected card (a demo seat) gets a `color-electric` border and a Sea Blue tint.
+- **Disabled**: a primary button you can't use yet turns neutral, so the eye goes to what you can do; other controls go to 50% opacity with a not-allowed cursor. A disabled button shows no tooltip. A busy button (`aria-busy="true"`, *Signing in…*) keeps its colour and shows a spinner.
+- **Invalid**: `color-alert` border and ring, with the message in words below the field. A wrong password shows one message above the form and clears the password.
+- **On / off**: `.toggle` turns `color-ok` with the knob on the right.
+- **AI proposes, specialists approve**: a candidate AI has picked and no one has checked says so in words, in `color-electric` (*Suggested: boulder, 1.4 m*); an approved one gets a `color-ok` tick and who approved it (*Approved by the geophysicist*). Only approved results are released.
+
+## The seabed floor
+
+- The login page's brand panel is the solid ground at the bottom of the sea, seen from just above it: sand ripples in fine lines, in perspective, following the gentle rise and fall of the ground and fading into deep water. It is SeabedAI's brand moment; don't reuse it as a background inside the app.
+- It is subtle, like the AIROV and Smart GeoRisk panels. Light from the surface drifts slowly over the floor as caustics, and the ripple crests glint where it crosses them; a few flakes of marine snow sink through the water. Nothing hurries, nothing flashes, and there are no labels or data on it: it sits behind the headline.
+- Its colours are the `--floor-*` values in the stylesheet: the ripple lines in `color-ice` at night and Signature Blue by day, both faint; the glint in Electric Cyan at night and Sea Blue by day. The floor is the same on every visit.
+- With reduced motion it is drawn once, with the light where it falls, and stays still.
+- For documents and slides, use `cover-dark.jpg` or `cover-light.jpg`: the floor, still.
+
+## Logo
+
+- Use the files on this page; never redraw or recolour them yourself. On white and light grounds use the colour logo `seabedai-logo` (the symbol and *Seabed* in Electric Cyan, the larger wave and *AI* in Sea Blue); on Signature Blue and dark grounds the reversed one, `seabedai-logo-reversed` (the larger wave and *AI* in near-white).
+- Use the one-colour logos only where colour isn't possible: `seabedai-logo-black` on light grounds, `seabedai-logo-white` on dark grounds and photos.
+- For app icons, profile pictures and avatars, use the `seabedai-icon` files: the symbol alone on a transparent square, in colour, reversed, black or white. Don't add a circle or rounded corners; the app store, the OS or the avatar slot applies its own shape.
+- Every file comes as SVG (for screens and code) and PNG (for documents, slides and places that don't take SVG).
+- The logo is a one-line wordmark, so it is wide and short: 40px tall on the login page (32px on phones). Where the full logo won't fit, show the symbol alone (`seabedai-symbol-reversed.svg` dark, `seabedai-symbol.svg` light).
+- Swap logos with the mode by placing both and toggling with `.logo-for-dark` / `.logo-for-light`.
+- `favicon.svg` is the colour symbol on a transparent square, for browser tabs.
+
+## Iconography
+
+- Line icons on a 24px grid, 2px stroke, round caps and joins, no fill, drawn inline as SVG with `stroke="currentColor"` so they take the text colour. They come from Lucide (lucide.dev, ISC License): take any new icon from Lucide, so it matches.
+- Default size 16px (`size-4`) beside 13–14px text, 18–20px in large buttons. A confirmation tick uses a 2.5px stroke.
+- A solid glyph only where a shape must read at a glance: the play triangle in "Run detection".
+- Icon-only buttons always have an `aria-label` and a tooltip with the same words (`data-tip`).
+- The four seats have their own icons: scan-search (geophysicist), waves (hydrographic surveyor), crosshair (positioning surveyor) and database (data manager).
