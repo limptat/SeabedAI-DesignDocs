@@ -28,3 +28,7 @@ A 6px bar that fills to show how far something has got: survey data coming in, a
 ## The consumer provides
 
 The width of the inner `span` (0–100%), `aria-valuenow` kept in step, and an accessible name. Put the number or state in text beside the bar too, such as *Ingesting · 64%*: the bar alone isn't enough. The fill eases to its new width over 700ms (none with reduced motion).
+
+## On the dashboard
+
+In the **Processing progress** card the bars sit in a `.bars` list, 4px tall. The one that is running takes `is-busy`: 6px, in `color-info`, with its name in semibold. Finished ones step back.

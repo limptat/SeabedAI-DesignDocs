@@ -6,14 +6,17 @@ This file is for Claude and other AI coding tools: everything in SeabedAI Design
 
 ## Rules for building SeabedAI screens
 
-- Build screens from SeabedAI's component classes: `.btn`, `[data-tip]`, `.toast`, `.panel`, `.tab`, `.nav-link`, `.field`, `.pill`, `.dialog`, `.mode-switch`, `.user-chip`, `.menu`, `.toggle`, `.value-box`, `.switch`, `.progress`, `.range`. Use the markup each component gives, add its variant class where it has them (for example `btn-primary`), and don't restyle the classes or rebuild them from utilities.
+- Build screens from SeabedAI's component classes: `.btn`, `[data-tip]`, `.toast`, `.panel`, `.tab`, `.nav-link`, `.field`, `.pill`, `.dialog`, `.mode-switch`, `.user-chip`, `.menu`, `.toggle`, `.value-box`, `.switch`, `.progress`, `.range`, `.card`, `.segmented`, `.conf`, `.project-chip`, `.proc`, `.entry`, `.map-tools`, `.readings`. Use the markup each component gives, add its variant class where it has them (for example `btn-primary`), and don't restyle the classes or rebuild them from utilities.
 - Take every colour from the SeabedAI tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
 - Spacing, sizes and corners use Tailwind's standard scale on a 4px grid, as the tokens list. Controls are 40px tall (`h-10`), 32px in dense toolbars, 48px only for the one main action of an empty state.
 - Archivo (`font-sans`) for everything you read; JetBrains Mono (`font-mono`) for machine values: IDs, keys, file names, survey lines, detection labels, coordinates, measurements, counters.
-- Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as a sonar viewer.
+- Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet, and put `data-own-mode` on `<html>` (`data-own-mode="dark"` on the login page, which always opens in dark). Put `data-color-mode="dark"` on an area that must stay dark, such as a sonar viewer.
 - State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
 - One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
-- Status uses only the system colours (`ok`, `warn`, `alert`, `info`), always with its word. Brand colours never show a status. AI results are Electric Cyan and say their confidence in words (*Boulder 92%*); below 75% they say *Possible* and their box is dashed. Never colour alone.
+- Status uses only the system colours (`ok`, `warn`, `alert`, `info`), always with its word. Brand colours never show a status. AI results are Electric Cyan and say their confidence in words (*Boulder 92%*); below 75% they say *Possible* and are dashed. On a map, contacts take their colour from one blue scale (`--map-conf-lo`, `--map-conf-mid`, `--map-conf-hi`), never yellow to red. Never colour alone.
+- A view of the survey is a card (`card`): its header (`card-head`), what it shows (`card-body`), and a strip with the facts about it (`card-foot`). Don't lay facts over the data. Text on it comes in three inks: `text-ice` semibold for titles, figures and what needs a person, `text-foam` medium for names and controls, `text-mist` for labels, units and times.
+- An empty card says what will be there and gives the one thing to do about it (`card-empty`). Only the card with the next step has the primary button (`is-lead`).
+- What is running is `info` and leads; what is done keeps a small `ok` tick and the word *Done*.
 - Icon-only buttons need an `aria-label` and a `data-tip` tooltip with the same words. Keep the visible focus outline on everything interactive.
 - Icons come from Lucide (lucide.dev, ISC License): inline SVG line icons on a 24px grid, 2px stroke, `stroke="currentColor"`. Take any new icon from Lucide, so it matches.
 - Write the product name as one word, with AI in capitals: SeabedAI. Never split it (“Seabed AI”) or shorten it.
@@ -41,25 +44,27 @@ This file is for Claude and other AI coding tools: everything in SeabedAI Design
 - Dark mode is the default and the brand's home. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`; never write a separate light colour into a component.
 - Token names describe a **role**, not a hue: `color-ice` is the text colour (near-white in dark mode, deep-water navy in light), `color-abyss` is the page (deep water in dark, a pale sea mist in light).
 - Grounds, from back to front: `color-abyss` page → `color-trench` panels and dialogs → `color-hull` menus, toasts and raised controls. The dark grounds are one deep-ocean blue in steps down almost to black. `color-deep`, the lightest of them, is for large brand moments only (the login brand panel).
-- Text is `color-ice`. Secondary text is `color-ice` at reduced opacity: 70% for supporting lines, 60–65% for paragraphs, 50–55% for metadata. In light mode, use 72% or more for anything under 24px so it stays at least 4.5:1.
+- **On the dashboard, text comes in three inks, not in shades of one grey.** `color-ice` is what you read first (the project, card titles, figures, and what needs you), `color-foam` is second (names, controls, results) and `color-mist` last (labels, units, times, tags). See *The dashboard*.
+- Elsewhere (the login page, dialogs, menus) text is `color-ice`, and secondary text is `color-ice` at reduced opacity: 70% for supporting lines, 60–65% for paragraphs, 50–55% for metadata. In light mode, use 72% or more for anything under 24px so it stays at least 4.5:1.
 - Hairlines and tints are `color-ice` at low opacity, never a grey: 7% panel borders, 8–10% control borders, 14% field borders; 3–6% fills on quiet buttons, 10% when pressed.
 - One primary action per view, in `color-sea` with a white label.
 - `color-electric` is for focus, selection, signal and **AI on the seabed**: detection boxes and their labels, and traced lines (a pipeline). On the login floor it is the light glinting on the ripple crests, and the light on what rises from it.
 - **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours (Signature Blue, Sea Blue, Electric Cyan, Aqua Teal) never show a status.
 - Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
-- **AI confidence is written, not coloured.** A detection says its confidence as a number (*Boulder 92%*); below 75% its box is dashed and it says *Possible* (*Possible debris 68%*). Confidence never borrows a status colour: a low-confidence target is not an error.
-- SeabedAI has no domain colour scale yet. When the workspace needs one (target classes, a depth ramp for bathymetry, sediment classes), it gets its own tokens, kept apart from the status colours, and every colour comes with its word.
+- **AI confidence is always written, and has one scale of its own.** A detection says its confidence as a number (*Boulder 92%*); below 75% it is dashed and says *Possible* (*Possible debris 68%*). On a map, contacts are also coloured by confidence on one blue scale, faint to bright by night and light to deep by day (`--map-conf-lo`, `--map-conf-mid`, `--map-conf-hi`). Never yellow to red, and never a status colour: that reads as a warning, and a low-confidence target is not an error.
+- **A map is a chart, not a satellite picture.** Shoal water is tinted, land is flat and quiet, and only the survey is bright. The colours are the `--map-*` values in the stylesheet, with their own set for each mode. When the maps need another scale (target classes, sediment classes), it gets its own values there, kept apart from the status colours, and every colour comes with its word.
 - Status pills put the status colour on a 10% tint of itself with a 30% border (`.pill-live`, `.pill-warn`, `.pill-alert`, `.pill-info`).
 - `color-signature` (ASH Signature Blue) carries the brand in large moments, such as covers and slides, and draws the ripple lines on the login's seabed floor by day. It is too dark for text in dark mode.
 - Live dots in light mode are `color-ok-mark` (`#16A34A`), a brighter green than text-safe `color-ok`: they are marks, not text (3.30:1 on white).
 - People's names are `color-signature` by day (11.2:1 on white), wherever they appear; at night they keep the text colour.
+- On the dashboard, colour is kept for meaning: blue is the brand (the card icons), selected or clickable, indigo is running, amber is *check this*, green is a small *done*.
 - Tables never alternate row colours: rows are split by a hairline, and only hover and the selected row get a tint.
 
 ### Type
 
 - Two families, the same as AIROV and Smart GeoRisk: **Archivo** (`--font-sans`) for everything, **JetBrains Mono** (`--font-mono`) for machine values: IDs, keys, file names (*SSS_L07.xtf*), survey lines (*Line 7*), detection labels (*Boulder 92%*), coordinates and measurements. Both are variable fonts in `fonts/`.
-- Archivo's width axis gives headlines their presence: set `type-display` at `font-stretch: 125%`, `type-page-title` and `type-brand-title` at 112%. Everything else stays at 100%.
-- Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
+- Archivo's width axis gives headlines their presence: set `type-display` at `font-stretch: 125%`, and `type-page-title`, `type-brand-title` and the large figures (`type-figure`, `type-figure-word`) at 112%. Everything else stays at 100%.
+- Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings, 650 for card titles and the project's name, 700 for the one large figure on a card.
 - Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
 - UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. Paragraphs of explanation take line height 1.625.
 - A note (information that isn't an action: who does something when it isn't you, when something becomes available, a short hint) starts with **Note:** and stays in the caption size and colour (`.note`; the word *Note:* in `.note-label`, medium weight).
@@ -71,13 +76,13 @@ This file is for Claude and other AI coding tools: everything in SeabedAI Design
 - Controls share fixed heights: `size-control` 40px for buttons, fields, value boxes and tabs; `size-control-sm` 32px in dense toolbars; `size-control-lg` 48px for the one main action of a form or an empty state, and the login fields. The app header is `size-header`, 64px.
 - Panels pad `space-5`; dialogs `space-6`. Pages use a `space-4` gutter on phones and `space-6` from 1024px.
 - Corners grow with the size of the surface: `radius-md` small controls, tooltips and detection labels, `radius-lg` buttons and fields, `radius-xl` menus and toasts, `radius-2xl` panels and dialogs, `radius-full` pills, toggles, avatars and dots.
-- The layout works from 360px wide. Mosaic and chart views are built for large screens.
+- The layout works from 320px wide. The dashboard is built for large screens: its board fills the window from 1130px, goes two and three cards abreast from 680px, and is one column on a phone.
 
 ### Surfaces and elevation
 
 - In dark mode, depth comes from the three grounds and hairlines, not shadows. Panels have a 7% `color-ice` border and no shadow.
 - Only floating layers cast shadows: `shadow-tip`, `shadow-menu`, `shadow-toast`, `shadow-dialog`. In light mode panels get the faint `shadow-panel`.
-- Labels and legends on a mosaic are floating layers: the deepest ground at 80% (white at 86% by day), `radius-md`, text in the signal colour.
+- Labels, legends and tools on a map or a profile are floating layers: `--map-ground`, the deepest ground at 80% (white at 88% by day), with labels in the signal colour.
 - Dialogs dim the page with `color-abyss` at 72% and a 4px blur (light mode: deep-water navy at 32%).
 - Toasts and the sticky header are slightly translucent (`color-hull` at 95%, `color-abyss` at 85%) with a backdrop blur.
 
@@ -88,8 +93,24 @@ This file is for Claude and other AI coding tools: everything in SeabedAI Design
 - **Current / selected**: full-strength text plus a 2px underline, `color-electric` in dark mode and `color-sea` in light (`.nav-link`, `.tab`). A selected card (a demo seat) gets a `color-electric` border and a Sea Blue tint.
 - **Disabled**: a primary button you can't use yet turns neutral, so the eye goes to what you can do; other controls go to 50% opacity with a not-allowed cursor. A disabled button shows no tooltip. A busy button (`aria-busy="true"`, *Signing in…*) keeps its colour and shows a spinner.
 - **Invalid**: `color-alert` border and ring, with the message in words below the field. A wrong password shows one message above the form and clears the password.
-- **On / off**: `.toggle` turns `color-ok` with the knob on the right.
+- **On / off**: `.toggle` turns `color-ok` with the knob on the right. The chosen side of a `.segmented` control is `color-sea` with a white label.
+- **Running**: `color-info`, a live dot and the percentage in words. What is running leads, in semibold; what is done keeps a small tick and the word *Done*, in `color-ok`.
+- **Empty**: says what will be here and gives the one thing to do about it. Only the card with the next step has a primary button.
+- **Dragging**: the card lifts, with a `color-electric` border and a deep shadow; a dashed outline shows where it will land.
 - **AI proposes, specialists approve**: a candidate AI has picked and no one has checked says so in words, in `color-electric` (*Suggested: boulder, 1.4 m*); an approved one gets a `color-ok` tick and who approved it (*Approved by the geophysicist*). Only approved results are released.
+
+### The dashboard
+
+- **One bar, one board.** The project is the title of the page. There is no navigation, because there is nowhere else to go. The bar has the project and its status, which layers the maps show, the *Cards* menu, the layout lock, the colour mode and the account.
+- **Nine cards**: vessel position, side-scan mosaic, sub-bottom profiler, magnetometer, positioning quality, processing progress, processes, AI QC log and layers (hidden at first). Each is built the same way: its header, what it shows, and a strip with the facts about it. Nothing covers the data that can sit beside it.
+- **The top row is what is happening on the seabed**, with the mosaic the widest. The row under it is how the survey is going. The log runs down the side.
+- **Three inks, three weights.** `color-ice`, semibold: the project, card titles, figures, and what needs you (alerts, the running process). `color-foam`, medium: names, controls, results. `color-mist`, regular: labels, units, times and tags.
+- **Colour is kept for meaning.** Blue is the brand (the card icons), selected or clickable, indigo is running, amber is *check this*, green is a small *done*. Finished work steps back, so the one still running leads.
+- **The board has no gaps**: 24 columns by 12 rows that fill the window, 12px apart. Cards swap when dropped on each other, share the edge between them when resized, and close up when one is hidden. The lock keeps everything where it is.
+- **Empty cards** say what will be there and give the one thing to do about it, over a faint sketch of what is coming. Before there is a project, **New project** is the only primary button.
+- **The maps share a pointer.** Point at the profile or at any map, and the same spot is marked on the others.
+- **AI's part is marked.** Contacts under 75% are dashed and say *Possible*, horizons carry their confidence, what AI found has the spark in the log, and what it doubts has the amber triangle.
+- With reduced motion the maps jump instead of flying, layers appear at once, and cards move without gliding.
 
 ### The seabed floor
 
@@ -117,6 +138,7 @@ This file is for Claude and other AI coding tools: everything in SeabedAI Design
 - Default size 16px (`size-4`) beside 13–14px text, 18–20px in large buttons. A confirmation tick uses a 2.5px stroke.
 - A solid glyph only where a shape must read at a glance: the play triangle in "Run detection".
 - Icon-only buttons always have an `aria-label` and a tooltip with the same words (`data-tip`).
+- On the dashboard, AI's spark (sparkles) marks what AI found and the triangle (triangle-alert) what it wants a person to check. A card's own icon, in its header and in the *Cards* menu, is in the brand colour: `color-electric`, by day `color-sea`.
 - The four seats have their own icons: scan-search (geophysicist), waves (hydrographic surveyor), crosshair (positioning surveyor) and database (data manager).
 
 ## Tokens
@@ -128,23 +150,24 @@ Dark is the default mode. Names match the Tailwind v4 theme in `tailwind/styles.
 | Token | Dark | Light | Tailwind | Use |
 | --- | --- | --- | --- | --- |
 | `--color-signature` | #00338F | #00338F | `bg-signature text-signature border-signature` | ASH Signature Blue, shared with AIROV and Smart GeoRisk: large brand moments, the ripple lines on the login's seabed floor by day, and in light mode people's names and large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.5:1 on `color-trench`). |
-| `--color-sea` | #026BE3 | #026BE3 | `bg-sea text-sea border-sea` | Sea Blue, *AI* in the SeabedAI wordmark. Fills of primary buttons (white label, 4.98:1), avatars, selected seats and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the light glinting on the login's seabed floor by day. Not text in dark mode (3.5:1). |
-| `--color-electric` | #00CCFF | #0079A8 | `bg-electric text-electric border-electric` | Electric Cyan, *Seabed* in the wordmark. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and AI on the seabed: the light glinting on the login floor and on what rises from it, detection boxes and their labels, the traced pipeline. As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.40:1, so use it there only at 24px or larger. |
+| `--color-sea` | #026BE3 | #026BE3 | `bg-sea text-sea border-sea` | Sea Blue, *AI* in the SeabedAI wordmark. Fills of primary buttons (white label, 4.98:1), the chosen side of `.segmented`, avatars, selected seats and, on the login page, the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the light glinting on the login's seabed floor by day. Not text in dark mode (3.5:1). |
+| `--color-electric` | #00CCFF | #0079A8 | `bg-electric text-electric border-electric` | Electric Cyan, *Seabed* in the wordmark. Focus outline on every control, selection, the current-page underline in dark mode, signal text, the icons of the dashboard's cards, and AI on the seabed: the light glinting on the login floor and on what rises from it, detection boxes and their labels, the traced pipeline. As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.40:1, so use it there only at 24px or larger. |
 | `--color-aqua` | #45D6C5 | #00857A | `bg-aqua text-aqua border-aqua` | Aqua Teal, an ASH brand colour shared with AIROV and Smart GeoRisk. A brand colour only: never a status. Done, approved and healthy are `color-ok`. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light); in light mode it misses 4.5:1 on `color-abyss` (4.08), so keep it off the page ground there. |
 | `--color-ice` | #E8F2F6 | #0A1A25 | `bg-ice text-ice border-ice` | Near-white in dark mode, deep-water navy in light: the text and icon colour on `color-abyss`, `color-trench` and `color-hull` (≥13.3:1 in both modes). At low opacity it draws every hairline (7–15%) and tint (3–10%). Secondary text is this at 55–80%. |
+| `--color-foam` | #B4C8D4 | #33495A | `bg-foam text-foam border-foam` | Second ink, a step under `color-ice`: names, controls and running text on the dashboard. A solid colour, so it reads the same on every ground (≥8.8:1 dark, ≥8.4:1 light). The third ink is `color-mist`. |
+| `--color-mist` | #8CA3B3 | #566A7A | `bg-mist text-mist border-mist` | Third ink: labels, units, times and tags. Neutral metadata everywhere. Text reads on every surface in both modes (≥5.0:1). |
 | `--color-abyss` | #030F18 | #EEF4F7 | `bg-abyss text-abyss border-abyss` | Page background: deep ocean, almost black (a pale sea mist in light mode). Also the text colour on light fills: tooltips (on `color-ice`) and the switched-on toggle. |
-| `--color-trench` | #071A27 | #FFFFFF | `bg-trench text-trench border-trench` | Panels, dialogs and cards (`.panel`, `.dialog`), and the entry panel on the login page, where it sits beside the lighter deep-ocean blue of the brand panel (`color-deep`). |
+| `--color-trench` | #071A27 | #FFFFFF | `bg-trench text-trench border-trench` | Panels, dialogs and the dashboard's cards (`.panel`, `.dialog`, `.card`), and the entry panel on the login page, where it sits beside the lighter deep-ocean blue of the brand panel (`color-deep`). |
 | `--color-hull` | #0F2838 | #FFFFFF | `bg-hull text-hull border-hull` | Raised layers: menus, toasts, raised controls. |
 | `--color-deep` | #03253F | #03253F | `bg-deep text-deep border-deep` | Deep ocean, the same in both modes: large brand grounds, such as the login brand panel in dark mode, where it rises to `#0B4F79` under the light from the surface (in light mode the panel stays on `color-abyss`). On it, dark-mode text reads strongly: `color-ice` 13.7:1, Electric Cyan 8.2:1, `color-mist` 5.9:1. On the lighter blue at the top, Electric Cyan is 4.6:1: fine for the logo. Sea Blue is for fills, not text (3.14:1). Not an app surface: pages, panels and controls stay on `color-abyss`, `color-trench` and `color-hull`. |
 | `--color-ok` | #4ADE80 | #15803D | `bg-ok text-ok border-ok` | Green: done, valid, approved, live. `.pill-live`, `.callout-ok`, the switched-on `.toggle` (80% fill at night, solid by day), the success toast's tick and the signed-in mark on the login page. A system colour: never swap in a brand colour (Aqua Teal, Sea Blue, Electric Cyan) for it. Text reads on every surface in both modes (≥8.7:1 dark, ≥4.52:1 light). By day it is 4.38:1 on its own 10% pill tint over white, just under 4.5:1: kept and flagged. |
 | `--color-warn` | #FBBF24 | #B45309 | `bg-warn text-warn border-warn` | Amber: needs attention, waiting, caution (`.pill-warn`, `.callout-warn`, Caps Lock is on, a key figure that needs a look). Text reads on every surface in both modes (≥9.1:1 dark, ≥4.52:1 light). By day it is 4.39:1 on its own 10% pill tint over white, just under 4.5:1: kept and flagged. |
 | `--color-alert` | #F87171 | #C8323F | `bg-alert text-alert border-alert` | Red: blocked, missing, errors and destructive actions (`.btn-danger`, `.pill-alert`, `.callout-alert`, invalid fields, the wrong-password message, a key figure that blocks the work). Text reads on every surface and on its own 10% tint in both modes (≥5.4:1 dark, ≥4.53:1 light). |
-| `--color-info` | #A5B4FC | #4F46E5 | `bg-info text-info border-info` | Indigo: information and in review (`.pill-info`, `.callout-info`, the info toast's icon). A system colour, kept apart from the brand blues so information never reads as a brand moment or a selection. Text reads on every surface and its own tint in both modes (≥7.4:1 dark, ≥5.39:1 light). |
+| `--color-info` | #A5B4FC | #4F46E5 | `bg-info text-info border-info` | Indigo: information, in review and running (`.pill-info`, `.callout-info`, the info toast's icon, the process that is running). A system colour, kept apart from the brand blues so information never reads as a brand moment or a selection. Text reads on every surface and its own tint in both modes (≥7.4:1 dark, ≥5.39:1 light). |
 | `--color-ok-mark` | #4ADE80 | #16A34A | `bg-ok-mark text-ok-mark border-ok-mark` | Solid green mark: the `.state-done` circle, the done tone of `.progress` and live dots by day. Brighter than text-safe `color-ok` by day, because it is a shape, not text: 3.30:1 on white. Its icon is `color-on-mark`. |
 | `--color-warn-mark` | #FBBF24 | #F59E0B | `bg-warn-mark text-warn-mark border-warn-mark` | Solid amber mark: the `.state-attention` circle. Its icon is always ink (`#030F18`, 9.0:1 by day, 11.5:1 at night), never white. By day the circle itself is 2.15:1 on white, so the icon, not the fill, carries the meaning; never use it without one. |
 | `--color-alert-mark` | #F87171 | #DC2626 | `bg-alert-mark text-alert-mark border-alert-mark` | Solid red mark: the `.state-blocked` circle. 4.83:1 on white by day. Its icon is `color-on-mark`. |
 | `--color-on-mark` | #030F18 | #FFFFFF | `bg-on-mark text-on-mark border-on-mark` | The icon on a solid green or red mark: ink at night (11.1:1 on `color-ok-mark`, 6.9:1 on `color-alert-mark`), white by day (3.30:1 and 4.83:1). Amber marks always take ink. |
-| `--color-mist` | #8CA3B3 | #566A7A | `bg-mist text-mist border-mist` | Neutral metadata. Text reads on every surface in both modes (≥5.0:1). |
 | `--color-shade` | #000000 | rgba(10, 26, 37, 0.4) | `shadow-shade/50` | Drop-shadow colour, used through the `shadow-*` tokens. Light mode: deep-water navy at 40%. |
 
 ### Typography
@@ -156,9 +179,12 @@ Dark is the default mode. Names match the Tailwind v4 theme in `tailwind/styles.
 | `type-display` | 4.05rem / 0.97 / 600 / -0.025em / width 125% | `text-[clamp(2.2275rem,4.6656vw,4.05rem)] font-semibold leading-[0.97] tracking-[-0.025em] [font-stretch:125%]` | Login hero headline only, at font-stretch 125%, in two lines. Fluid in the app: clamp(2.2275rem, 4.6656vw, 4.05rem); 4.05rem is its largest size. |
 | `type-page-title` | 2rem / 1.25 / 600 / -0.01em / width 112% | `text-[2rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]` | The one headline of a page or empty state, at font-stretch 112%. |
 | `type-brand-title` | 1.8rem / 1.25 / 600 / -0.01em / width 112% | `text-[1.8rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]` | Product name at the top of the login entry panel, at font-stretch 112%. |
-| `type-title-xl` | 20px / 28px / 600 | `text-xl font-semibold` | Heading of a main work area (proposed: the survey mosaic). |
+| `type-title-xl` | 20px / 28px / 600 | `text-xl font-semibold` | Heading of a main work area. |
 | `type-title-lg` | 18px / 28px / 600 | `text-lg font-semibold` | Dialog titles, state headings, target names on cards. |
-| `type-title` | 16px / 24px / 600 | `text-base font-semibold` | `.panel-title`: panel and step headings. |
+| `type-title` | 16px / 24px / 600 | `text-base font-semibold` | `.panel-title`: panel and step headings. The project's name in the dashboard's bar is the same size at 650. |
+| `type-card-title` | 15px / 1.5 / 650 / -0.005em | `text-[15px] font-[650] tracking-[-0.005em]` | `.card-title`: the cards on the dashboard. |
+| `type-figure` | 48px / 1 / 700 / -0.025em / width 112% | `text-5xl leading-none font-bold tracking-[-0.025em] [font-stretch:112%]` | `.big-figure`: the one large figure on a card, at font-stretch 112%. Its unit is 20px in `color-mist`. |
+| `type-figure-word` | 22px / 1.25 / 700 / -0.01em / width 112% | `text-[22px] leading-tight font-bold tracking-[-0.01em] [font-stretch:112%]` | `.gauge-word`: a quality said in one word, at font-stretch 112%. |
 | `type-lead` | 18px / 1.625 / 400 | `text-lg leading-relaxed sm:text-xl` | Intro on the login panel, 20px from 640px wide; `color-ice` at 70%. |
 | `type-body-lg` | 16px / 1.625 / 400 | `text-base leading-relaxed` | Paragraph under a page title, `color-ice` at 65%. |
 | `type-body` | 14px / 20px / 400 | `text-sm` | Default UI text: fields, list rows, menu items (500), toasts. Explanatory paragraphs in panels and dialogs use line height 1.625. |
@@ -199,10 +225,10 @@ Fixed heights of controls and the header.
 | --- | --- | --- | --- |
 | `--size-toggle` | 24px | `h-6` | Height of `.toggle`. |
 | `--size-pill` | 28px | `h-7` | Height of `.pill`; avatars and mode-switch buttons. |
-| `--size-control-sm` | 32px | `h-8` | Height of `.btn-sm` (and width of `.btn-sm.btn-icon`). |
-| `--size-control` | 40px | `h-10` | Default height of `.btn`, `.field`, `.value-box` and `.tab`. |
+| `--size-control-sm` | 32px | `h-8` | Height of `.btn-sm` (and width of `.btn-sm.btn-icon`) and `.segmented`. |
+| `--size-control` | 40px | `h-10` | Default height of `.btn`, `.field`, `.value-box`, `.tab` and `.project-chip`. |
 | `--size-control-lg` | 48px | `h-12` | Height of `.btn-lg`: the one main action of an empty state. |
-| `--size-header` | 64px | `h-16` | Height of the app header. |
+| `--size-header` | 64px | `h-16` | Height of the app header (`.app-bar` from 1024px; on phones it takes two rows). |
 
 ### Radius
 
@@ -214,8 +240,8 @@ Tailwind v4's radius scale, same names.
 | `--radius-md` | 6px | `rounded-md` | `.btn-sm`, tooltips, the role chip. |
 | `--radius-lg` | 8px | `rounded-lg` | `.btn`, `.field`, `.value-box`, `.menu-item`, `.nav-link`. |
 | `--radius-xl` | 12px | `rounded-xl` | `.menu` and toasts. |
-| `--radius-2xl` | 16px | `rounded-2xl` | `.panel` and `.dialog`. |
-| `--radius-full` | 9999px | `rounded-full` | `.pill`, `.toggle`, `.mode-switch`, avatars, live dots. |
+| `--radius-2xl` | 16px | `rounded-2xl` | `.panel`, `.card` and `.dialog`. |
+| `--radius-full` | 9999px | `rounded-full` | `.pill`, `.toggle`, `.segmented`, `.project-chip`, `.mode-switch`, avatars, live dots. |
 
 ### Shadow
 
@@ -334,7 +360,7 @@ The basic container: a `color-trench` card with a 7% `color-ice` hairline and `r
 
 #### When to use
 
-Group one topic on a page: a step, a settings block, a survey's details, a target list. Panels sit on `color-abyss`. Don't nest panels; inside a panel, separate parts with a 1px `color-ice` 7–8% rule.
+Group one topic on a page: a step, a settings block, a survey's details. On the dashboard, use **Card**. Panels sit on `color-abyss`. Don't nest panels; inside a panel, separate parts with a 1px `color-ice` 7–8% rule.
 
 #### Markup
 
@@ -395,7 +421,7 @@ The main navigation in the app header: full-height links, the current page in fu
 
 #### When to use
 
-Only for the top-level product areas: Surveys, Targets, Models and Reports (proposed until the app pages are designed). Use the short labels at every width. For switching views inside a page, use **Tab**.
+SeabedAI is one screen, the dashboard, and has no navigation, so nothing uses this yet. It is here for the day there are more pages, and it is the same as AIROV's and Smart GeoRisk's: only for the top-level product areas, with short labels at every width. For switching views inside a page, use **Tab**.
 
 #### Markup
 
@@ -468,8 +494,8 @@ A status label: one or two words on a 10% tint of the status colour, with a 30% 
 
 #### In the product
 
-- **Targets** in every target list (proposed): the review state beside the target's name (*Boulder B-0412* · Awaiting review), compact (`h-6 gap-1.5 px-2 text-xs`).
-- **Run status** in the app header, after the nav (proposed): `pill-live` with a live dot and the count (*2 running*), or `pill-idle` *No runs in progress*.
+- **The project's status** in the dashboard's bar, beside its name: `pill-info` with a live dot while a process runs (*Processing*), `pill-live` with a live dot while the vessel is surveying (*Survey live*), or `pill-idle` (*Idle*).
+- **Targets** in a target list (proposed): the review state beside the target's name (*Boulder B-0412* · Awaiting review), compact (`h-6 gap-1.5 px-2 text-xs`).
 - **Survey limits** on a survey line, compact (`h-6 px-2.5 text-xs`): *Within limits* (`pill-live`), *Near limit* (`pill-warn`) or *Over limit* (`pill-alert`) against the towfish's limits. Its `title` lists the limits.
 
 #### Markup
@@ -541,11 +567,11 @@ In the app header (and at the top of the login panel). One per screen area; any 
 
 #### The consumer provides
 
-Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-color-mode` on `<html>`, saves the choice (`ash-family.colorMode`, shared by the whole ASH family), takes it along with every link, updates `aria-pressed` on every switch and the `theme-color` meta. See **Dark and light mode**.
+Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-color-mode` on `<html>`, saves the choice, takes it along with every link, updates `aria-pressed` on every switch and the `theme-color` meta. On a SeabedAI page (`data-own-mode` on `<html>`) the choice is SeabedAI's own, apart from the ASH website's; on the login page it holds in that tab. See **Dark and light mode**.
 
 #### Look
 
-Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.
+Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. In the dashboard's bar it is quieter: a 10% `color-ice` fill in both modes, so the project stays the first thing you read. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.
 
 ### Profile dropdown
 
@@ -585,7 +611,7 @@ The button is the same height as the mode switch (34px). Under 768px only the av
 
 #### Other dropdowns
 
-The same `.menu` and `.menu-item` classes make SeabedAI's other dropdowns, such as the survey picker and the target filters (proposed). For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in the target filters) with `aria-checked`, and show the state with a tick that is only visible when checked:
+The same `.menu` and `.menu-item` classes make SeabedAI's other dropdowns: the **Project menu** and the dashboard's *Cards* menu. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in *Cards*, with a `.tick` box that takes `is-on`) with `aria-checked`, and show one of several with a tick that is only visible when checked:
 
 ```html
 <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">
@@ -659,7 +685,7 @@ A compact on/off control for a list of settings: a 32 × 18 track whose knob sli
 
 #### When to use
 
-Many settings in one list, each taking effect at once, such as the survey mosaic's **Layers** (proposed). For a single live process with its state written inside (AI suggestions On/Off, Auto-detect), use **Toggle**, which turns green (`color-ok`). For a choice that waits for Save, use a checkbox in a form.
+Many settings in one list, each taking effect at once. (The dashboard's **Layers** card shows and hides its layers with an eye button on each row instead: `.layer`.) For a single live process with its state written inside (AI suggestions On/Off, Auto-detect), use **Toggle**, which turns green (`color-ok`). For a choice that waits for Save, use a checkbox in a form.
 
 #### Markup
 
@@ -675,7 +701,7 @@ Many settings in one list, each taking effect at once, such as the survey mosaic
 </div>
 ```
 
-Group rows under a `.group-label` (11px, uppercase, 0.12em tracking, `color-ice` at 45%). The survey mosaic would group its layers, for example *Seabed*, *Targets*, *Assets* and *Survey lines*.
+Group rows under a `.group-label` (11px, uppercase, 0.12em tracking, `color-ice` at 45%). A list of layers would group them, for example *Seabed*, *Targets*, *Assets* and *Survey lines*.
 
 The hint says what the layer shows, then where its data comes from and how often it updates, after a middle dot: *MBES grid, 1 m · Atlas Geosurvey, 2026*. The count on the right is how many items the layer draws; leave it out for layers that are a field or a display aid (Bathymetry, Grid).
 
@@ -734,9 +760,13 @@ A 6px bar that fills to show how far something has got: survey data coming in, a
 
 The width of the inner `span` (0–100%), `aria-valuenow` kept in step, and an accessible name. Put the number or state in text beside the bar too, such as *Ingesting · 64%*: the bar alone isn't enough. The fill eases to its new width over 700ms (none with reduced motion).
 
+#### On the dashboard
+
+In the **Processing progress** card the bars sit in a `.bars` list, 4px tall. The one that is running takes `is-busy`: 6px, in `color-info`, with its name in semibold. Finished ones step back.
+
 ### Range
 
-A slider for a value on a scale, such as the opacity of a layer on the survey mosaic, or the confidence threshold for detections. A 6px track filled in `color-sea` up to the thumb, and a 16px Sea Blue thumb with a white ring.
+A slider for a value on a scale, such as the opacity of the layers on the dashboard's maps. To filter by how sure AI is, use **AI confidence**. A 6px track filled in `color-sea` up to the thumb, and a 16px Sea Blue thumb with a white ring.
 
 #### Markup
 
@@ -752,6 +782,321 @@ A slider for a value on a scale, such as the opacity of a layer on the survey mo
 #### The consumer provides
 
 `--value`, the filled share of the track, kept in step on `input`: `(value − min) / (max − min) × 100%`. Show the current value as text beside the slider, in mono. The native input gives keyboard support (arrow keys, Home, End).
+
+### Card
+
+One view of the survey on the dashboard, always built the same way: a header, what it shows, and a strip with the facts about it.
+
+#### When to use
+
+Every view on the dashboard is a card: a map, a profile, a gauge, a list. Nothing covers the data that can sit beside it, so facts go in the strip under a map, not over it. For a settings block or a step on an ordinary page, use **Panel**.
+
+#### Markup
+
+```html
+<section class="card" aria-labelledby="card-mag">
+  <header class="card-head">
+    <span class="card-icon"><svg class="size-4" …>…</svg></span>
+    <h2 class="card-title" id="card-mag">Magnetometer</h2>
+    <span class="card-tag">Maggy</span>
+    <span class="card-acts">
+      <button type="button" class="card-act" aria-label="Expand Magnetometer" data-tip="Expand">…</button>
+      <button type="button" class="card-act" aria-label="Hide Magnetometer" data-tip="Hide">…</button>
+    </span>
+  </header>
+  <div class="card-body">
+    <!-- what it shows: a .chart (map or profile), or .card-fill (add .card-list to scroll) -->
+    <div class="card-foot">
+      <div class="foot-row"><p class="foot-name">Residual field</p><p class="foot-meta">6 lines · up to 135 nT</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Empty: what will be here, and the one thing to do about it -->
+<div class="card-empty is-lead">
+  <div class="card-empty-in">
+    <span class="empty-icon"><svg class="size-5" …>…</svg></span>
+    <p class="card-empty-title">Start with a project</p>
+    <p class="card-empty-text">Create one, then run a process on its survey files.</p>
+    <button type="button" class="btn btn-primary btn-sm mt-4">New project</button>
+  </div>
+</div>
+```
+
+#### The consumer provides
+
+A size and a place. `.card` is positioned absolutely, because the board places it (see **Dashboard**); outside a board, give it `relative` and a height. It is a size container named `card`, so its parts adapt to the card and not to the window: a low card drops its icon, its spark line or its tiles before it drops a fact.
+
+#### Header
+
+44px: a 16px icon in the brand colour (`color-electric`, by day `color-sea`), the title (15px, 650), the file type in mono if there is one (*XTF*, *Coda*, *Maggy*) and a `.count`. **Expand** and **Hide** appear when the card is pointed at or reached with the keyboard, and always on touch screens.
+
+#### Empty
+
+An empty card says what will be there and gives the one thing to do about it, over a faint sketch of what is coming (`.sketch`). Only the card that holds the next step gets `is-lead`: a coloured icon, a large title and the only primary button on the board. The others wait quietly behind it.
+
+#### Moving and resizing
+
+On a board that can move (`.board.is-movable`), a card is dragged by its header and resized by its corner (`.card-grip`). With the keyboard, Tab to its **Move** button (`.card-move`, seen only on focus): the arrows swap it with the card beside it, Shift and the arrows resize it.
+
+### Segmented control
+
+Two or three choices side by side in a pill, one of them always on, in `color-sea`.
+
+#### When to use
+
+A choice that changes what is on screen at once: **Project** or **All layers** on the maps, **Profile** or **Map** on the sub-bottom card. For views of one panel with a lot in each, use **Tab**; for a single on or off, use **Toggle**. With more than three choices, use a menu.
+
+#### Markup
+
+```html
+<div class="segmented" role="group" aria-label="Layers on the maps">
+  <button type="button" aria-pressed="true">Project</button>
+  <button type="button" aria-pressed="false">All layers</button>
+</div>
+
+<!-- Over a map or a profile: a ground of its own, so it reads on any data -->
+<div class="segmented is-floating" role="group" aria-label="View">…</div>
+```
+
+#### The consumer provides
+
+A name for the group (`aria-label`), one or two words for each choice, and `aria-pressed="true"` on one button at a time. A choice that makes no sense yet is `disabled`, not hidden.
+
+#### Look
+
+32px (`size-control-sm`), `radius-full`, a 10% border. The chosen side is `color-sea` with a white semibold label (4.98:1); the others are `color-foam`.
+
+### AI confidence
+
+How sure AI is, as one scale of blue from faint to bright. The scale is also the filter: slide it to keep only what AI is surer of.
+
+#### When to use
+
+Under a map or a mosaic that shows what AI found. The dots on the map take their colour from the same scale, so the slider is their key too. For any other value on a scale, use **Range**.
+
+#### Markup
+
+```html
+<label class="conf">
+  <span>Contacts from <b>60%</b></span>
+  <span class="conf-count"><b>557</b> of 1,202</span>
+  <input type="range" class="conf-range" min="30" max="85" step="5" value="60"
+         style="--value: 54.5%" aria-label="Show contacts from this AI confidence">
+</label>
+```
+
+#### The consumer provides
+
+`--value`, the share of the track to dim, kept in step on `input`: `(value − min) / (max − min) × 100%`; the percentage and the count in words; and `aria-valuetext` with both (*60 percent, 557 contacts*).
+
+#### The scale
+
+| Value | Dark | Light | Means |
+| --- | --- | --- | --- |
+| `--map-conf-lo` | `#3E87A8` | `#6FAFD0` | The least sure |
+| `--map-conf-mid` | `#16B4E0` | `#026BE3` | In between |
+| `--map-conf-hi` | `#C4F3FF` | `#00246B` | The surest |
+
+#### Rules
+
+- One hue only. Yellow to red reads as a warning, and a contact AI is unsure of is not an error.
+- The number is always there too: in the label (*Boulder 92%*), the tooltip or the log. Colour is never the only signal.
+- Under 75%, a contact is dashed and says *Possible* (*Possible debris 68%*); so does a traced horizon (*Possible H2 68%*).
+
+### Project menu
+
+The project you are in is the title of the dashboard. Its name opens the list of projects.
+
+#### When to use
+
+Once, at the left of the dashboard's bar, beside the logo. The status of the project follows it as a **Pill** (*Processing*, *Survey live*, *Idle*).
+
+#### Markup
+
+```html
+<button type="button" class="project-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="projects">
+  <svg class="size-[18px] text-electric light:text-sea" …>…</svg>
+  <span class="sr-only">Project:</span><span class="truncate">Sandakan Harbour</span>
+  <svg class="chevron size-4 shrink-0 text-ice/50 transition-transform" …>…</svg>
+</button>
+
+<div id="projects" class="menu mt-2 w-80" role="menu" aria-label="Project" hidden>
+  <div class="p-1.5">
+    <!-- The selected project: pointed at, its tick turns into × (Close project) -->
+    <div class="menu-row" role="none">
+      <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">
+        <span class="min-w-0 flex-1">Sandakan Harbour</span>
+        <svg class="menu-tick size-4 shrink-0 text-electric light:text-sea" …>…</svg>
+      </button>
+      <button type="button" role="menuitem" class="menu-act" aria-label="Close Sandakan Harbour" data-tip="Close project" data-tip-up>…×…</button>
+    </div>
+    <button type="button" role="menuitemradio" aria-checked="false" class="menu-item">Harbour crossing</button>
+  </div>
+  <div class="h-px bg-ice/[0.08]" role="separator"></div>
+  <div class="p-1.5"><button type="button" role="menuitem" class="menu-item">New project</button></div>
+</div>
+```
+
+#### No project yet
+
+The button says **Select a project** and takes `is-unset`: a step quieter, in `color-foam`.
+
+#### An item with an action of its own
+
+`.menu-row` holds a menu item and one small action. Pointed at or focused, the item's tick (`.menu-tick`) turns into the action (`.menu-act`); on touch screens both are there. Closing a project deletes nothing, and its processes keep running, so it needs no confirmation.
+
+#### The consumer provides
+
+The project's name and how far it has got (*3 of 4 processed*), and the same menu behaviour as **Profile dropdown**.
+
+### Process row
+
+One process on the survey's files: what it does, what it reads, and how far it has got.
+
+#### When to use
+
+In the **Processes** card. The row opens the process's log; the right side is its state, or **Run** when it has not been run yet.
+
+#### Markup
+
+```html
+<ul>
+  <li class="proc">
+    <button type="button" class="proc-main" aria-label="Show the log of Side-scan mosaic">
+      <span class="proc-name">Side-scan mosaic</span><span class="proc-sub">7 XTF lines</span>
+    </button>
+    <span class="proc-state text-ok"><span class="state-mark state-done">…tick…</span>Done</span>
+  </li>
+  <li class="proc is-busy">
+    <button type="button" class="proc-main">…</button>
+    <span class="proc-state is-busy"><span class="live-dot"></span>81%</span>
+  </li>
+</ul>
+```
+
+#### States
+
+| State | Class | Look |
+| --- | --- | --- |
+| Not run | none, `.proc-main` is `disabled` | A **Run** button (`btn-secondary btn-sm`) |
+| Waiting | none | The word *Waiting* |
+| Running | `is-busy` on the row and the state | `color-info`: a 7% tint, a live dot and the percentage; the name in `color-ice`, semibold |
+| Done | `text-ok` on the state, with a `.state-done` mark | A small green tick and the word, in `color-ok` |
+| Its log is open | `is-on` | A Sea Blue tint |
+
+The running one leads: it alone has a tint, a semibold name and a larger figure. Finished ones keep a small green *Done*.
+
+### Log entry
+
+A line in the AI QC log: what a process did, what AI found, and what it wants a person to check.
+
+#### When to use
+
+In the **AI QC log** card, newest first. An alert asks for a person, a result is worth reading, and the rest is a record.
+
+#### Markup
+
+```html
+<ol>
+  <li class="entry" data-type="alert">
+    <span class="entry-mark"><svg class="size-3.5" …>…triangle-alert…</svg></span>
+    <div class="min-w-0">
+      <p class="entry-text"><span class="sr-only">Alert: </span>Gas hides H2 on part of L09. Check the trace there.</p>
+      <p class="entry-meta">
+        <time>16:37</time><span>Sub-bottom</span>
+        <button type="button" class="link tap entry-place" aria-label="Show on map">…Map</button>
+      </p>
+    </div>
+  </li>
+</ol>
+```
+
+#### Types
+
+| `data-type` | Mark | Text |
+| --- | --- | --- |
+| `alert` | The amber triangle, on an amber tint | `color-ice`, semibold |
+| `result` | AI's spark, in `color-electric` (light `color-sea`) | `color-ice`, medium |
+| `info` | A small grey dot | `color-mist`, 12.5px |
+
+#### The consumer provides
+
+One short sentence that says what happened, with the figure in it (*about 8 m deep*), and for an alert what to do (*Check the trace there.*); the time; the process; and **Map** when the entry has a place. Add `data-fresh` to a new entry: it fades in once, and stays still with reduced motion.
+
+Filter the list with chips above it (`.log-chips` with `.chip`): *All*, *Alerts* and *Results*, each with its `.count`.
+
+### Map tools
+
+The few controls every map has, top right, and its scale, bottom left.
+
+#### When to use
+
+On every chart on the dashboard (`.chart`), in the same corner and the same order: zoom in, zoom out, zoom to the survey, then follow the vessel where there is one. Anything else about the data goes in the strip under the map.
+
+#### Markup
+
+```html
+<div class="chart">
+  <canvas class="chart-canvas" tabindex="0" role="application"
+          aria-label="Vessel position map. Arrow keys pan, plus and minus zoom."></canvas>
+  <div class="map-tools" role="group" aria-label="Map tools">
+    <button type="button" class="map-tool" aria-label="Zoom in" data-tip="Zoom in" data-tip-left>…</button>
+    <button type="button" class="map-tool" aria-label="Follow vessel" data-tip="Follow vessel" data-tip-left aria-pressed="true">…</button>
+  </div>
+  <div class="scale-bar" aria-hidden="true"><span>1 km</span><i style="width: 62px"></i></div>
+</div>
+```
+
+#### The consumer provides
+
+The map itself, drawn in the `--map-*` colours (see **Colour**), with the keyboard doing what the buttons do; the scale's width for the current zoom; and `aria-pressed` on a tool that stays on.
+
+#### Look
+
+28px buttons on `--map-ground`, so they read on any data. A tool that is on is `color-electric` on a 15% tint (light: `color-sea`). In a low card the tools lie in a row. `.scale-bar` is mono, 10.5px.
+
+### Readings
+
+Live figures from the survey: a strip of label and value (`.readings`), a few tiles (`.tiles`), and a gauge for one overall quality (`.gauge`).
+
+#### When to use
+
+- **`.readings`**: the facts under a map, up to six, as in **Vessel position**. As a card's strip it is also `card-foot`.
+- **`.tiles`**: two or three figures that explain the big one above them.
+- **`.gauge`**: one quality with a word for it, as in **Positioning quality**. Never for progress (use **Progress**).
+
+#### Markup
+
+```html
+<dl class="card-foot readings">
+  <div><dt>Speed</dt><dd>4.1 <i>kn</i></dd></div>
+  <div><dt>Depth</dt><dd>16.3 <i>m</i></dd></div>
+</dl>
+
+<div data-tone="ok">
+  <div class="gauge">
+    <svg viewBox="0 0 200 112" aria-hidden="true">…four arcs, a needle…</svg>
+    <p class="gauge-word">Excellent</p>
+    <p class="gauge-sub">HDOP 0.68 · 19 sats</p>
+  </div>
+  <dl class="tiles">
+    <div><dt>Accuracy</dt><dd>0.04 <i>m</i></dd></div>
+  </dl>
+</div>
+```
+
+#### The consumer provides
+
+The value and its unit, the unit in `<i>` (smaller, `color-mist`). Figures are mono and tabular, so they don't jump as they change. For the gauge: `data-tone` (`ok`, `warn`, `alert`, or `off` with no signal) around it, `is-on` on the arc the needle is in, and the needle's `rotate()`.
+
+#### No signal
+
+`is-off` on `.readings` takes the weight out of the values; the gauge gets `data-tone="off"` and says *No signal*. Show a dash (–) for a missing value, never a zero.
+
+#### Rules
+
+The gauge's word says the quality; its colour only repeats it. The drawing is hidden from screen readers, so the word and the figures must be complete on their own.
 
 ## Class reference
 
@@ -772,6 +1117,12 @@ A slider for a value on a scale, such as the opacity of a layer on the survey mo
 | `.callout-ok` / `-warn` / `-info` / `-alert` | a soft fill of that status colour, no border; `.callout-alert` is warmed toward orange (`#FF9142`, `#B14C09` by day) |
 | `.menu`, toast | `color-hull`, `radius-xl`, `shadow-menu` / `shadow-toast` |
 | `.dialog` | `color-trench`, `radius-2xl`, `shadow-dialog` |
+| `.card` | `color-trench`, `radius-2xl`, `color-ice` 8% border; title `color-ice`, names `color-foam`, facts `color-mist` |
+| `.segmented`, `.project-chip` | `radius-full`, `color-ice` 3% fill; the chosen side is `color-sea` with a white label |
+| `.proc.is-busy`, `.bars .is-busy` | `color-info`; finished: a `color-ok` tick and word |
+| `.entry` | alert: `color-warn` mark on an amber tint; result: `color-electric` mark (light `color-sea`); the rest `color-mist` |
+| `.conf-range`, contacts on a map | `--map-conf-lo`, `--map-conf-mid`, `--map-conf-hi` |
+| `.chart`, `.map-tools`, `.scale-bar` | the `--map-*` colours |
 | Focus (every control) | 2px solid `color-electric` outline, 2px offset |
 
 ### Other classes
@@ -801,11 +1152,28 @@ A slider for a value on a scale, such as the opacity of a layer on the survey mo
 - `.drawer`: Right-hand drawer (the assistant)
 - `.floor-panel`: The brand panel is deep ocean blue in dark mode, beside a darker shade of it on the sign-in side. Redefining --color-abyss here also recolours the headline scrim inside the panel.
 - `.floor-sky`, `.floor-lines`, `.floor-light`, `.is-ready`: Deep ocean: lighter where the light comes down from the surface, darker towards the near floor
+- `.app-bar`: The dashboard's bar: the project and its status, which layers the maps show, the board's tools, the colour mode and the account.
+- `.is-unset`: The project you are in is the title of the page
+- `.is-floating`: A segmented control over a map or a profile, on a ground of its own.
+- `.tick`: The box before an item in a menu where any number can be on, such as Cards. is-on fills it.
+- `.is-on`: The one that is on: a tick, a gauge's arc, the process whose log is open.
+- `.board-scroll`, `.board`, `.board-ghost`, `.is-still`, `.is-new`, `.is-front`, `.is-open`, `.is-dragging`, `.is-sizing`, `.is-grabbing`: The board fills the window under the bar
+- `.is-movable`: On the board, while its cards can be dragged and resized (the lock is open).
+- `.card-stage`, `.stage-bar`: A card body with two views in one place, such as the sub-bottom profile and its map; stage-bar holds the control that switches them.
+- `.stepper`: Previous and next around a name in a card's strip, such as the survey line of the sub-bottom profile.
+- `.is-lead`: The one card that holds the next step leads; the others wait behind it
+- `.is-over`, `.is-panning`, `.is-empty`: Maps
+- `.is-off`: Off or without a signal: a hidden layer, or readings with nothing coming in.
+- `.needle`, `.hub`, `.spark`: Positioning quality
+- `.big-figure`, `.big-unit`, `.big-note`, `.bars`, `.bar-value`, `.is-idle`: Processing progress
+- `.is-busy`: The one that is running leads; the finished ones step back
+- `.layer`, `.opacity`: Layers
 
 ## Dark and light mode
 
 - `data-color-mode="dark"` (the default) or `"light"` on `<html>` sets the mode. The colour tokens are redefined under it, so every `bg-*`, `text-*` and `border-*` follows on its own.
-- `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` (`ash-family.colorMode`, shared by ASH, its products and their docs, and `seabedai.colorMode`), keeps open tabs in step and adds the mode to every link (`page.html#dark`), so it goes along to sites at another address. From your own code: `SeabedAI.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
+- SeabedAI keeps a mode of its own, apart from the ASH website: put `data-own-mode` on `<html>` on every page, and `data-own-mode="dark"` on the login page, which always opens in dark (a switch made there holds in that tab, and goes along when you sign in).
+- `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` (`seabedai.colorMode.platform`), keeps open tabs in step and adds the mode to every link (`page.html#dark`), so it stays where storage is blocked. Without `data-own-mode`, a page shares the ASH website's choice (`ash-family.colorMode`), as the Design Docs do. From your own code: `SeabedAI.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
 - `data-color-mode="dark"` on any element keeps that area dark inside a light page (a sonar viewer, say).
 - With Tailwind, the `light:` variant is for the rare change only light mode needs; it skips anything inside a forced-dark area.
 - Canvas, D3 and WebGL drawings can't read CSS variables: import the palette from `tokens/seabedai-colors.ts` and redraw when the mode changes.
@@ -836,6 +1204,6 @@ Icons: take any new icon from Lucide. Both licences allow free commercial use; k
 - `tokens/tokens.json`: Every token with its usage note
 - `tokens/tokens.dtcg.json`: W3C design-token JSON (Tokens Studio for Figma)
 - `fonts/`: Archivo and JetBrains Mono, variable woff2 (SIL OFL)
-- `img/`: Logos and app icons (SVG and PNG), favicon and background images
+- `img/`: Logos and app icons (SVG and PNG), favicon and the cover pictures
 - `guidelines.md`: These guidelines as plain text
 - `CLAUDE.md`: SeabedAI's rules for Claude Code: put it in your project root

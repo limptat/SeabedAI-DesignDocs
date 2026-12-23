@@ -4,7 +4,7 @@ The basic container: a `color-trench` card with a 7% `color-ice` hairline and `r
 
 ## When to use
 
-Group one topic on a page: a step, a settings block, a survey's details, a target list. Panels sit on `color-abyss`. Don't nest panels; inside a panel, separate parts with a 1px `color-ice` 7–8% rule.
+Group one topic on a page: a step, a settings block, a survey's details. On the dashboard, use **Card**. Panels sit on `color-abyss`. Don't nest panels; inside a panel, separate parts with a 1px `color-ice` 7–8% rule.
 
 ## Markup
 

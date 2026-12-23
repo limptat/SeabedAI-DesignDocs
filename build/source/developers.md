@@ -44,6 +44,7 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-electric: #00CCFF;   /* Electric Cyan: focus, selection */
   --color-aqua: #45D6C5;       /* Aqua Teal: brand, never a status */
   --color-ice: #E8F2F6;        /* text; hairlines and tints at low opacity */
+  --color-foam: #B4C8D4;       /* second ink: names, controls, running text */
   --color-abyss: #030F18;      /* page background */
   --color-trench: #071A27;     /* panels, dialogs */
   --color-hull: #0F2838;       /* menus, toasts, raised controls */
@@ -72,6 +73,7 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
     --color-electric: #0079A8;
     --color-aqua: #00857A;
     --color-ice: #0A1A25;
+    --color-foam: #33495A;
     --color-abyss: #EEF4F7;
     --color-trench: #FFFFFF;
     --color-hull: #FFFFFF;
@@ -91,6 +93,7 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
     --color-electric: #00CCFF;
     --color-aqua: #45D6C5;
     --color-ice: #E8F2F6;
+    --color-foam: #B4C8D4;
     --color-abyss: #030F18;
     --color-trench: #071A27;
     --color-hull: #0F2838;
@@ -120,6 +123,7 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-electric: #00CCFF;   /* Electric Cyan: focus, selection */
   --color-aqua: #45D6C5;       /* Aqua Teal: brand, never a status */
   --color-ice: #E8F2F6;        /* text; hairlines and tints at low opacity */
+  --color-foam: #B4C8D4;       /* second ink: names, controls, running text */
   --color-abyss: #030F18;      /* page background */
   --color-trench: #071A27;     /* panels, dialogs */
   --color-hull: #0F2838;       /* menus, toasts, raised controls */
@@ -145,6 +149,7 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-electric: #0079A8;
   --color-aqua: #00857A;
   --color-ice: #0A1A25;
+  --color-foam: #33495A;
   --color-abyss: #EEF4F7;
   --color-trench: #FFFFFF;
   --color-hull: #FFFFFF;
@@ -200,7 +205,7 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
 
 ## TypeScript (canvas, D3, WebGL)
 
-Canvas drawings can't read CSS variables directly, so mosaics, maps and charts drawn on a canvas keep their own palette. Use this object and redraw when the mode changes. (The login's seabed floor reads its `--floor-*` values with `getComputedStyle` instead, and re-reads them when the mode changes.)
+Canvas drawings can't read CSS variables directly, so mosaics, maps and charts drawn on a canvas keep their own palette. Use this object and redraw when the mode changes. (The login's seabed floor and the dashboard's maps read their `--floor-*` and `--map-*` values with `getComputedStyle` instead, and re-read them when the mode changes.)
 
 ```ts
 export type ColorMode = 'dark' | 'light';
@@ -212,6 +217,7 @@ export const SEABEDAI_COLORS = {
     electric: '#00CCFF',
     aqua: '#45D6C5',
     ice: '#E8F2F6',
+    foam: '#B4C8D4',
     abyss: '#030F18',
     trench: '#071A27',
     hull: '#0F2838',
@@ -233,6 +239,7 @@ export const SEABEDAI_COLORS = {
     electric: '#0079A8',
     aqua: '#00857A',
     ice: '#0A1A25',
+    foam: '#33495A',
     abyss: '#EEF4F7',
     trench: '#FFFFFF',
     hull: '#FFFFFF',
@@ -269,6 +276,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "electric": { "$type": "color", "$value": "#00CCFF" },
       "aqua": { "$type": "color", "$value": "#45D6C5" },
       "ice": { "$type": "color", "$value": "#E8F2F6" },
+      "foam": { "$type": "color", "$value": "#B4C8D4" },
       "abyss": { "$type": "color", "$value": "#030F18" },
       "trench": { "$type": "color", "$value": "#071A27" },
       "hull": { "$type": "color", "$value": "#0F2838" },
@@ -292,6 +300,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "electric": { "$type": "color", "$value": "#0079A8" },
       "aqua": { "$type": "color", "$value": "#00857A" },
       "ice": { "$type": "color", "$value": "#0A1A25" },
+      "foam": { "$type": "color", "$value": "#33495A" },
       "abyss": { "$type": "color", "$value": "#EEF4F7" },
       "trench": { "$type": "color", "$value": "#FFFFFF" },
       "hull": { "$type": "color", "$value": "#FFFFFF" },
@@ -372,17 +381,23 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
 | `.callout-ok` / `-warn` / `-info` / `-alert` | a soft fill of that status colour, no border; `.callout-alert` is warmed toward orange (`#FF9142`, `#B14C09` by day) |
 | `.menu`, toast | `color-hull`, `radius-xl`, `shadow-menu` / `shadow-toast` |
 | `.dialog` | `color-trench`, `radius-2xl`, `shadow-dialog` |
+| `.card` | `color-trench`, `radius-2xl`, `color-ice` 8% border; title `color-ice`, names `color-foam`, facts `color-mist` |
+| `.segmented`, `.project-chip` | `radius-full`, `color-ice` 3% fill; the chosen side is `color-sea` with a white label |
+| `.proc.is-busy`, `.bars .is-busy` | `color-info`; finished: a `color-ok` tick and word |
+| `.entry` | alert: `color-warn` mark on an amber tint; result: `color-electric` mark (light `color-sea`); the rest `color-mist` |
+| `.conf-range`, contacts on a map | `--map-conf-lo`, `--map-conf-mid`, `--map-conf-hi` |
+| `.chart`, `.map-tools`, `.scale-bar` | the `--map-*` colours |
 | Focus (every control) | 2px solid `color-electric` outline, 2px offset |
 
 ## Colour mode
 
-In any framework, keep the mode in your state or a small service that writes `data-color-mode` on `<html>` and saves the choice under `ash-family.colorMode`, the key ASH, its four products and their docs share. `js/color-mode.js` does all of it, and takes the choice along with every link. Keep this in the `<head>` of `index.html` so the first paint is already in the right mode:
+In any framework, keep the mode in your state or a small service that writes `data-color-mode` on `<html>` and saves the choice under `seabedai.colorMode.platform`: SeabedAI keeps a mode of its own, apart from the ASH website and these docs, which share `ash-family.colorMode`. `js/color-mode.js` does all of it when `<html>` has `data-own-mode`, and takes the choice along with every link. The login page has `data-own-mode="dark"`: it always opens in dark. Keep this in the `<head>` of `index.html` so the first paint is already in the right mode:
 
 ```html
 <script>
   (function () {
     var m = null;
-    try { m = localStorage.getItem('ash-family.colorMode'); } catch (e) {}
+    try { m = localStorage.getItem('seabedai.colorMode.platform'); } catch (e) {}
     document.documentElement.dataset.colorMode = m === 'light' ? 'light' : 'dark';
   })();
 </script>

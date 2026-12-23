@@ -37,7 +37,9 @@ The footer date and the README date are set to the day of the build.
 | Logos, imagery or fonts in `assets/` | nothing, if the file names stay the same (`LOGOS`, `IMAGERY` in `build_docs.py` list them; a new file gets a NOTE) | rebuild |
 | `assets/js/theme.js` (colour mode) | nothing: it becomes `js/color-mode.js` on every build | rebuild |
 | The login page's seabed floor (`assets/js/login.js`, the `--floor-*` colours) | the cover pictures in `source/assets/Imagery`: render the brand panel with reduced motion, in dark mode, then light, and save both at 1600 × 760 | rebuild |
-| Guidelines (brand, colour rules, states, logo…) | `source/README.md` | rebuild |
+| The dashboard's look (`home.html`, `home.js`, the cards' styles) | the pictures in `source/assets/Imagery` (`dashboard-dark.jpg`, `dashboard-light.jpg`: 1600 × 900, a demo seat, one in each mode), and *The dashboard* in `source/README.md` if a rule changed | rebuild |
+| A map colour (`--map-*`) | nothing: the table on the Colour page is read on every build. A new one gets a NOTE: say what it is for in `MAP_USE` in `build_docs.py`. The three confidence colours are also written in the **AI confidence** component. | rebuild |
+| Guidelines (brand, colour rules, the dashboard, states, logo…) | `source/README.md` | rebuild |
 | The look of the docs page itself | `docs.css`, `docs.js`, `build_docs.py` | rebuild |
 | The sidebar order | `NAV_ORDER` in `build_docs.py`: the groups stay in `GROUP_ORDER`; inside each, pages go by how much they are used. A page with no place there goes last in its group, with a NOTE. | rebuild |
 
@@ -54,4 +56,4 @@ After a rebuild, publish the changed files:
 - `build_tokens.py`, `build_components.py`, `build_css.py`, `build_logos.py`, `build_docs.py`: the steps
 - `docs.css`, `docs.js`: the docs page's own layout and behaviour (top bar, sidebar, search, code tabs)
 - `folder_readme.md`: template for `designDocs/README.md`
-- `source/`: tokens, guidelines, component pages, the cover pictures (`assets/Imagery/cover-dark.jpg`, `cover-light.jpg`), `components/preview.css` (generated from platform: draws the live previews) and `components/bundle.css` (the previews' base reset and layout). Developers never see either.
+- `source/`: tokens, guidelines, component pages, the cover and dashboard pictures (`assets/Imagery`), `components/preview.css` (generated from platform: draws the live previews) and `components/bundle.css` (the previews' base reset and layout). Developers never see either.

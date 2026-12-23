@@ -1,0 +1,30 @@
+<!-- @dsCard group="Dashboard" height=380 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Card — preview</title></head>
+<body>
+<div class="ds-stage grid gap-3 sm:grid-cols-2">
+  <section class="card relative h-80" data-card="prog" aria-label="Processing progress">
+    <header class="card-head"><span class="card-icon"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><h2 class="card-title">Processing progress</h2><span class="card-acts"><button type="button" class="card-act" aria-label="Expand Processing progress" data-tip="Expand"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></button><button type="button" class="card-act" aria-label="Hide Processing progress" data-tip="Hide"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span></header>
+    <div class="card-body"><div class="card-fill">
+      <div><p class="big-figure"><span>95</span><span class="big-unit">%</span></p><p class="big-note">About 25 s left</p></div>
+      <ul class="bars">
+        <li><p><span>Side-scan</span><span class="bar-value">7 of 7 lines</span></p><div class="progress" data-tone="done"><span style="width:100%"></span></div></li>
+        <li class="is-busy"><p><span>Sub-bottom</span><span class="bar-value">9 of 12 lines</span></p><div class="progress"><span style="width:81%"></span></div></li>
+        <li><p><span>Magnetometer</span><span class="bar-value">6 of 6 lines</span></p><div class="progress" data-tone="done"><span style="width:100%"></span></div></li>
+      </ul>
+    </div></div>
+  </section>
+  <section class="card relative h-80 is-empty" aria-label="Processes">
+    <header class="card-head"><span class="card-icon"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span><h2 class="card-title">Processes</h2><span class="card-acts"><button type="button" class="card-act" aria-label="Expand Processes" data-tip="Expand"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></button><button type="button" class="card-act" aria-label="Hide Processes" data-tip="Hide"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span></header>
+    <div class="card-body"></div>
+    <div class="card-empty is-lead"><div class="card-empty-in">
+      <span class="empty-icon"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.914 11.105A7 7 0 0 0 20 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32 32 0 0 0 .824-.738"/><circle cx="12" cy="10" r="3"/><path d="M16 18h6"/><path d="M19 15v6"/></svg></span>
+      <p class="card-empty-title">Start with a project</p>
+      <p class="card-empty-text">Create one, then run a process on its survey files.</p>
+      <button type="button" class="btn btn-primary btn-sm mt-4">New project</button>
+    </div></div>
+  </section>
+</div>
+</body>
+</html>

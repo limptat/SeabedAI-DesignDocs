@@ -16,17 +16,19 @@ COLORS = [
     ("color-signature", "#00338f", "#00338f",
      "ASH Signature Blue, shared with AIROV and Smart GeoRisk: large brand moments, the ripple lines on the login's seabed floor by day, and in light mode people's names and large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.5:1 on `color-trench`)."),
     ("color-sea", "#026be3", "#026be3",
-     "Sea Blue, *AI* in the SeabedAI wordmark. Fills of primary buttons (white label, 4.98:1), avatars, selected seats and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the light glinting on the login's seabed floor by day. Not text in dark mode (3.5:1)."),
+     "Sea Blue, *AI* in the SeabedAI wordmark. Fills of primary buttons (white label, 4.98:1), the chosen side of `.segmented`, avatars, selected seats and, on the login page, the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the light glinting on the login's seabed floor by day. Not text in dark mode (3.5:1)."),
     ("color-electric", "#00ccff", "#0079a8",
-     "Electric Cyan, *Seabed* in the wordmark. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and AI on the seabed: the light glinting on the login floor and on what rises from it, detection boxes and their labels, the traced pipeline. As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.40:1, so use it there only at 24px or larger."),
+     "Electric Cyan, *Seabed* in the wordmark. Focus outline on every control, selection, the current-page underline in dark mode, signal text, the icons of the dashboard's cards, and AI on the seabed: the light glinting on the login floor and on what rises from it, detection boxes and their labels, the traced pipeline. As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.40:1, so use it there only at 24px or larger."),
     ("color-aqua", "#45d6c5", "#00857a",
      "Aqua Teal, an ASH brand colour shared with AIROV and Smart GeoRisk. A brand colour only: never a status. Done, approved and healthy are `color-ok`. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light); in light mode it misses 4.5:1 on `color-abyss` (4.08), so keep it off the page ground there."),
     ("color-ice", "#e8f2f6", "#0a1a25",
      "Near-white in dark mode, deep-water navy in light: the text and icon colour on `color-abyss`, `color-trench` and `color-hull` (≥13.3:1 in both modes). At low opacity it draws every hairline (7–15%) and tint (3–10%). Secondary text is this at 55–80%."),
+    ("color-foam", "#b4c8d4", "#33495a",
+     "Second ink, a step under `color-ice`: names, controls and running text on the dashboard. A solid colour, so it reads the same on every ground (≥8.8:1 dark, ≥8.4:1 light). The third ink is `color-mist`."),
     ("color-abyss", "#030f18", "#eef4f7",
      "Page background: deep ocean, almost black (a pale sea mist in light mode). Also the text colour on light fills: tooltips (on `color-ice`) and the switched-on toggle."),
     ("color-trench", "#071a27", "#ffffff",
-     "Panels, dialogs and cards (`.panel`, `.dialog`), and the entry panel on the login page, where it sits beside the lighter deep-ocean blue of the brand panel (`color-deep`)."),
+     "Panels, dialogs and the dashboard's cards (`.panel`, `.dialog`, `.card`), and the entry panel on the login page, where it sits beside the lighter deep-ocean blue of the brand panel (`color-deep`)."),
     ("color-hull", "#0f2838", "#ffffff",
      "Raised layers: menus, toasts, raised controls."),
     ("color-deep", "#03253f", "#03253f",
@@ -38,7 +40,7 @@ COLORS = [
     ("color-alert", "#f87171", "#c8323f",
      "Red: blocked, missing, errors and destructive actions (`.btn-danger`, `.pill-alert`, `.callout-alert`, invalid fields, the wrong-password message, a key figure that blocks the work). Text reads on every surface and on its own 10% tint in both modes (≥5.4:1 dark, ≥4.53:1 light)."),
     ("color-info", "#a5b4fc", "#4f46e5",
-     "Indigo: information and in review (`.pill-info`, `.callout-info`, the info toast's icon). A system colour, kept apart from the brand blues so information never reads as a brand moment or a selection. Text reads on every surface and its own tint in both modes (≥7.4:1 dark, ≥5.39:1 light)."),
+     "Indigo: information, in review and running (`.pill-info`, `.callout-info`, the info toast's icon, the process that is running). A system colour, kept apart from the brand blues so information never reads as a brand moment or a selection. Text reads on every surface and its own tint in both modes (≥7.4:1 dark, ≥5.39:1 light)."),
     ("color-ok-mark", "#4ade80", "#16a34a",
      "Solid green mark: the `.state-done` circle, the done tone of `.progress` and live dots by day. Brighter than text-safe `color-ok` by day, because it is a shape, not text: 3.30:1 on white. Its icon is `color-on-mark`."),
     ("color-warn-mark", "#fbbf24", "#f59e0b",
@@ -48,7 +50,7 @@ COLORS = [
     ("color-on-mark", "#030f18", "#ffffff",
      "The icon on a solid green or red mark: ink at night (11.1:1 on `color-ok-mark`, 6.9:1 on `color-alert-mark`), white by day (3.30:1 and 4.83:1). Amber marks always take ink."),
     ("color-mist", "#8ca3b3", "#566a7a",
-     "Neutral metadata. Text reads on every surface in both modes (≥5.0:1)."),
+     "Third ink: labels, units, times and tags. Neutral metadata everywhere. Text reads on every surface in both modes (≥5.0:1)."),
     ("color-shade", "#000000", "rgba(10, 26, 37, 0.4)",
      "Drop-shadow colour, used through the `shadow-*` tokens. Light mode: deep-water navy at 40%."),
 ]
@@ -110,9 +112,14 @@ TYPE_GROUPS = [
            "Product name at the top of the login entry panel, at font-stretch 112%.", ls="-0.01em"),
     ]},
     {"name": "Headings", "family": "sans", "styles": [
-        st("type-title-xl", "20px", "28px", 600, "Survey mosaic", "Heading of a main work area (proposed: the survey mosaic)."),
+        st("type-title-xl", "20px", "28px", 600, "Survey mosaic", "Heading of a main work area."),
         st("type-title-lg", "18px", "28px", 600, "Reject this target?", "Dialog titles, state headings, target names on cards."),
-        st("type-title", "16px", "24px", 600, "Run the detection models", "`.panel-title`: panel and step headings."),
+        st("type-title", "16px", "24px", 600, "Run the detection models", "`.panel-title`: panel and step headings. The project's name in the dashboard's bar is the same size at 650."),
+        st("type-card-title", "15px", 1.5, 650, "Side-scan mosaic", "`.card-title`: the cards on the dashboard.", ls="-0.005em"),
+    ]},
+    {"name": "Figures", "family": "sans", "styles": [
+        st("type-figure", "48px", 1, 700, "95%", "`.big-figure`: the one large figure on a card, at font-stretch 112%. Its unit is 20px in `color-mist`.", ls="-0.025em"),
+        st("type-figure-word", "22px", 1.25, 700, "Excellent", "`.gauge-word`: a quality said in one word, at font-stretch 112%.", ls="-0.01em"),
     ]},
     {"name": "Text", "family": "sans", "styles": [
         st("type-lead", "18px", 1.625, 400, "Seabed intelligence from every survey line.",
@@ -159,17 +166,17 @@ RADIUS = [
     ("radius-md", "6px", "`.btn-sm`, tooltips, the role chip."),
     ("radius-lg", "8px", "`.btn`, `.field`, `.value-box`, `.menu-item`, `.nav-link`."),
     ("radius-xl", "12px", "`.menu` and toasts."),
-    ("radius-2xl", "16px", "`.panel` and `.dialog`."),
-    ("radius-full", "9999px", "`.pill`, `.toggle`, `.mode-switch`, avatars, live dots."),
+    ("radius-2xl", "16px", "`.panel`, `.card` and `.dialog`."),
+    ("radius-full", "9999px", "`.pill`, `.toggle`, `.segmented`, `.project-chip`, `.mode-switch`, avatars, live dots."),
 ]
 
 SIZE = [
     ("size-toggle", "24px", "Height of `.toggle`."),
     ("size-pill", "28px", "Height of `.pill`; avatars and mode-switch buttons."),
-    ("size-control-sm", "32px", "Height of `.btn-sm` (and width of `.btn-sm.btn-icon`)."),
-    ("size-control", "40px", "Default height of `.btn`, `.field`, `.value-box` and `.tab`."),
+    ("size-control-sm", "32px", "Height of `.btn-sm` (and width of `.btn-sm.btn-icon`) and `.segmented`."),
+    ("size-control", "40px", "Default height of `.btn`, `.field`, `.value-box`, `.tab` and `.project-chip`."),
     ("size-control-lg", "48px", "Height of `.btn-lg`: the one main action of an empty state."),
-    ("size-header", "64px", "Height of the app header."),
+    ("size-header", "64px", "Height of the app header (`.app-bar` from 1024px; on phones it takes two rows)."),
 ]
 
 def sh(alpha_dark, alpha_light, parts):
@@ -224,7 +231,7 @@ def ts_key(n):   # quote keys that aren't plain identifiers (ok-mark, alert-mark
 
 w = max(len(n) for n, *_ in COLORS)
 ROLE = {"color-signature": "Signature Blue", "color-sea": "Sea Blue: primary actions", "color-electric": "Electric Cyan: focus, selection",
-        "color-aqua": "Aqua Teal: brand, never a status", "color-ice": "text; hairlines and tints at low opacity", "color-abyss": "page background",
+        "color-aqua": "Aqua Teal: brand, never a status", "color-ice": "text; hairlines and tints at low opacity", "color-foam": "second ink: names, controls, running text", "color-abyss": "page background",
         "color-trench": "panels, dialogs", "color-hull": "menus, toasts, raised controls",
         "color-deep": "deep ocean: brand ground", "color-ok": "done, valid, approved",
         "color-warn": "needs attention, waiting", "color-alert": "blocked, errors, destructive actions",
@@ -351,7 +358,7 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
 
 ## TypeScript (canvas, D3, WebGL)
 
-Canvas drawings can't read CSS variables directly, so mosaics, maps and charts drawn on a canvas keep their own palette. Use this object and redraw when the mode changes. (The login's seabed floor reads its `--floor-*` values with `getComputedStyle` instead, and re-reads them when the mode changes.)
+Canvas drawings can't read CSS variables directly, so mosaics, maps and charts drawn on a canvas keep their own palette. Use this object and redraw when the mode changes. (The login's seabed floor and the dashboard's maps read their `--floor-*` and `--map-*` values with `getComputedStyle` instead, and re-read them when the mode changes.)
 
 ```ts
 export type ColorMode = 'dark' | 'light';
@@ -396,17 +403,23 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
 | `.callout-ok` / `-warn` / `-info` / `-alert` | a soft fill of that status colour, no border; `.callout-alert` is warmed toward orange (`#FF9142`, `#B14C09` by day) |
 | `.menu`, toast | `color-hull`, `radius-xl`, `shadow-menu` / `shadow-toast` |
 | `.dialog` | `color-trench`, `radius-2xl`, `shadow-dialog` |
+| `.card` | `color-trench`, `radius-2xl`, `color-ice` 8% border; title `color-ice`, names `color-foam`, facts `color-mist` |
+| `.segmented`, `.project-chip` | `radius-full`, `color-ice` 3% fill; the chosen side is `color-sea` with a white label |
+| `.proc.is-busy`, `.bars .is-busy` | `color-info`; finished: a `color-ok` tick and word |
+| `.entry` | alert: `color-warn` mark on an amber tint; result: `color-electric` mark (light `color-sea`); the rest `color-mist` |
+| `.conf-range`, contacts on a map | `--map-conf-lo`, `--map-conf-mid`, `--map-conf-hi` |
+| `.chart`, `.map-tools`, `.scale-bar` | the `--map-*` colours |
 | Focus (every control) | 2px solid `color-electric` outline, 2px offset |
 
 ## Colour mode
 
-In any framework, keep the mode in your state or a small service that writes `data-color-mode` on `<html>` and saves the choice under `ash-family.colorMode`, the key ASH, its four products and their docs share. `js/color-mode.js` does all of it, and takes the choice along with every link. Keep this in the `<head>` of `index.html` so the first paint is already in the right mode:
+In any framework, keep the mode in your state or a small service that writes `data-color-mode` on `<html>` and saves the choice under `seabedai.colorMode.platform`: SeabedAI keeps a mode of its own, apart from the ASH website and these docs, which share `ash-family.colorMode`. `js/color-mode.js` does all of it when `<html>` has `data-own-mode`, and takes the choice along with every link. The login page has `data-own-mode="dark"`: it always opens in dark. Keep this in the `<head>` of `index.html` so the first paint is already in the right mode:
 
 ```html
 <script>
   (function () {{
     var m = null;
-    try {{ m = localStorage.getItem('ash-family.colorMode'); }} catch (e) {{}}
+    try {{ m = localStorage.getItem('seabedai.colorMode.platform'); }} catch (e) {{}}
     document.documentElement.dataset.colorMode = m === 'light' ? 'light' : 'dark';
   }})();
 </script>

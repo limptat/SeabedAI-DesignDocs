@@ -1,6 +1,6 @@
 # Range
 
-A slider for a value on a scale, such as the opacity of a layer on the survey mosaic, or the confidence threshold for detections. A 6px track filled in `color-sea` up to the thumb, and a 16px Sea Blue thumb with a white ring.
+A slider for a value on a scale, such as the opacity of the layers on the dashboard's maps. To filter by how sure AI is, use **AI confidence**. A 6px track filled in `color-sea` up to the thumb, and a 16px Sea Blue thumb with a white ring.
 
 ## Markup
 

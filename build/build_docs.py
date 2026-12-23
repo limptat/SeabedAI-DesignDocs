@@ -142,7 +142,8 @@ IMAGERY = []   # no background images yet: the login seabed floor is drawn on tw
 for f in LOGOS + IMAGERY: shutil.copy(SRC / f, OUT / "img" / f)
 # The cover pictures: the login's seabed floor, still, in each mode (see source/assets/Imagery/README.md)
 COVERS = ["cover-dark.jpg", "cover-light.jpg"]
-for f in COVERS: shutil.copy(DS / "assets" / "Imagery" / f, OUT / "img" / f)
+SHOTS = ["dashboard-dark.jpg", "dashboard-light.jpg"]   # the dashboard, for the Dashboard page: in these docs only, not in the kit
+for f in COVERS + SHOTS: shutil.copy(DS / "assets" / "Imagery" / f, OUT / "img" / f)
 for f in sorted(x.name for x in SRC.iterdir() if x.is_file() and x.name not in LOGOS + IMAGERY + FROM_LOGOS and not x.name.startswith(".")):
     print(f"NOTE  platform/assets/img/{f} is new: add it to LOGOS or IMAGERY in build_docs.py (and a note in source/assets) to publish it")   # same flat folder as platform, so the stylesheets' ../img/ paths work
 (OUT / "README.md").write_text((HERE / "folder_readme.md").read_text().replace("{DATE}", TODAY_LONG))
@@ -396,11 +397,11 @@ GUIDE = {m.group(1).strip(): m.group(2) for m in re.finditer(r"^## (.+?)\n(.*?)(
 cover_svg = ('<img class="cover-floor cover-for-dark" src="img/cover-dark.jpg" alt="" width="1600" height="760">'
              '<img class="cover-floor cover-for-light" src="img/cover-light.jpg" alt="" width="1600" height="760">')
 HERO = ("hero-art hero-floor", '<div class="hero-glow"></div><div class="hero-scrim"></div>')
-CARDS = [("colour", "Foundations", "Colour, type, spacing, size and radius, dark and light mode, and shadows."),
+CARDS = [("colour", "Foundations", "Colour, type, spacing, size and radius, dark and light mode, shadows, and how the dashboard is built."),
          ("c-button", "Components", "Buttons, icons, states and every other component, live, with code for every framework in the menu, its Tailwind source and plain CSS."),
          ("claude", "Build with Claude", "Give Claude these docs, then ask for the SeabedAI page you need."),
          ("token-files", "Reference", "Every file in the SeabedAI Design Kit, and which tokens each component class uses.")]
-cards = "".join(f'<a class="card-link" href="#{h}"><span class="card-title">{t}</span><span class="card-text">{d}</span><span class="card-go">{I_RIGHT}</span></a>' for h, t, d in CARDS)
+cards = "".join(f'<a class="card-link" href="#{h}"><span class="ds-card-title">{t}</span><span class="card-text">{d}</span><span class="card-go">{I_RIGHT}</span></a>' for h, t, d in CARDS)
 FILES = [("tailwind/styles.css", "With Tailwind v4: tokens, light mode and every component class, your main CSS file"),
          ("css/seabedai.css", "Without Tailwind: the same, compiled to plain CSS (one file to link)"),
          ("css/tokens.css", "Without Tailwind: the tokens only, as CSS variables"),
@@ -408,7 +409,7 @@ FILES = [("tailwind/styles.css", "With Tailwind v4: tokens, light mode and every
          ("tokens/seabedai-colors.ts", "Colours for canvas, D3 and WebGL, in any framework"),
          ("tokens/tokens.json", "Every token with its usage note"), ("tokens/tokens.dtcg.json", "W3C design-token JSON (Tokens Studio for Figma)"),
          ("fonts/", "Archivo and JetBrains Mono, variable woff2 (SIL OFL)"),
-         ("img/", "Logos and app icons (SVG and PNG), favicon and background images"), ("guidelines.md", "These guidelines as plain text"),
+         ("img/", "Logos and app icons (SVG and PNG), favicon and the cover pictures"), ("guidelines.md", "These guidelines as plain text"),
          ("llms.txt", "For Claude and other AI tools: what SeabedAI is and where everything is"),
          ("llms-full.txt", "Everything on this site in one plain-text file, for Claude and other AI tools"),
          ("CLAUDE.md", "SeabedAI's rules for Claude Code: put it in your project root")]
@@ -449,12 +450,12 @@ forced_preview = ('<div class="ds-stage"><div class="panel" style="padding:20px"
                   '<p class="mode-note">This panel follows the page.</p><div data-color-mode="dark" class="forced-demo"><span class="pill pill-warn">Awaiting review</span>'
                   '<span class="mode-note">This sonar view stays dark in both modes.</span></div></div></div>')
 page("colour-mode", "Foundations", "Dark and light mode", "Dark is the default and the brand's home. Light mode swaps the same tokens, so components never need a light version of their own.", [
-    sec("colour-mode", "How it works", "<ul><li>An attribute on <code>&lt;html&gt;</code> sets the mode: <code>data-color-mode=\"dark\"</code> (default) or <code>\"light\"</code>.</li><li>The colour tokens are redefined under that attribute, so every <code>bg-*</code>, <code>text-*</code> and <code>border-*</code> follows on its own.</li><li>The choice stays: on every page, after a reload and in every open tab. It also goes along to the other sites of the family: ASH, its four products and their Design Docs. It is saved in <code>localStorage</code> under <code>ash-family.colorMode</code> (and <code>seabedai.colorMode</code>), and every link takes it along (<code>page.html#dark</code>), because sites at different addresses don't share storage.</li><li>Switching is instant: no transitions while the mode changes.</li><li>Token names describe a role, not a hue: in light mode <code>color-ice</code> is the deep-water navy text and <code>color-abyss</code> the pale sea-mist page.</li></ul>"),
+    sec("colour-mode", "How it works", "<ul><li>An attribute on <code>&lt;html&gt;</code> sets the mode: <code>data-color-mode=\"dark\"</code> (default) or <code>\"light\"</code>.</li><li>The colour tokens are redefined under that attribute, so every <code>bg-*</code>, <code>text-*</code> and <code>border-*</code> follows on its own.</li><li>The choice stays: on every page, after a reload and in every open tab. Every link takes it along (<code>page.html#dark</code>), so it also arrives where storage is blocked or not shared.</li><li><strong>SeabedAI keeps a mode of its own</strong>, apart from the ASH website, as the other three platforms do. Its pages have <code>data-own-mode</code> on <code>&lt;html&gt;</code>, and the choice is saved under <code>seabedai.colorMode.platform</code>.</li><li><strong>The login page always opens in dark</strong>, whatever mode the website is in: it has <code>data-own-mode=\"dark\"</code>. A switch made there holds in that tab, and goes along when you sign in.</li><li>The ASH website and the family's Design Docs, this site included, share one choice: <code>ash-family.colorMode</code>.</li><li>Switching is instant: no transitions while the mode changes.</li><li>Token names describe a role, not a hue: in light mode <code>color-ice</code> is the deep-water navy text and <code>color-abyss</code> the pale sea-mist page.</li></ul>"),
     sec("colour-mode", "Keeping an area dark", "<p>Put <code>data-color-mode=\"dark\"</code> on any element to keep it dark inside a light page. A sonar viewer can, so its echoes stay true. Switch modes to see it.</p>"
         f'<figure class="example"><div class="ex-preview stripes">{forced_preview}</div>{code_window([("HTML", "html", FORCED)])}</figure>'),
     sec("colour-mode", "One-off light tweaks", "<p>With Tailwind, the stylesheet adds a <code>light:</code> variant for the rare change that only light mode needs. It skips anything inside a forced-dark area. Without Tailwind, write the same as a <code>[data-color-mode=\"light\"]</code> selector.</p>" + code_window([("HTML", "html", '<div class="bg-sea/10 light:bg-sea/[0.07]">…</div>')])),
-    sec("colour-mode", "Switching modes", "<p><code>js/color-mode.js</code> is the same script SeabedAI uses, in plain JavaScript, so it works in any framework. Load it in the <code>&lt;head&gt;</code>, before the stylesheet. It sets the mode before the first paint, wires up every <a href=\"#c-modeswitch\">Mode switch</a> on the page (buttons with <code>data-set-mode</code>), saves the choice, takes it along with every link, keeps open tabs in step, turns transitions off while the mode changes, and updates the <code>theme-color</code> meta.</p>"
-        + code_window([("index.html", "html", '<script src="/js/color-mode.js"></script>\n<link rel="stylesheet" href="/styles.css">')])
+    sec("colour-mode", "Switching modes", "<p><code>js/color-mode.js</code> is the same script SeabedAI uses, in plain JavaScript, so it works in any framework. Load it in the <code>&lt;head&gt;</code>, before the stylesheet, and put <code>data-own-mode</code> on <code>&lt;html&gt;</code> (<code>data-own-mode=\"dark\"</code> on the login page). It sets the mode before the first paint, wires up every <a href=\"#c-modeswitch\">Mode switch</a> on the page (buttons with <code>data-set-mode</code>), saves the choice, takes it along with every link, keeps open tabs in step, turns transitions off while the mode changes, and updates the <code>theme-color</code> meta.</p>"
+        + code_window([("index.html", "html", '<html lang="en" data-own-mode>   <!-- the login page: data-own-mode="dark" -->\n<head>\n  <script src="/js/color-mode.js"></script>\n  <link rel="stylesheet" href="/styles.css">')])
         + "<p>From your own code, use <code>SeabedAI.colorMode</code>: <code>set('light')</code>, <code>toggle()</code>, <code>get()</code>, and <code>subscribe(fn)</code> to redraw canvas drawings when the mode changes. Links need nothing. When a script opens a page, let it take the mode along: <code>location.href = SeabedAI.colorMode.carry('home.html')</code>.</p>"
         + code_window([("color-mode.js", "js", MODE_JS)])),
 ])
@@ -469,11 +470,11 @@ def swatch(n):
     return (f'<article class="ds-swatch" id="tok-{n}"><div class="chips">{chips}</div><div class="swatch-body">'
             f'<div class="token-row"><code class="token">--{n}</code>{copy_btn(f"var(--{n})", f"Copy var(--{n})")}</div>'
             f'<p class="tw"><code>{tw_color(n)}</code></p><p class="usage">{md_inline(t["usage"])}</p></div></article>')
-GROUPS_C = [("Brand", ["color-signature", "color-sea", "color-electric", "color-aqua", "color-ice"]), ("Surfaces", ["color-abyss", "color-trench", "color-hull", "color-deep"]),
+GROUPS_C = [("Brand", ["color-signature", "color-sea", "color-electric", "color-aqua"]), ("Text", ["color-ice", "color-foam", "color-mist"]), ("Surfaces", ["color-abyss", "color-trench", "color-hull", "color-deep"]),
             ("Status", ["color-ok", "color-warn", "color-alert", "color-info"]),
             ("Solid marks", ["color-ok-mark", "color-warn-mark", "color-alert-mark", "color-on-mark"]),
-            ("Data", ["color-mist", "color-shade"])]
-TEXT = ["color-ice", "color-mist", "color-electric", "color-aqua", "color-ok", "color-warn", "color-alert", "color-info"]; GROUNDS = ["color-abyss", "color-trench", "color-hull"]
+            ("Shadow", ["color-shade"])]
+TEXT = ["color-ice", "color-foam", "color-mist", "color-electric", "color-aqua", "color-ok", "color-warn", "color-alert", "color-info"]; GROUNDS = ["color-abyss", "color-trench", "color-hull"]
 def grade(r): return ("AA", "pass") if r >= 4.5 else (("Large text", "large") if r >= 3 else ("Fails", "fail"))
 crow = []
 for n in TEXT:
@@ -483,9 +484,26 @@ for n in TEXT:
             r = ratio(rgb(cval(n, m)), rgb(cval(g, m))); lab, c = grade(r)
             cells.append(f'<span class="ratio">{r:.2f}</span> <span class="grade grade-{c}">{lab}</span>')
     crow.append(cells)
+# The maps' own colours (--map-*), read from platform's stylesheet: a table on the Colour page and in llms-full.txt
+MAP_USE = {"sea": "Deep water, the map's ground", "shoal": "Shoal water, blended in as it gets shallower", "land": "Land, flat and quiet", "coast": "Coastlines", "contour": "Depth contours",
+           "border": "Borders", "label": "Place names on land, depths", "label-sea": "Names on water", "halo": "Behind a label, so it reads on any data", "ground": "Tools and labels that float on a map or a profile",
+           "signal": "The survey: lines, horizons, the vessel's track", "signal-soft": "The same, quieter: lines still to sail", "text": "Text on a map label", "line": "Scale and guide lines",
+           "conf-lo": "AI confidence: the least sure", "conf-mid": "AI confidence: in between", "conf-hi": "AI confidence: the surest"}
+def _map_vars(css):
+    return {k: re.sub(r"\s+", " ", v).strip() for k, v in re.findall(r"--map-([\w-]+)\s*:\s*([^;]+);", css)}
+_mb = re.search(r":root\s*\{([^}]*--map-sea[^}]*)\}\s*\[data-color-mode=\"light\"\]\s*\{([^}]*--map-sea[^}]*)\}", STYLES)
+MAP_D, MAP_L = (_map_vars(_mb.group(1)), _map_vars(_mb.group(2))) if _mb else ({}, {})
+if not _mb: print("NOTE  the --map-* colours were not found in platform's stylesheet: the Colour page leaves them out")
+for _k in MAP_D:
+    if _k not in MAP_USE: print(f"NOTE  --map-{_k} is new in platform's stylesheet: add what it is for to MAP_USE in build_docs.py")
+def map_chip(v, sea):   # on its own mode's water, so a see-through colour looks as it does on the map
+    return f'<span class="chip-dot" style="background:linear-gradient({esc(v)},{esc(v)}),{esc(sea)}"></span><code class="nowrap">{esc(v)}</code>'
+MAP_ROWS = [[f'<th scope="row"><div class="token-row"><code class="token">--map-{k}</code>{copy_btn(f"var(--map-{k})", f"Copy var(--map-{k})")}</div></th>', map_chip(v, MAP_D["sea"]), map_chip(MAP_L.get(k, v), MAP_L["sea"]), f'<span class="usage">{esc(MAP_USE.get(k, ""))}</span>'] for k, v in MAP_D.items()]
+for _k in MAP_D: SEARCH.append(dict(t=f"--map-{_k}", s=f"Colour · map · dark {MAP_D[_k]} · light {MAP_L.get(_k, MAP_D[_k])}", h="colour-map-colours", k=MAP_USE.get(_k, "")))
 gh = [f"Dark · {g[6:]}" for g in GROUNDS] + [f"Light · {g[6:]}" for g in GROUNDS]
 page("colour", "Foundations", "Colour", md_inline(T["color"]["note"]), [
     *[sec("colour", g, f'<div class="swatches">{"".join(swatch(n) for n in names)}</div>') for g, names in GROUPS_C],
+    *([sec("colour", "Map colours", "<p>The dashboard's maps and profiles are drawn on a canvas in colours of their own: a chart, not a satellite picture. Shoal water is tinted, land is quiet, and only the survey is bright. The last three are the scale of <a href=\"#c-confidence\">AI confidence</a>. Read them with <code>getComputedStyle</code>, and again when the mode changes.</p><div class=\"map-colours\">" + table(["Variable", "Dark", "Light", "Use"], MAP_ROWS, "scale") + "</div>")] if MAP_ROWS else []),
     sec("colour", "Text contrast", f'<p>Each text colour on each ground, in both modes (WCAG 2). <strong>AA</strong> is fine for any text; <strong>Large text</strong> only at 24px, or 19px bold, and up.</p>{table(["Text"] + gh, crow, "contrast")}'),
     sec("colour", "Using colour", md(GUIDE["Colour"])),
     sec("colour", "In code", code_window([("Tailwind", "html", '<section class="rounded-2xl border border-ice/[0.07] bg-trench p-5">\n  <h2 class="text-base font-semibold text-ice">Block 4C route survey</h2>\n  <p class="mt-1 text-sm text-ice/65">Last run 14:02 · 128 targets</p>\n</section>'),
@@ -496,12 +514,13 @@ page("colour", "Foundations", "Colour", md_inline(T["color"]["note"]), [
 TW_TYPE = {"type-display": "text-[clamp(2.2275rem,4.6656vw,4.05rem)] font-semibold leading-[0.97] tracking-[-0.025em] [font-stretch:125%]",
            "type-page-title": "text-[2rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]",
            "type-brand-title": "text-[1.8rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]",
-           "type-title-xl": "text-xl font-semibold", "type-title-lg": "text-lg font-semibold", "type-title": "text-base font-semibold",
+           "type-title-xl": "text-xl font-semibold", "type-card-title": "text-[15px] font-[650] tracking-[-0.005em]",
+           "type-figure": "text-5xl leading-none font-bold tracking-[-0.025em] [font-stretch:112%]", "type-figure-word": "text-[22px] leading-tight font-bold tracking-[-0.01em] [font-stretch:112%]", "type-title-lg": "text-lg font-semibold", "type-title": "text-base font-semibold",
            "type-lead": "text-lg leading-relaxed sm:text-xl", "type-body-lg": "text-base leading-relaxed", "type-body": "text-sm",
            "type-button": "text-sm font-semibold", "type-label": "text-[13px] font-medium", "type-caption": "text-xs",
            "type-badge": "text-xs font-bold tracking-wide", "type-micro": "text-[11px] font-medium",
            "type-mono": "font-mono text-[13px]", "type-mono-data": "font-mono text-lg", "type-mono-overlay": "font-mono text-[11px] sm:text-xs"}
-STRETCH = {"type-display": "125%", "type-page-title": "112%", "type-brand-title": "112%"}
+STRETCH = {"type-display": "125%", "type-page-title": "112%", "type-brand-title": "112%", "type-figure": "112%", "type-figure-word": "112%"}
 fams = ""
 for key, stack in T["type"]["families"].items():
     face = "Archivo" if key == "sans" else "JetBrains Mono"
@@ -571,18 +590,42 @@ page("shadow", "Foundations", "Shadow", md_inline(T["shadow"]["note"]) + " Switc
     sec("shadow", "Surfaces and elevation", md(GUIDE["Surfaces and elevation"])),
 ])
 
+# Dashboard: how the one screen is put together, with a picture of it in each mode (source/assets/Imagery)
+SHOT = ('<figure class="shot"><img class="shot-dark" src="img/dashboard-dark.jpg" alt="The SeabedAI dashboard in dark mode: one bar and a board of cards, with the vessel, the side-scan mosaic, the sub-bottom profile and the AI QC log" width="1600" height="900" loading="lazy">'
+        '<img class="shot-light" src="img/dashboard-light.jpg" alt="The SeabedAI dashboard in light mode: one bar and a board of cards, with the vessel, the side-scan mosaic, the sub-bottom profile and the AI QC log" width="1600" height="900" loading="lazy"></figure>')
+DASH_CLASSES = [["<code>.app-bar</code>", "The bar: 64px from 1024px wide, two rows on a phone. Its tools stay a step behind the project."],
+                ["<code>.board-scroll</code> <code>.board</code>", "The board, which fills the window under the bar. <code>is-movable</code> while cards can be dragged, <code>is-still</code> to place them without gliding."],
+                ["<code>.board-ghost</code>", "Where a dragged card will land."],
+                ["<code>.card</code> and its parts", 'One view of the survey. See <a href="#c-card">Card</a>.']]
+page("dashboard", "Foundations", "Dashboard", "SeabedAI is one screen: one bar and one board of cards. Every view of the survey is a card, built the same way.", [
+    sec("dashboard", "", SHOT),
+    sec("dashboard", "How it is built", md(GUIDE["The dashboard"])),
+    sec("dashboard", "Its parts", '<p>The bar has the <a href="#c-projectmenu">Project menu</a>, the project\'s status (a <a href="#c-pill">Pill</a>), a <a href="#c-segmented">Segmented control</a> for the layers on the maps, the <em>Cards</em> menu, the lock, the <a href="#c-modeswitch">Mode switch</a> and the account. '
+        'On the cards: <a href="#c-maptools">Map tools</a>, <a href="#c-confidence">AI confidence</a>, <a href="#c-readings">Readings</a>, <a href="#c-process">Process row</a> and <a href="#c-logentry">Log entry</a>.</p>'
+        + table(["Classes", "What they're for"], DASH_CLASSES)),
+])
+
 # Components
-ORDER = ["Button", "Tooltip", "Toast", "Panel", "Tab", "NavLink", "Field", "Pill", "Dialog", "ModeSwitch", "ProfileDropdown", "Toggle", "ValueBox", "Switch", "Progress", "Range"]
-LABEL = {"ModeSwitch": "Mode switch", "ValueBox": "Value box", "NavLink": "Nav link", "ProfileDropdown": "Profile dropdown"}
-KEYS = {"Switch": [".switch", ".group-label"], "Progress": [".progress"], "Range": [".range"], "Button": [".btn"], "Toggle": [".toggle", ".toggle-knob", ".toggle-on", ".toggle-off"], "ModeSwitch": [".mode-switch"], "Field": [".field", ".field-label", ".field-hint", ".field-error"],
+ORDER = ["Button", "Tooltip", "Toast", "Panel", "Tab", "NavLink", "Field", "Pill", "Dialog", "ModeSwitch", "ProfileDropdown", "Toggle", "ValueBox", "Switch", "Progress", "Range",
+         "Card", "Segmented", "Confidence", "ProjectMenu", "Process", "LogEntry", "MapTools", "Readings"]   # the second line: the dashboard's
+LABEL = {"Segmented": "Segmented control", "Confidence": "AI confidence", "ProjectMenu": "Project menu", "Process": "Process row", "LogEntry": "Log entry", "MapTools": "Map tools", "ModeSwitch": "Mode switch", "ValueBox": "Value box", "NavLink": "Nav link", "ProfileDropdown": "Profile dropdown"}
+KEYS = {"Card": [".card"], "Segmented": [".segmented"], "Confidence": [".conf"], "ProjectMenu": [".project-chip"], "Process": [".proc"], "LogEntry": [".entry"], "MapTools": [".map-tools"], "Readings": [".readings", ".tiles", ".gauge"],
+        "Switch": [".switch", ".group-label"], "Progress": [".progress"], "Range": [".range"], "Button": [".btn"], "Toggle": [".toggle", ".toggle-knob", ".toggle-on", ".toggle-off"], "ModeSwitch": [".mode-switch"], "Field": [".field", ".field-label", ".field-hint", ".field-error"],
         "ValueBox": [".value-box"], "Pill": [".pill", ".pill-live", ".live-dot"], "Toast": [".toast"], "NavLink": [".nav-link"], "Tab": [".tab"],
         "ProfileDropdown": [".user-chip", ".menu", ".menu-item", ".avatar"], "Panel": [".panel", ".panel-title", ".eyebrow-stat"], "Dialog": [".dialog"], "Tooltip": ["[data-tip]"]}
-TWKEYS = {"Switch": [".switch", ".group-label"], "Progress": [".progress"], "Range": [".range"], "Button": [".btn", ".btn-sm", ".btn-lg", ".btn-icon", ".btn-primary", ".btn-secondary", ".btn-ghost", ".btn-danger"],
+TWKEYS = {"Card": [".card", ".card-head", ".card-icon", ".card-title", ".card-tag", ".card-acts", ".card-act", ".card-move", ".card-grip", ".card-body", ".card-fill", ".card-list", ".card-foot", ".foot-row", ".foot-name", ".foot-meta",
+                   ".card-empty", ".card-empty-in", ".card-empty-title", ".card-empty-text", ".card-empty-busy", ".sketch"],
+          "Segmented": [".segmented"], "Confidence": [".conf", ".conf-count", ".conf-range"], "ProjectMenu": [".project-chip", ".menu-row", ".menu-tick", ".menu-act"],
+          "Process": [".proc", ".proc-main", ".proc-name", ".proc-sub", ".proc-state"], "LogEntry": [".entry", ".entry-mark", ".entry-text", ".entry-meta", ".entry-place", ".log-bar", ".log-select", ".log-chips"],
+          "MapTools": [".chart", ".chart-canvas", ".map-tools", ".map-tool", ".scale-bar", ".chart-tip"], "Readings": [".readings", ".tiles", ".gauge", ".gauge-word", ".gauge-sub"],
+          "Switch": [".switch", ".group-label"], "Progress": [".progress"], "Range": [".range"], "Button": [".btn", ".btn-sm", ".btn-lg", ".btn-icon", ".btn-primary", ".btn-secondary", ".btn-ghost", ".btn-danger"],
           "Toggle": [".toggle", ".toggle-knob", ".toggle-on", ".toggle-off"], "ModeSwitch": [".mode-switch", ".mode-switch-compact"],
           "Field": [".field", ".field-label"], "ValueBox": [".value-box"], "Pill": [".pill", ".pill-live", ".pill-idle", ".pill-warn", ".pill-alert", ".pill-info", ".live-dot"],
           "NavLink": [".nav-link"], "Tab": [".tab"], "ProfileDropdown": [".user-chip", ".chevron", ".menu", ".menu-item"],
           "Panel": [".panel", ".panel-title", ".eyebrow-stat"], "Dialog": [".dialog"], "Tooltip": ["[data-tip]"]}
-HINT = {"Switch": "Click a row to turn its layer on or off.", "Progress": "Each tone shows a different state.", "Range": "Drag the thumb, or use the arrow keys.", "Button": "Hover, press and tab through the buttons.", "Toggle": "Click a switch to turn it on or off.", "ModeSwitch": "Click the sun or the moon: it switches this whole page.",
+HINT = {"Card": "Point at a card to see Expand and Hide. The second one is empty, and leads.", "Segmented": "Click a side to choose it.", "Confidence": "Drag the thumb, or use the arrow keys.", "ProjectMenu": "Point at the selected project: its tick turns into ×.",
+        "Process": "One of each: done, running, waiting and not run yet.", "LogEntry": "An alert, a result and a record.", "MapTools": "Hover the buttons to see their tooltips.", "Readings": "A strip of readings, and a gauge with its tiles.",
+        "Switch": "Click a row to turn its layer on or off.", "Progress": "Each tone shows a different state.", "Range": "Drag the thumb, or use the arrow keys.", "Button": "Hover, press and tab through the buttons.", "Toggle": "Click a switch to turn it on or off.", "ModeSwitch": "Click the sun or the moon: it switches this whole page.",
         "Field": "Click into a field to see its focus ring.", "ValueBox": "Hover the icon buttons to see their tooltips.", "Pill": "The live dot pulses unless reduced motion is on.",
         "NavLink": "Hover a link, or click one to make it current.", "Tab": "Click a tab to select it.", "ProfileDropdown": "Click the button to close and open the menu.", "Tooltip": "Both tooltips are shown open here.",
         "Dialog": "Shown in place here; in the app it opens over a dimmed page."}
@@ -653,10 +696,13 @@ AI_RULES = f"""- Build screens from SeabedAI's component classes: {COMP_CLASSES}
 - Take every colour from the SeabedAI tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
 - Spacing, sizes and corners use Tailwind's standard scale on a 4px grid, as the tokens list. Controls are 40px tall (`h-10`), 32px in dense toolbars, 48px only for the one main action of an empty state.
 - Archivo (`font-sans`) for everything you read; JetBrains Mono (`font-mono`) for machine values: IDs, keys, file names, survey lines, detection labels, coordinates, measurements, counters.
-- Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as a sonar viewer.
+- Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet, and put `data-own-mode` on `<html>` (`data-own-mode="dark"` on the login page, which always opens in dark). Put `data-color-mode="dark"` on an area that must stay dark, such as a sonar viewer.
 - State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
 - One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
-- Status uses only the system colours (`ok`, `warn`, `alert`, `info`), always with its word. Brand colours never show a status. AI results are Electric Cyan and say their confidence in words (*Boulder 92%*); below 75% they say *Possible* and their box is dashed. Never colour alone.
+- Status uses only the system colours (`ok`, `warn`, `alert`, `info`), always with its word. Brand colours never show a status. AI results are Electric Cyan and say their confidence in words (*Boulder 92%*); below 75% they say *Possible* and are dashed. On a map, contacts take their colour from one blue scale (`--map-conf-lo`, `--map-conf-mid`, `--map-conf-hi`), never yellow to red. Never colour alone.
+- A view of the survey is a card (`card`): its header (`card-head`), what it shows (`card-body`), and a strip with the facts about it (`card-foot`). Don't lay facts over the data. Text on it comes in three inks: `text-ice` semibold for titles, figures and what needs a person, `text-foam` medium for names and controls, `text-mist` for labels, units and times.
+- An empty card says what will be there and gives the one thing to do about it (`card-empty`). Only the card with the next step has the primary button (`is-lead`).
+- What is running is `info` and leads; what is done keeps a small `ok` tick and the word *Done*.
 - Icon-only buttons need an `aria-label` and a `data-tip` tooltip with the same words. Keep the visible focus outline on everything interactive.
 - Icons come from Lucide (lucide.dev, ISC License): inline SVG line icons on a 24px grid, 2px stroke, `stroke="currentColor"`. Take any new icon from Lucide, so it matches.
 - Write the product name as one word, with AI in capitals: SeabedAI. Never split it (“Seabed AI”) or shorten it."""
@@ -740,7 +786,15 @@ page("token-files", "Reference", "Files", "Every file a developer needs, also in
 # Every other class in platform's stylesheet, with platform's own comment, so nothing in styles.css goes undocumented.
 DOC_CLASSES = {k[1:] for v in TWKEYS.values() for k in v if k.startswith(".")}
 UTILITY = re.compile(r"^(text|bg|border|ring|shadow|font|size|w|h|p[xytrbl]?|m[xytrbl]?)-")
-OTHER_NOTES = {"scroll-thin": "Thin, quiet scrollbar for lists and panels that scroll."}   # for classes platform leaves uncommented
+OTHER_NOTES = {"scroll-thin": "Thin, quiet scrollbar for lists and panels that scroll.",
+               "app-bar": "The dashboard's bar: the project and its status, which layers the maps show, the board's tools, the colour mode and the account.",
+               "is-floating": "A segmented control over a map or a profile, on a ground of its own.",
+               "tick": "The box before an item in a menu where any number can be on, such as Cards. is-on fills it.", "is-on": "The one that is on: a tick, a gauge's arc, the process whose log is open.",
+               "is-movable": "On the board, while its cards can be dragged and resized (the lock is open).",
+               "card-stage": "A card body with two views in one place, such as the sub-bottom profile and its map; stage-bar holds the control that switches them.",
+               "stage-bar": "A card body with two views in one place, such as the sub-bottom profile and its map; stage-bar holds the control that switches them.",
+               "stepper": "Previous and next around a name in a card's strip, such as the survey line of the sub-bottom profile.",
+               "is-off": "Off or without a signal: a hidden layer, or readings with nothing coming in."}   # for classes platform leaves uncommented
 other, note, order, seen, last = {}, "", [], set(), None
 for sel, b, e, text in TW_RULES:
     cm = re.match(r"\s*/\*(.*?)\*/", text, re.S)
@@ -769,7 +823,7 @@ for c in sorted(in_components - DOC_CLASSES - KNOWN_OTHER):
 other_rows = [[" ".join(f"<code>.{esc(c)}</code>" for c in other[k]), md_inline(esc(k))] for k in order]
 page("class-reference", "Reference", "Class reference", "Which tokens each component class uses, and every other class in the stylesheet. Each component class works live on its component page.", [
     sec("class-reference", "Classes", md(CLASSREF)),
-    sec("class-reference", "Other classes", "<p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/seabedai.css</code>, with what SeabedAI uses them for: the login page's seabed floor, the workspace parts ready for the next pages, and small helpers. This list is read from the stylesheet on every update.</p>"
+    sec("class-reference", "Other classes", "<p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/seabedai.css</code>, with what SeabedAI uses them for: the login page's seabed floor, the smaller parts of the dashboard, the workspace parts ready for the next pages, and small helpers. This list is read from the stylesheet on every update.</p>"
         + table(["Classes", "What they're for"], other_rows)),
 ])
 
@@ -779,9 +833,10 @@ page("class-reference", "Reference", "Class reference", "Which tokens each compo
 # Tailwind's standard scale while the colours are SeabedAI's own. A page not listed here goes last in its group, with a NOTE.
 GROUP_ORDER = ["Getting started", "Foundations", "Components", "Reference"]
 NAV_ORDER = ["overview", "logo", "claude",
-             "colour", "typography", "spacing", "size", "radius", "colour-mode", "shadow",
+             "colour", "typography", "spacing", "size", "radius", "colour-mode", "shadow", "dashboard",
              "c-button", "icons", "states", "c-tooltip", "c-toast", "c-panel", "c-tab", "c-navlink", "c-field", "c-pill",
              "c-dialog", "c-modeswitch", "c-profiledropdown", "c-toggle", "c-valuebox", "c-switch", "c-progress", "c-range",
+             "c-card", "c-segmented", "c-confidence", "c-projectmenu", "c-process", "c-logentry", "c-maptools", "c-readings",
              "token-files", "class-reference"]
 for q in PAGES:
     if q["id"] not in NAV_ORDER: print(f"NOTE  page {q['id']} has no place in NAV_ORDER (build_docs.py): it goes last in {q['group']}")
@@ -836,7 +891,8 @@ for n in ORDER:
     comps += f"### {LABEL.get(n, n)}\n\n{demote(rd, 2)}\n\n"
 others = "".join(f'- {", ".join("`." + c + "`" for c in other[k])}: {k}\n' for k in order if k != "—")
 MODE_MD = """- `data-color-mode="dark"` (the default) or `"light"` on `<html>` sets the mode. The colour tokens are redefined under it, so every `bg-*`, `text-*` and `border-*` follows on its own.
-- `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` (`ash-family.colorMode`, shared by ASH, its products and their docs, and `seabedai.colorMode`), keeps open tabs in step and adds the mode to every link (`page.html#dark`), so it goes along to sites at another address. From your own code: `SeabedAI.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
+- SeabedAI keeps a mode of its own, apart from the ASH website: put `data-own-mode` on `<html>` on every page, and `data-own-mode="dark"` on the login page, which always opens in dark (a switch made there holds in that tab, and goes along when you sign in).
+- `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` (`seabedai.colorMode.platform`), keeps open tabs in step and adds the mode to every link (`page.html#dark`), so it stays where storage is blocked. Without `data-own-mode`, a page shares the ASH website's choice (`ash-family.colorMode`), as the Design Docs do. From your own code: `SeabedAI.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
 - `data-color-mode="dark"` on any element keeps that area dark inside a light page (a sonar viewer, say).
 - With Tailwind, the `light:` variant is for the rare change only light mode needs; it skips anything inside a forced-dark area.
 - Canvas, D3 and WebGL drawings can't read CSS variables: import the palette from `tokens/seabedai-colors.ts` and redraw when the mode changes."""
@@ -960,7 +1016,7 @@ Every component, with code to copy for your framework, is in SeabedAI Design Doc
 """
 KIT_FILES = ["tailwind/styles.css", "css/seabedai.css", "css/tokens.css", "js/color-mode.js", "tokens/seabedai-colors.ts", "tokens/tokens.json",
              "tokens/tokens.dtcg.json", "guidelines.md", "llms-full.txt"] + sorted(f"fonts/{f.name}" for f in (OUT / "fonts").iterdir() if f.is_file()) \
-            + sorted(f"img/{f.name}" for f in (OUT / "img").iterdir() if f.is_file())
+            + sorted(f"img/{f.name}" for f in (OUT / "img").iterdir() if f.is_file() and f.name not in SHOTS)
 KIT_TEXTS = {"README.md": KIT_README, "CLAUDE.md": CLAUDE_MD}   # written straight into the kit, not served on their own
 KIT_JSON = json.dumps({"name": KIT, "root": "seabedai-design-kit/", "texts": KIT_TEXTS, "files": KIT_FILES}, ensure_ascii=False).replace("<", "\\u003c")
 search_json = json.dumps(SEARCH, ensure_ascii=False).replace("</", "<\\/")
@@ -971,7 +1027,7 @@ doc = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>designDocs</title>
-<meta name="claude:search" content="SeabedAI Design Docs: the brand's design tokens and guidelines, laid out like a framework documentation site, for developers using Tailwind or plain CSS in any frontend framework, with a top bar, a left sidebar of pages and an On this page list. People browse colour, type, spacing, size, radius and shadow tokens in dark and light mode, try live components, and copy CSS, Tailwind, TypeScript and JSON code. Also called a design system, style guide or token reference.">
+<meta name="claude:search" content="SeabedAI Design Docs: the brand's design tokens and guidelines, laid out like a framework documentation site, for developers using Tailwind or plain CSS in any frontend framework, with a top bar, a left sidebar of pages and an On this page list. People browse colour, type, spacing, size, radius and shadow tokens in dark and light mode, see how the survey dashboard is built, try live components, and copy CSS, Tailwind, TypeScript and JSON code. Also called a design system, style guide or token reference.">
 <meta name="theme-color" content="#020A1C">
 <meta name="description" content="SeabedAI Design Docs: the SeabedAI Design Kit's design tokens, components and guidelines, for any frontend framework, with Tailwind CSS v4 or plain CSS.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">

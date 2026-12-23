@@ -127,7 +127,7 @@ The basic container: a `color-trench` card with a 7% `color-ice` hairline and `r
 
 ## When to use
 
-Group one topic on a page: a step, a settings block, a survey's details, a target list. Panels sit on `color-abyss`. Don't nest panels; inside a panel, separate parts with a 1px `color-ice` 7–8% rule.
+Group one topic on a page: a step, a settings block, a survey's details. On the dashboard, use **Card**. Panels sit on `color-abyss`. Don't nest panels; inside a panel, separate parts with a 1px `color-ice` 7–8% rule.
 
 ## Markup
 
@@ -318,8 +318,8 @@ A status label: one or two words on a 10% tint of the status colour, with a 30% 
 
 ## In the product
 
-- **Targets** in every target list (proposed): the review state beside the target's name (*Boulder B-0412* · Awaiting review), compact (`h-6 gap-1.5 px-2 text-xs`).
-- **Run status** in the app header, after the nav (proposed): `pill-live` with a live dot and the count (*2 running*), or `pill-idle` *No runs in progress*.
+- **The project's status** in the dashboard's bar, beside its name: `pill-info` with a live dot while a process runs (*Processing*), `pill-live` with a live dot while the vessel is surveying (*Survey live*), or `pill-idle` (*Idle*).
+- **Targets** in a target list (proposed): the review state beside the target's name (*Boulder B-0412* · Awaiting review), compact (`h-6 gap-1.5 px-2 text-xs`).
 - **Survey limits** on a survey line, compact (`h-6 px-2.5 text-xs`): *Within limits* (`pill-live`), *Near limit* (`pill-warn`) or *Over limit* (`pill-alert`) against the towfish's limits. Its `title` lists the limits.
 
 ## Markup
@@ -357,7 +357,7 @@ The main navigation in the app header: full-height links, the current page in fu
 
 ## When to use
 
-Only for the top-level product areas: Surveys, Targets, Models and Reports (proposed until the app pages are designed). Use the short labels at every width. For switching views inside a page, use **Tab**.
+SeabedAI is one screen, the dashboard, and has no navigation, so nothing uses this yet. It is here for the day there are more pages, and it is the same as AIROV's and Smart GeoRisk's: only for the top-level product areas, with short labels at every width. For switching views inside a page, use **Tab**.
 
 ## Markup
 
@@ -499,11 +499,11 @@ In the app header (and at the top of the login panel). One per screen area; any 
 
 ## The consumer provides
 
-Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-color-mode` on `<html>`, saves the choice (`ash-family.colorMode`, shared by the whole ASH family), takes it along with every link, updates `aria-pressed` on every switch and the `theme-color` meta. See **Dark and light mode**.
+Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-color-mode` on `<html>`, saves the choice, takes it along with every link, updates `aria-pressed` on every switch and the `theme-color` meta. On a SeabedAI page (`data-own-mode` on `<html>`) the choice is SeabedAI's own, apart from the ASH website's; on the login page it holds in that tab. See **Dark and light mode**.
 
 ## Look
 
-Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.
+Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. In the dashboard's bar it is quieter: a 10% `color-ice` fill in both modes, so the project stays the first thing you read. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.
 """)
 
 # ── ProfileDropdown: the account button and the menu it opens (platform's app-user-menu) ──
@@ -569,7 +569,7 @@ The button is the same height as the mode switch (34px). Under 768px only the av
 
 ## Other dropdowns
 
-The same `.menu` and `.menu-item` classes make SeabedAI's other dropdowns, such as the survey picker and the target filters (proposed). For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in the target filters) with `aria-checked`, and show the state with a tick that is only visible when checked:
+The same `.menu` and `.menu-item` classes make SeabedAI's other dropdowns: the **Project menu** and the dashboard's *Cards* menu. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in *Cards*, with a `.tick` box that takes `is-on`) with `aria-checked`, and show one of several with a tick that is only visible when checked:
 
 ```html
 <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">
@@ -706,7 +706,7 @@ A compact on/off control for a list of settings: a 32 × 18 track whose knob sli
 
 ## When to use
 
-Many settings in one list, each taking effect at once, such as the survey mosaic's **Layers** (proposed). For a single live process with its state written inside (AI suggestions On/Off, Auto-detect), use **Toggle**, which turns green (`color-ok`). For a choice that waits for Save, use a checkbox in a form.
+Many settings in one list, each taking effect at once. (The dashboard's **Layers** card shows and hides its layers with an eye button on each row instead: `.layer`.) For a single live process with its state written inside (AI suggestions On/Off, Auto-detect), use **Toggle**, which turns green (`color-ok`). For a choice that waits for Save, use a checkbox in a form.
 
 ## Markup
 
@@ -722,7 +722,7 @@ Many settings in one list, each taking effect at once, such as the survey mosaic
 </div>
 ```
 
-Group rows under a `.group-label` (11px, uppercase, 0.12em tracking, `color-ice` at 45%). The survey mosaic would group its layers, for example *Seabed*, *Targets*, *Assets* and *Survey lines*.
+Group rows under a `.group-label` (11px, uppercase, 0.12em tracking, `color-ice` at 45%). A list of layers would group them, for example *Seabed*, *Targets*, *Assets* and *Survey lines*.
 
 The hint says what the layer shows, then where its data comes from and how often it updates, after a middle dot: *MBES grid, 1 m · Atlas Geosurvey, 2026*. The count on the right is how many items the layer draws; leave it out for layers that are a field or a display aid (Bathymetry, Grid).
 
@@ -791,6 +791,10 @@ A 6px bar that fills to show how far something has got: survey data coming in, a
 ## The consumer provides
 
 The width of the inner `span` (0–100%), `aria-valuenow` kept in step, and an accessible name. Put the number or state in text beside the bar too, such as *Ingesting · 64%*: the bar alone isn't enough. The fill eases to its new width over 700ms (none with reduced motion).
+
+## On the dashboard
+
+In the **Processing progress** card the bars sit in a `.bars` list, 4px tall. The one that is running takes `is-busy`: 6px, in `color-info`, with its name in semibold. Finished ones step back.
 """)
 
 # ── Range (layer opacity, thresholds) ────────────────────────────
@@ -810,7 +814,7 @@ r.addEventListener('input', function () {
 });
 """), """# Range
 
-A slider for a value on a scale, such as the opacity of a layer on the survey mosaic, or the confidence threshold for detections. A 6px track filled in `color-sea` up to the thumb, and a 16px Sea Blue thumb with a white ring.
+A slider for a value on a scale, such as the opacity of the layers on the dashboard's maps. To filter by how sure AI is, use **AI confidence**. A 6px track filled in `color-sea` up to the thumb, and a 16px Sea Blue thumb with a white ring.
 
 ## Markup
 
@@ -826,6 +830,476 @@ A slider for a value on a scale, such as the opacity of a layer on the survey mo
 ## The consumer provides
 
 `--value`, the filled share of the track, kept in step on `input`: `(value − min) / (max − min) × 100%`. Show the current value as text beside the slider, in mono. The native input gives keyboard support (arrow keys, Home, End).
+""")
+
+# ══ The dashboard's components (platform's home.html, board.js and home.js) ══
+MAGNET = icon('<path d="m12 15 4 4"/><path d="M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z"/><path d="m5 8 4 4"/>', cls="size-4")
+CHART = icon('<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>', cls="size-4")
+WORKFLOW = icon('<rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/>', cls="size-4")
+SCANSEARCH = icon('<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/>', cls="size-4")
+EXPAND = icon('<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>', cls="size-4")
+CLOSE = icon('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', cls="size-4")
+PIN = '<path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0"/><path d="M4.474 15h-.197a1 1 0 0 0-.969.753l-1.097 4.35a1.5 1.5 0 0 0 1.444 1.898L20.344 22a1.5 1.5 0 0 0 1.446-1.897l-1.098-4.35a1 1 0 0 0-.969-.753h-.197"/><circle cx="12" cy="8" r="2"/>'
+PINPLUS = '<path d="M19.914 11.105A7 7 0 0 0 20 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32 32 0 0 0 .824-.738"/><circle cx="12" cy="10" r="3"/><path d="M16 18h6"/><path d="M19 15v6"/>'
+PLAYLINE = '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>'
+WARN35 = icon('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>', cls="size-3.5")
+SPARK35 = icon('<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>', cls="size-3.5")
+MAPPIN3 = icon('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>', cls="size-3")
+TICK25 = icon('<path d="M20 6 9 17l-5-5"/>', sw="3.5", cls="size-2.5")
+def card_head(ico, title, tag="", count=""):
+    acts = "".join(f'<button type="button" class="card-act" aria-label="{a} {title}" data-tip="{a}">{i}</button>' for a, i in (("Expand", EXPAND), ("Hide", CLOSE)))
+    return (f'<header class="card-head"><span class="card-icon">{ico}</span><h2 class="card-title">{title}</h2>'
+            + (f'<span class="card-tag">{tag}</span>' if tag else "") + (f'<span class="count">{count}</span>' if count else "")
+            + f'<span class="card-acts">{acts}</span></header>')
+
+# ── Card ────────────────────────────────────────────────────────────────────
+C["Card"] = (page("Dashboard", 380, "Card", f"""
+<div class="ds-stage grid gap-3 sm:grid-cols-2">
+  <section class="card relative h-80" data-card="prog" aria-label="Processing progress">
+    {card_head(CHART, "Processing progress")}
+    <div class="card-body"><div class="card-fill">
+      <div><p class="big-figure"><span>95</span><span class="big-unit">%</span></p><p class="big-note">About 25 s left</p></div>
+      <ul class="bars">
+        <li><p><span>Side-scan</span><span class="bar-value">7 of 7 lines</span></p><div class="progress" data-tone="done"><span style="width:100%"></span></div></li>
+        <li class="is-busy"><p><span>Sub-bottom</span><span class="bar-value">9 of 12 lines</span></p><div class="progress"><span style="width:81%"></span></div></li>
+        <li><p><span>Magnetometer</span><span class="bar-value">6 of 6 lines</span></p><div class="progress" data-tone="done"><span style="width:100%"></span></div></li>
+      </ul>
+    </div></div>
+  </section>
+  <section class="card relative h-80 is-empty" aria-label="Processes">
+    {card_head(WORKFLOW, "Processes")}
+    <div class="card-body"></div>
+    <div class="card-empty is-lead"><div class="card-empty-in">
+      <span class="empty-icon">{icon(PINPLUS, cls="size-5")}</span>
+      <p class="card-empty-title">Start with a project</p>
+      <p class="card-empty-text">Create one, then run a process on its survey files.</p>
+      <button type="button" class="btn btn-primary btn-sm mt-4">New project</button>
+    </div></div>
+  </section>
+</div>
+"""), """# Card
+
+One view of the survey on the dashboard, always built the same way: a header, what it shows, and a strip with the facts about it.
+
+## When to use
+
+Every view on the dashboard is a card: a map, a profile, a gauge, a list. Nothing covers the data that can sit beside it, so facts go in the strip under a map, not over it. For a settings block or a step on an ordinary page, use **Panel**.
+
+## Markup
+
+```html
+<section class="card" aria-labelledby="card-mag">
+  <header class="card-head">
+    <span class="card-icon"><svg class="size-4" …>…</svg></span>
+    <h2 class="card-title" id="card-mag">Magnetometer</h2>
+    <span class="card-tag">Maggy</span>
+    <span class="card-acts">
+      <button type="button" class="card-act" aria-label="Expand Magnetometer" data-tip="Expand">…</button>
+      <button type="button" class="card-act" aria-label="Hide Magnetometer" data-tip="Hide">…</button>
+    </span>
+  </header>
+  <div class="card-body">
+    <!-- what it shows: a .chart (map or profile), or .card-fill (add .card-list to scroll) -->
+    <div class="card-foot">
+      <div class="foot-row"><p class="foot-name">Residual field</p><p class="foot-meta">6 lines · up to 135 nT</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Empty: what will be here, and the one thing to do about it -->
+<div class="card-empty is-lead">
+  <div class="card-empty-in">
+    <span class="empty-icon"><svg class="size-5" …>…</svg></span>
+    <p class="card-empty-title">Start with a project</p>
+    <p class="card-empty-text">Create one, then run a process on its survey files.</p>
+    <button type="button" class="btn btn-primary btn-sm mt-4">New project</button>
+  </div>
+</div>
+```
+
+## The consumer provides
+
+A size and a place. `.card` is positioned absolutely, because the board places it (see **Dashboard**); outside a board, give it `relative` and a height. It is a size container named `card`, so its parts adapt to the card and not to the window: a low card drops its icon, its spark line or its tiles before it drops a fact.
+
+## Header
+
+44px: a 16px icon in the brand colour (`color-electric`, by day `color-sea`), the title (15px, 650), the file type in mono if there is one (*XTF*, *Coda*, *Maggy*) and a `.count`. **Expand** and **Hide** appear when the card is pointed at or reached with the keyboard, and always on touch screens.
+
+## Empty
+
+An empty card says what will be there and gives the one thing to do about it, over a faint sketch of what is coming (`.sketch`). Only the card that holds the next step gets `is-lead`: a coloured icon, a large title and the only primary button on the board. The others wait quietly behind it.
+
+## Moving and resizing
+
+On a board that can move (`.board.is-movable`), a card is dragged by its header and resized by its corner (`.card-grip`). With the keyboard, Tab to its **Move** button (`.card-move`, seen only on focus): the arrows swap it with the card beside it, Shift and the arrows resize it.
+""")
+
+# ── Segmented ───────────────────────────────────────────────────────────────
+C["Segmented"] = (page("Actions", 92, "Segmented", """
+<div class="ds-stage ds-row" style="gap:24px">
+  <div class="segmented" role="group" aria-label="Layers on the maps">
+    <button type="button" aria-pressed="true">Project</button>
+    <button type="button" aria-pressed="false">All layers</button>
+  </div>
+  <div class="segmented is-floating" role="group" aria-label="View">
+    <button type="button" aria-pressed="true">Profile</button>
+    <button type="button" aria-pressed="false">Map</button>
+  </div>
+</div>
+""", script="""
+document.querySelectorAll('.segmented > button').forEach(function (b) {
+  b.addEventListener('click', function () { b.parentElement.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); });
+});
+"""), """# Segmented
+
+Two or three choices side by side in a pill, one of them always on, in `color-sea`.
+
+## When to use
+
+A choice that changes what is on screen at once: **Project** or **All layers** on the maps, **Profile** or **Map** on the sub-bottom card. For views of one panel with a lot in each, use **Tab**; for a single on or off, use **Toggle**. With more than three choices, use a menu.
+
+## Markup
+
+```html
+<div class="segmented" role="group" aria-label="Layers on the maps">
+  <button type="button" aria-pressed="true">Project</button>
+  <button type="button" aria-pressed="false">All layers</button>
+</div>
+
+<!-- Over a map or a profile: a ground of its own, so it reads on any data -->
+<div class="segmented is-floating" role="group" aria-label="View">…</div>
+```
+
+## The consumer provides
+
+A name for the group (`aria-label`), one or two words for each choice, and `aria-pressed="true"` on one button at a time. A choice that makes no sense yet is `disabled`, not hidden.
+
+## Look
+
+32px (`size-control-sm`), `radius-full`, a 10% border. The chosen side is `color-sea` with a white semibold label (4.98:1); the others are `color-foam`.
+""")
+
+# ── Confidence ──────────────────────────────────────────────────────────────
+C["Confidence"] = (page("Dashboard", 200, "Confidence", f"""
+<div class="ds-stage" style="max-width:460px">
+  <section class="card relative h-36" aria-label="Side-scan mosaic">
+    {card_head(SCANSEARCH, "Side-scan mosaic", "XTF")}
+    <div class="card-foot">
+      <div class="foot-row"><p class="foot-name">Subsea survey</p><p class="foot-meta">7 lines · 2.58 m/px · 15.4% covered</p></div>
+      <label class="conf"><span>Contacts from <b data-conf-value>60%</b></span><span class="conf-count"><b>1,202</b> in the survey</span>
+        <input type="range" class="conf-range" min="30" max="85" step="5" value="60" style="--value:54.5%" aria-label="Show contacts from this AI confidence" data-conf></label>
+    </div>
+  </section>
+</div>
+""", script="""
+var r = document.querySelector('[data-conf]'), out = document.querySelector('[data-conf-value]');
+r.addEventListener('input', function () {
+  r.style.setProperty('--value', ((r.value - r.min) / (r.max - r.min)) * 100 + '%');
+  out.textContent = r.value + '%';
+});
+"""), """# Confidence
+
+How sure AI is, as one scale of blue from faint to bright. The scale is also the filter: slide it to keep only what AI is surer of.
+
+## When to use
+
+Under a map or a mosaic that shows what AI found. The dots on the map take their colour from the same scale, so the slider is their key too. For any other value on a scale, use **Range**.
+
+## Markup
+
+```html
+<label class="conf">
+  <span>Contacts from <b>60%</b></span>
+  <span class="conf-count"><b>557</b> of 1,202</span>
+  <input type="range" class="conf-range" min="30" max="85" step="5" value="60"
+         style="--value: 54.5%" aria-label="Show contacts from this AI confidence">
+</label>
+```
+
+## The consumer provides
+
+`--value`, the share of the track to dim, kept in step on `input`: `(value − min) / (max − min) × 100%`; the percentage and the count in words; and `aria-valuetext` with both (*60 percent, 557 contacts*).
+
+## The scale
+
+| Value | Dark | Light | Means |
+| --- | --- | --- | --- |
+| `--map-conf-lo` | `#3E87A8` | `#6FAFD0` | The least sure |
+| `--map-conf-mid` | `#16B4E0` | `#026BE3` | In between |
+| `--map-conf-hi` | `#C4F3FF` | `#00246B` | The surest |
+
+## Rules
+
+- One hue only. Yellow to red reads as a warning, and a contact AI is unsure of is not an error.
+- The number is always there too: in the label (*Boulder 92%*), the tooltip or the log. Colour is never the only signal.
+- Under 75%, a contact is dashed and says *Possible* (*Possible debris 68%*); so does a traced horizon (*Possible H2 68%*).
+""")
+
+# ── ProjectMenu ─────────────────────────────────────────────────────────────
+C["ProjectMenu"] = (page("Navigation", 330, "Project menu", f"""
+<div class="ds-stage">
+  <button type="button" class="project-chip" aria-haspopup="menu" aria-expanded="true" aria-controls="pm-menu">
+    <span class="text-electric light:text-sea">{icon(PIN, cls="size-[18px]")}</span>
+    <span class="sr-only">Project:</span><span class="truncate">Sandakan Harbour</span>
+    {CHEVRON_UI}
+  </button>
+  <div id="pm-menu" class="menu mt-2 w-80" role="menu" aria-label="Project">
+    <div class="p-1.5"><p class="px-2.5 pt-1.5 pb-1 text-xs font-medium text-ice/55">Projects</p>
+      <div class="menu-row" role="none">
+        <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">{icon(PIN, cls="size-4 shrink-0 text-ice/50")}<span class="min-w-0 flex-1"><span class="block truncate text-ice">Sandakan Harbour</span><span class="block text-xs font-normal text-ice/55">Sample survey · 3 of 4 processed</span></span>{icon('<path d="M20 6 9 17l-5-5"/>', cls="menu-tick size-4 shrink-0 text-electric light:text-sea")}</button>
+        <button type="button" role="menuitem" class="menu-act" aria-label="Close Sandakan Harbour" data-tip="Close project" data-tip-up>{icon('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', sw="2.5", cls="size-3")}</button>
+      </div>
+      <button type="button" role="menuitemradio" aria-checked="false" class="menu-item">{icon(PIN, cls="size-4 shrink-0 text-ice/50")}<span class="min-w-0 flex-1"><span class="block truncate text-ice">Harbour crossing</span><span class="block text-xs font-normal text-ice/55">0 of 4 processed</span></span></button>
+    </div>
+    <div class="h-px bg-ice/[0.08]" role="separator"></div>
+    <div class="p-1.5"><button type="button" role="menuitem" class="menu-item">{icon(PINPLUS, cls="size-4 shrink-0 text-ice/50")}New project</button></div>
+  </div>
+</div>
+"""), """# ProjectMenu
+
+The project you are in is the title of the dashboard. Its name opens the list of projects.
+
+## When to use
+
+Once, at the left of the dashboard's bar, beside the logo. The status of the project follows it as a **Pill** (*Processing*, *Survey live*, *Idle*).
+
+## Markup
+
+```html
+<button type="button" class="project-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="projects">
+  <svg class="size-[18px] text-electric light:text-sea" …>…</svg>
+  <span class="sr-only">Project:</span><span class="truncate">Sandakan Harbour</span>
+  <svg class="chevron size-4 shrink-0 text-ice/50 transition-transform" …>…</svg>
+</button>
+
+<div id="projects" class="menu mt-2 w-80" role="menu" aria-label="Project" hidden>
+  <div class="p-1.5">
+    <!-- The selected project: pointed at, its tick turns into × (Close project) -->
+    <div class="menu-row" role="none">
+      <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">
+        <span class="min-w-0 flex-1">Sandakan Harbour</span>
+        <svg class="menu-tick size-4 shrink-0 text-electric light:text-sea" …>…</svg>
+      </button>
+      <button type="button" role="menuitem" class="menu-act" aria-label="Close Sandakan Harbour" data-tip="Close project" data-tip-up>…×…</button>
+    </div>
+    <button type="button" role="menuitemradio" aria-checked="false" class="menu-item">Harbour crossing</button>
+  </div>
+  <div class="h-px bg-ice/[0.08]" role="separator"></div>
+  <div class="p-1.5"><button type="button" role="menuitem" class="menu-item">New project</button></div>
+</div>
+```
+
+## No project yet
+
+The button says **Select a project** and takes `is-unset`: a step quieter, in `color-foam`.
+
+## An item with an action of its own
+
+`.menu-row` holds a menu item and one small action. Pointed at or focused, the item's tick (`.menu-tick`) turns into the action (`.menu-act`); on touch screens both are there. Closing a project deletes nothing, and its processes keep running, so it needs no confirmation.
+
+## The consumer provides
+
+The project's name and how far it has got (*3 of 4 processed*), and the same menu behaviour as **Profile dropdown**.
+""")
+
+# ── Process ─────────────────────────────────────────────────────────────────
+DONE_MARK = f'<span class="proc-state text-ok"><span class="state-mark state-done">{TICK25}</span>Done</span>'
+C["Process"] = (page("Dashboard", 260, "Process row", f"""
+<div class="ds-stage" style="max-width:400px">
+  <ul class="overflow-hidden rounded-2xl border border-ice/10 bg-trench">
+    <li class="proc"><button type="button" class="proc-main"><span class="proc-name">Side-scan mosaic</span><span class="proc-sub">7 XTF lines</span></button>{DONE_MARK}</li>
+    <li class="proc is-busy"><button type="button" class="proc-main"><span class="proc-name">Sub-bottom horizons</span><span class="proc-sub">12 Coda lines</span></button><span class="proc-state is-busy"><span class="live-dot"></span><span>81%</span></span></li>
+    <li class="proc"><button type="button" class="proc-main" disabled><span class="proc-name">Magnetometer residuals</span><span class="proc-sub">6 Maggy lines</span></button><span class="proc-state text-ice/60">Waiting</span></li>
+    <li class="proc"><button type="button" class="proc-main" disabled><span class="proc-name">Positioning QC</span><span class="proc-sub">GNSS and INS logs</span></button><button type="button" class="btn btn-secondary btn-sm" aria-label="Run Positioning QC">{icon(PLAYLINE, cls="size-3")}Run</button></li>
+  </ul>
+</div>
+"""), """# Process
+
+One process on the survey's files: what it does, what it reads, and how far it has got.
+
+## When to use
+
+In the **Processes** card. The row opens the process's log; the right side is its state, or **Run** when it has not been run yet.
+
+## Markup
+
+```html
+<ul>
+  <li class="proc">
+    <button type="button" class="proc-main" aria-label="Show the log of Side-scan mosaic">
+      <span class="proc-name">Side-scan mosaic</span><span class="proc-sub">7 XTF lines</span>
+    </button>
+    <span class="proc-state text-ok"><span class="state-mark state-done">…tick…</span>Done</span>
+  </li>
+  <li class="proc is-busy">
+    <button type="button" class="proc-main">…</button>
+    <span class="proc-state is-busy"><span class="live-dot"></span>81%</span>
+  </li>
+</ul>
+```
+
+## States
+
+| State | Class | Look |
+| --- | --- | --- |
+| Not run | none, `.proc-main` is `disabled` | A **Run** button (`btn-secondary btn-sm`) |
+| Waiting | none | The word *Waiting* |
+| Running | `is-busy` on the row and the state | `color-info`: a 7% tint, a live dot and the percentage; the name in `color-ice`, semibold |
+| Done | `text-ok` on the state, with a `.state-done` mark | A small green tick and the word, in `color-ok` |
+| Its log is open | `is-on` | A Sea Blue tint |
+
+The running one leads: it alone has a tint, a semibold name and a larger figure. Finished ones keep a small green *Done*.
+""")
+
+# ── LogEntry ────────────────────────────────────────────────────────────────
+PLACE = f'<button type="button" class="link tap entry-place" aria-label="Show on map">{MAPPIN3}Map</button>'
+C["LogEntry"] = (page("Dashboard", 300, "Log entry", f"""
+<div class="ds-stage" style="max-width:400px">
+  <ol class="overflow-hidden rounded-2xl border border-ice/10 bg-trench">
+    <li class="entry" data-type="alert"><span class="entry-mark">{WARN35}</span><div class="min-w-0"><p class="entry-text"><span class="sr-only">Alert: </span>Gas hides H2 on part of L09. Check the trace there.</p><p class="entry-meta"><time>16:37</time><span>Sub-bottom</span>{PLACE}</p></div></li>
+    <li class="entry" data-type="result"><span class="entry-mark">{SPARK35}</span><div class="min-w-0"><p class="entry-text">Buried channel below H1, about 8 m deep.</p><p class="entry-meta"><time>16:34</time><span>Sub-bottom</span>{PLACE}</p></div></li>
+    <li class="entry" data-type="info"><span class="entry-mark"></span><div class="min-w-0"><p class="entry-text">Swell and tide removed.</p><p class="entry-meta"><time>16:27</time><span>Sub-bottom</span></p></div></li>
+  </ol>
+</div>
+"""), """# LogEntry
+
+A line in the AI QC log: what a process did, what AI found, and what it wants a person to check.
+
+## When to use
+
+In the **AI QC log** card, newest first. An alert asks for a person, a result is worth reading, and the rest is a record.
+
+## Markup
+
+```html
+<ol>
+  <li class="entry" data-type="alert">
+    <span class="entry-mark"><svg class="size-3.5" …>…triangle-alert…</svg></span>
+    <div class="min-w-0">
+      <p class="entry-text"><span class="sr-only">Alert: </span>Gas hides H2 on part of L09. Check the trace there.</p>
+      <p class="entry-meta">
+        <time>16:37</time><span>Sub-bottom</span>
+        <button type="button" class="link tap entry-place" aria-label="Show on map">…Map</button>
+      </p>
+    </div>
+  </li>
+</ol>
+```
+
+## Types
+
+| `data-type` | Mark | Text |
+| --- | --- | --- |
+| `alert` | The amber triangle, on an amber tint | `color-ice`, semibold |
+| `result` | AI's spark, in `color-electric` (light `color-sea`) | `color-ice`, medium |
+| `info` | A small grey dot | `color-mist`, 12.5px |
+
+## The consumer provides
+
+One short sentence that says what happened, with the figure in it (*about 8 m deep*), and for an alert what to do (*Check the trace there.*); the time; the process; and **Map** when the entry has a place. Add `data-fresh` to a new entry: it fades in once, and stays still with reduced motion.
+
+Filter the list with chips above it (`.log-chips` with `.chip`): *All*, *Alerts* and *Results*, each with its `.count`.
+""")
+
+# ── MapTools ────────────────────────────────────────────────────────────────
+def map_tool(label, body, extra=""): return f'<button type="button" class="map-tool" aria-label="{label}" data-tip="{label}" data-tip-left{extra}>{icon(body, cls="size-4")}</button>'
+C["MapTools"] = (page("Dashboard", 220, "Map tools", f"""
+<div class="ds-stage">
+  <div class="chart h-44 overflow-hidden rounded-2xl">
+    <div class="map-tools" role="group" aria-label="Map tools">
+      {map_tool("Zoom in", '<path d="M5 12h14"/><path d="M12 5v14"/>')}
+      {map_tool("Zoom out", '<path d="M5 12h14"/>')}
+      {map_tool("Zoom to survey", '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>')}
+      {map_tool("Follow vessel", '<line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/>', ' aria-pressed="true"')}
+    </div>
+    <div class="scale-bar" aria-hidden="true"><span>1 km</span><i style="width:62px"></i></div>
+  </div>
+</div>
+"""), """# MapTools
+
+The few controls every map has, top right, and its scale, bottom left.
+
+## When to use
+
+On every chart on the dashboard (`.chart`), in the same corner and the same order: zoom in, zoom out, zoom to the survey, then follow the vessel where there is one. Anything else about the data goes in the strip under the map.
+
+## Markup
+
+```html
+<div class="chart">
+  <canvas class="chart-canvas" tabindex="0" role="application"
+          aria-label="Vessel position map. Arrow keys pan, plus and minus zoom."></canvas>
+  <div class="map-tools" role="group" aria-label="Map tools">
+    <button type="button" class="map-tool" aria-label="Zoom in" data-tip="Zoom in" data-tip-left>…</button>
+    <button type="button" class="map-tool" aria-label="Follow vessel" data-tip="Follow vessel" data-tip-left aria-pressed="true">…</button>
+  </div>
+  <div class="scale-bar" aria-hidden="true"><span>1 km</span><i style="width: 62px"></i></div>
+</div>
+```
+
+## The consumer provides
+
+The map itself, drawn in the `--map-*` colours (see **Colour**), with the keyboard doing what the buttons do; the scale's width for the current zoom; and `aria-pressed` on a tool that stays on.
+
+## Look
+
+28px buttons on `--map-ground`, so they read on any data. A tool that is on is `color-electric` on a 15% tint (light: `color-sea`). In a low card the tools lie in a row. `.scale-bar` is mono, 10.5px.
+""")
+
+# ── Readings ────────────────────────────────────────────────────────────────
+C["Readings"] = (page("Dashboard", 330, "Readings", f"""
+<div class="ds-stage grid items-start gap-6 sm:grid-cols-2">
+  <dl class="readings rounded-2xl border border-ice/10 bg-trench p-4">
+    <div><dt>Latitude</dt><dd>5°47.162′N</dd></div><div><dt>Longitude</dt><dd>118°01.756′E</dd></div><div><dt>Speed</dt><dd>4.1 <i>kn</i></dd></div>
+    <div><dt>Course</dt><dd>117.1°</dd></div><div><dt>Heading</dt><dd>117.9°</dd></div><div><dt>Depth</dt><dd>16.3 <i>m</i></dd></div>
+  </dl>
+  <div class="flex flex-col gap-4 rounded-2xl border border-ice/10 bg-trench p-4" data-tone="ok">
+    <div class="gauge"><svg viewBox="0 0 200 112" aria-hidden="true"><path data-seg="0" d="M18.05 97.13A82 82 0 0 1 40.02 44.08"/><path data-seg="1" d="M44.08 40.02A82 82 0 0 1 97.13 18.05"/><path data-seg="2" d="M102.87 18.05A82 82 0 0 1 155.92 40.02"/><path data-seg="3" d="M159.98 44.08A82 82 0 0 1 181.95 97.13" class="is-on"/><g data-needle style="transform:rotate(161deg)"><path d="M100 100L42 100" class="needle"/><circle cx="100" cy="100" r="6" class="hub"/></g></svg>
+      <p class="gauge-word">Excellent</p><p class="gauge-sub">HDOP 0.68 · 19 sats</p></div>
+    <dl class="tiles"><div><dt>Fix</dt><dd>RTK</dd></div><div><dt>Accuracy</dt><dd>0.04 <i>m</i></dd></div><div><dt>Age</dt><dd>1 <i>s</i></dd></div></dl>
+  </div>
+</div>
+"""), """# Readings
+
+Live figures from the survey: a strip of label and value (`.readings`), a few tiles (`.tiles`), and a gauge for one overall quality (`.gauge`).
+
+## When to use
+
+- **`.readings`**: the facts under a map, up to six, as in **Vessel position**. As a card's strip it is also `card-foot`.
+- **`.tiles`**: two or three figures that explain the big one above them.
+- **`.gauge`**: one quality with a word for it, as in **Positioning quality**. Never for progress (use **Progress**).
+
+## Markup
+
+```html
+<dl class="card-foot readings">
+  <div><dt>Speed</dt><dd>4.1 <i>kn</i></dd></div>
+  <div><dt>Depth</dt><dd>16.3 <i>m</i></dd></div>
+</dl>
+
+<div data-tone="ok">
+  <div class="gauge">
+    <svg viewBox="0 0 200 112" aria-hidden="true">…four arcs, a needle…</svg>
+    <p class="gauge-word">Excellent</p>
+    <p class="gauge-sub">HDOP 0.68 · 19 sats</p>
+  </div>
+  <dl class="tiles">
+    <div><dt>Accuracy</dt><dd>0.04 <i>m</i></dd></div>
+  </dl>
+</div>
+```
+
+## The consumer provides
+
+The value and its unit, the unit in `<i>` (smaller, `color-mist`). Figures are mono and tabular, so they don't jump as they change. For the gauge: `data-tone` (`ok`, `warn`, `alert`, or `off` with no signal) around it, `is-on` on the arc the needle is in, and the needle's `rotate()`.
+
+## No signal
+
+`is-off` on `.readings` takes the weight out of the values; the gauge gets `data-tone="off"` and says *No signal*. Show a dash (–) for a missing value, never a zero.
+
+## Rules
+
+The gauge's word says the quality; its colour only repeats it. The drawing is hidden from screen readers, so the word and the figures must be complete on their own.
 """)
 
 # Components that were merged into others: their old folders go

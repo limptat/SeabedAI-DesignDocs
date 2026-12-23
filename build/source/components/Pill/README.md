@@ -13,8 +13,8 @@ A status label: one or two words on a 10% tint of the status colour, with a 30% 
 
 ## In the product
 
-- **Targets** in every target list (proposed): the review state beside the target's name (*Boulder B-0412* · Awaiting review), compact (`h-6 gap-1.5 px-2 text-xs`).
-- **Run status** in the app header, after the nav (proposed): `pill-live` with a live dot and the count (*2 running*), or `pill-idle` *No runs in progress*.
+- **The project's status** in the dashboard's bar, beside its name: `pill-info` with a live dot while a process runs (*Processing*), `pill-live` with a live dot while the vessel is surveying (*Survey live*), or `pill-idle` (*Idle*).
+- **Targets** in a target list (proposed): the review state beside the target's name (*Boulder B-0412* · Awaiting review), compact (`h-6 gap-1.5 px-2 text-xs`).
 - **Survey limits** on a survey line, compact (`h-6 px-2.5 text-xs`): *Within limits* (`pill-live`), *Near limit* (`pill-warn`) or *Over limit* (`pill-alert`) against the towfish's limits. Its `title` lists the limits.
 
 ## Markup

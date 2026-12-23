@@ -268,16 +268,26 @@
     if (sw) { sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')); return; }
     const tab = t.closest('[role="tab"]');
     if (tab) { $$('[role="tab"]', tab.closest('[role="tablist"]')).forEach((o) => o.setAttribute('aria-selected', String(o === tab))); return; }
-    const chip = t.closest('.user-chip');
+    const part = t.closest('.segmented > button, .log-chips > .chip');
+    if (part) { $$('button', part.parentElement).forEach((o) => o.setAttribute('aria-pressed', String(o === part))); return; }
+    const chip = t.closest('.user-chip, .project-chip');
     if (chip) {
       const open = chip.getAttribute('aria-expanded') !== 'true';
       chip.setAttribute('aria-expanded', String(open));
       const menu = document.getElementById(chip.getAttribute('aria-controls') || '');
-      if (menu && menu.closest('.ex-preview')) menu.hidden = !open;   // the Profile dropdown example opens and closes its menu
+      if (menu && menu.closest('.ex-preview')) menu.hidden = !open;   // the Profile dropdown and Project menu examples open and close their menus
       return;
     }
     const pressed = t.closest('[aria-pressed]');
     if (pressed) pressed.setAttribute('aria-pressed', String(pressed.getAttribute('aria-pressed') !== 'true'));
+  });
+  /* Sliders fill up to their thumb, and say their value */
+  document.addEventListener('input', (e) => {
+    const r = e.target;
+    if (!r.matches || !r.matches('.ex-preview input[type="range"]')) return;
+    r.style.setProperty('--value', `${((r.value - r.min) / (r.max - r.min)) * 100}%`);
+    const out = $('[data-range-value], [data-conf-value]', r.closest('label'));
+    if (out) out.textContent = `${r.value}%`;
   });
   $$('.ex-preview form').forEach((f) => f.addEventListener('submit', (e) => e.preventDefault()));
 

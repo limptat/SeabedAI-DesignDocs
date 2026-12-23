@@ -36,7 +36,7 @@ The button is the same height as the mode switch (34px). Under 768px only the av
 
 ## Other dropdowns
 
-The same `.menu` and `.menu-item` classes make SeabedAI's other dropdowns, such as the survey picker and the target filters (proposed). For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in the target filters) with `aria-checked`, and show the state with a tick that is only visible when checked:
+The same `.menu` and `.menu-item` classes make SeabedAI's other dropdowns: the **Project menu** and the dashboard's *Cards* menu. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in *Cards*, with a `.tick` box that takes `is-on`) with `aria-checked`, and show one of several with a tick that is only visible when checked:
 
 ```html
 <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">

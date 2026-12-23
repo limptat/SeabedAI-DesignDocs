@@ -17,8 +17,8 @@ In the app header (and at the top of the login panel). One per screen area; any 
 
 ## The consumer provides
 
-Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-color-mode` on `<html>`, saves the choice (`ash-family.colorMode`, shared by the whole ASH family), takes it along with every link, updates `aria-pressed` on every switch and the `theme-color` meta. See **Dark and light mode**.
+Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-color-mode` on `<html>`, saves the choice, takes it along with every link, updates `aria-pressed` on every switch and the `theme-color` meta. On a SeabedAI page (`data-own-mode` on `<html>`) the choice is SeabedAI's own, apart from the ASH website's; on the login page it holds in that tab. See **Dark and light mode**.
 
 ## Look
 
-Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.
+Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. In the dashboard's bar it is quieter: a 10% `color-ice` fill in both modes, so the project stays the first thing you read. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.

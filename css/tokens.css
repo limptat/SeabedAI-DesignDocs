@@ -8,6 +8,7 @@
   --color-electric: #00CCFF;   /* Electric Cyan: focus, selection */
   --color-aqua: #45D6C5;       /* Aqua Teal: brand, never a status */
   --color-ice: #E8F2F6;        /* text; hairlines and tints at low opacity */
+  --color-foam: #B4C8D4;       /* second ink: names, controls, running text */
   --color-abyss: #030F18;      /* page background */
   --color-trench: #071A27;     /* panels, dialogs */
   --color-hull: #0F2838;       /* menus, toasts, raised controls */
@@ -33,6 +34,7 @@
   --color-electric: #0079A8;
   --color-aqua: #00857A;
   --color-ice: #0A1A25;
+  --color-foam: #33495A;
   --color-abyss: #EEF4F7;
   --color-trench: #FFFFFF;
   --color-hull: #FFFFFF;

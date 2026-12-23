@@ -29,7 +29,7 @@ designDocs/
 │  ├─ tokens.json           every token with its usage note
 │  └─ tokens.dtcg.json      W3C design-token format (Tokens Studio for Figma)
 ├─ fonts/                   Archivo and JetBrains Mono, variable woff2 (SIL Open Font License)
-├─ img/                     logos and app icons (SVG and PNG), favicon, and the cover pictures of the seabed floor
+├─ img/                     logos and app icons (SVG and PNG), favicon, the cover pictures of the seabed floor, and the dashboard in each mode
 └─ build/                   for maintainers: the scripts that make everything above (see build/README.md). Leave it out of the upload.
 ```
 
@@ -41,10 +41,10 @@ Building with Claude? Give it the address of the site's `llms.txt`. In a project
 
 - **With Tailwind v4 (recommended):** use the kit's `tailwind/styles.css` as your main CSS file, as it is, and put its `fonts/` and `img/` in your static folder (`public/` in most frameworks). Tailwind finds your class names on its own.
 - **Without Tailwind:** put the kit's `css/`, `fonts/` and `img/` side by side in your static folder and link `css/seabedai.css`. The component classes work as they are.
-- **Colour mode:** load `js/color-mode.js` in the `<head>`, before the stylesheet. It sets `data-color-mode="dark"` (default) or `"light"` on `<html>` and runs every mode switch.
+- **Colour mode:** load `js/color-mode.js` in the `<head>`, before the stylesheet. It sets `data-color-mode="dark"` (default) or `"light"` on `<html>` and runs every mode switch. SeabedAI keeps a mode of its own: put `data-own-mode` on `<html>` (`data-own-mode="dark"` on the login page, which always opens in dark).
 
 Every component page has its code for HTML, React, Next.js, Gatsby, Vue, Nuxt, Angular, Svelte, SolidJS, Qwik and Laravel (pick one in the menu on any code example), its Tailwind source and its plain CSS.
 
 ## Keeping it in step
 
-Everything outside `build/` is generated, last on 22 December 2026. To change it, edit the source and rebuild with `python3 build/build.py` (see `build/README.md`), then upload the site again. Don't edit the generated files by hand.
+Everything outside `build/` is generated, last on 23 December 2026. To change it, edit the source and rebuild with `python3 build/build.py` (see `build/README.md`), then upload the site again. Don't edit the generated files by hand.

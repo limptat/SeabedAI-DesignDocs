@@ -4,7 +4,7 @@ A compact on/off control for a list of settings: a 32 × 18 track whose knob sli
 
 ## When to use
 
-Many settings in one list, each taking effect at once, such as the survey mosaic's **Layers** (proposed). For a single live process with its state written inside (AI suggestions On/Off, Auto-detect), use **Toggle**, which turns green (`color-ok`). For a choice that waits for Save, use a checkbox in a form.
+Many settings in one list, each taking effect at once. (The dashboard's **Layers** card shows and hides its layers with an eye button on each row instead: `.layer`.) For a single live process with its state written inside (AI suggestions On/Off, Auto-detect), use **Toggle**, which turns green (`color-ok`). For a choice that waits for Save, use a checkbox in a form.
 
 ## Markup
 
@@ -20,7 +20,7 @@ Many settings in one list, each taking effect at once, such as the survey mosaic
 </div>
 ```
 
-Group rows under a `.group-label` (11px, uppercase, 0.12em tracking, `color-ice` at 45%). The survey mosaic would group its layers, for example *Seabed*, *Targets*, *Assets* and *Survey lines*.
+Group rows under a `.group-label` (11px, uppercase, 0.12em tracking, `color-ice` at 45%). A list of layers would group them, for example *Seabed*, *Targets*, *Assets* and *Survey lines*.
 
 The hint says what the layer shows, then where its data comes from and how often it updates, after a middle dot: *MBES grid, 1 m · Atlas Geosurvey, 2026*. The count on the right is how many items the layer draws; leave it out for layers that are a field or a display aid (Bathymetry, Grid).
 

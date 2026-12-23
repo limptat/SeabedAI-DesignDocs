@@ -242,10 +242,15 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
 .card-link { position: relative; display: grid; gap: 4px; padding: 16px 44px 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--color-trench); text-decoration: none; transition: border-color .15s; }
 .card-link:hover { border-color: color-mix(in oklab, var(--color-ice) 22%, transparent); }
 .card-link:focus-visible { outline: 2px solid var(--color-electric); outline-offset: 2px; }
-.card-title { font-size: 15px; font-weight: 600; color: var(--color-ice); }
+.ds-card-title { font-size: 15px; font-weight: 600; color: var(--color-ice); }
 .card-text { font-size: 14px; line-height: 1.55; color: var(--muted); }
 .card-go { position: absolute; top: 16px; right: 14px; color: var(--faint); }
 .card-go svg { width: 16px; height: 16px; }
+
+.map-colours .token { white-space: nowrap; }
+.map-colours .chip-dot { display: inline-block; width: 28px; height: 20px; border-radius: 5px; border: 1px solid var(--line); vertical-align: -5px; margin-right: 8px; }
+.shot { margin: 0 0 16px; } .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-xl); }
+:where([data-color-mode="light"]) .shot .shot-dark, :where([data-color-mode="dark"]) .shot .shot-light { display: none; }
 
 /* Assets */
 .assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
