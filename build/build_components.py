@@ -282,7 +282,7 @@ Every icon-only button gets one, with the same words as its `aria-label`. Also f
 
 ## Look
 
-`color-abyss` text on `color-ice` (light on dark, dark on light), 12px medium, `radius-md`, `shadow-tip`. It opens below the control, aligned to its right edge, 6px away. A disabled control shows no tooltip.
+`color-abyss` text on `color-ice` (light on dark, dark on light), 12px medium, `radius-md`, `shadow-tip`. It opens below the control, aligned to its right edge, 6px away. A disabled control shows no tooltip, and a tap on a touch screen doesn't open one, so it never stays hanging.
 """)
 
 # ── Pill ────────────────────────────────────────────────────────────────────
@@ -318,7 +318,7 @@ A status label: one or two words on a 10% tint of the status colour, with a 30% 
 
 ## In the product
 
-- **The project's status** in the dashboard's bar, beside its name: `pill-info` with a live dot while a process runs (*Processing*), `pill-live` with a live dot while the vessel is surveying (*Survey live*), or `pill-idle` (*Idle*).
+- **Released** beside a layer in the dashboard's **Layers** card (`pill-live pill-sm`). The project's own status is not a pill: it is the line under its name (see **Project menu**).
 - **Targets** in a target list (proposed): the review state beside the target's name (*Boulder B-0412* · Awaiting review), compact (`h-6 gap-1.5 px-2 text-xs`).
 - **Survey limits** on a survey line, compact (`h-6 px-2.5 text-xs`): *Within limits* (`pill-live`), *Near limit* (`pill-warn`) or *Over limit* (`pill-alert`) against the towfish's limits. Its `title` lists the limits.
 
@@ -503,7 +503,7 @@ Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-co
 
 ## Look
 
-Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. In the dashboard's bar it is quieter: a 10% `color-ice` fill in both modes, so the project stays the first thing you read. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.
+Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.
 """)
 
 # ── ProfileDropdown: the account button and the menu it opens (platform's app-user-menu) ──
@@ -513,17 +513,15 @@ C["ProfileDropdown"] = (page("Navigation", 300, "Profile dropdown", f"""
     <div class="flex justify-end">
       <button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="true" aria-controls="pd-menu">
         <span class="grid size-7 shrink-0 place-items-center rounded-full bg-sea text-xs font-semibold text-white" aria-hidden="true">AR</span>
-        <span class="max-w-32 truncate text-sm font-medium">Aisha Rahman</span>
+        <span class="person max-w-32 truncate text-sm font-medium">Aisha Rahman</span>
         {CHEVRON_UI}
       </button>
     </div>
     <div id="pd-menu" class="menu mt-2 w-64" role="menu" aria-label="Account">
-      <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">
-        <dt class="text-xs text-ice/55">Name</dt>
-        <dd class="truncate text-sm font-semibold">Aisha Rahman</dd>
-        <dt class="text-xs text-ice/55">Role</dt>
-        <dd><span class="inline-flex items-center gap-1.5 rounded-md border border-ice/10 bg-ice/[0.05] px-2 py-0.5 text-xs font-medium text-ice/85">Geophysicist</span></dd>
-      </dl>
+      <div class="flex items-center gap-3 px-4 py-3.5">
+        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sea text-[11px] font-semibold text-white" aria-hidden="true">AR</span>
+        <div class="min-w-0"><p class="person truncate text-sm font-semibold">Aisha Rahman</p><p class="text-xs text-ice/55">Signed in</p></div>
+      </div>
       <div class="h-px bg-ice/[0.08]" role="separator"></div>
       <div class="p-1.5">
         <button type="button" role="menuitem" class="menu-item">{LOGOUT4}Sign out</button>
@@ -533,7 +531,7 @@ C["ProfileDropdown"] = (page("Navigation", 300, "Profile dropdown", f"""
 </div>
 """), """# ProfileDropdown
 
-The account button at the right of the app header, and the menu it opens with the user's name, role and Sign out. The button shows an initials avatar, the user's name and a chevron. The menu (`role="menu"`) sits on `color-hull` with `radius-xl` and `shadow-menu`, and fades and drops 4px into place in 150ms.
+The account button at the right of the app header, and the menu it opens with who is signed in and Sign out. The button shows an initials avatar, the user's name and a chevron. The menu (`role="menu"`) sits on `color-hull` with `radius-xl` and `shadow-menu`, and fades and drops 4px into place in 150ms.
 
 ## Markup
 
@@ -541,12 +539,15 @@ The account button at the right of the app header, and the menu it opens with th
 <div class="relative">
   <button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">
     <span class="grid size-7 place-items-center rounded-full bg-sea text-xs font-semibold text-white" aria-hidden="true">AR</span>
-    <span class="hidden max-w-32 truncate text-sm font-medium md:block">Aisha Rahman</span>
-    <span class="sr-only md:hidden">Account menu</span>
+    <span class="person hidden max-w-40 truncate text-sm font-medium sm:block">Aisha Rahman</span>
+    <span class="sr-only sm:hidden">Account menu</span>
     <svg class="chevron hidden size-4 text-ice/50 sm:block" …>…</svg>
   </button>
   <div id="user-menu" class="menu absolute top-full right-0 z-50 mt-2 w-64" role="menu" aria-label="Account" tabindex="-1" hidden>
-    <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">…</dl>
+    <div class="flex items-center gap-3 px-4 py-3.5">
+      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sea text-[11px] font-semibold text-white" aria-hidden="true">AR</span>
+      <div class="min-w-0"><p class="person truncate text-sm font-semibold">Aisha Rahman</p><p class="text-xs text-ice/55">Signed in</p></div>
+    </div>
     <div class="h-px bg-ice/[0.08]" role="separator"></div>
     <div class="p-1.5">
       <button type="button" role="menuitem" class="menu-item"><svg class="size-4" …>…</svg>Sign out</button>
@@ -557,11 +558,11 @@ The account button at the right of the app header, and the menu it opens with th
 
 ## The consumer provides
 
-The user's initials, name and role; `aria-expanded` on the button kept in step with the menu; and keyboard behaviour: arrow keys move between items, Escape and an outside click close the menu and return focus to the button. Any headless menu does this for you: Radix or Headless UI (React), Headless UI (Vue), Angular CDK Menu, or a few lines of plain JavaScript.
+The user's initials and name; `aria-expanded` on the button kept in step with the menu; and keyboard behaviour: arrow keys move between items, Escape and an outside click close the menu and return focus to the button. Any headless menu does this for you: Radix or Headless UI (React), Headless UI (Vue), Angular CDK Menu, or a few lines of plain JavaScript.
 
 ## Responsive
 
-The button is the same height as the mode switch (34px). Under 768px only the avatar shows (the name moves into the menu); the chevron hides under 640px. The chevron turns 180° while the menu is open.
+The button is the same height as the mode switch (34px). Under 640px only the avatar shows; the name is in the menu. The chevron turns 180° while the menu is open.
 
 ## Menu items
 
@@ -569,7 +570,7 @@ The button is the same height as the mode switch (34px). Under 768px only the av
 
 ## Other dropdowns
 
-The same `.menu` and `.menu-item` classes make SeabedAI's other dropdowns: the **Project menu** and the dashboard's *Cards* menu. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in *Cards*, with a `.tick` box that takes `is-on`) with `aria-checked`, and show one of several with a tick that is only visible when checked:
+The same `.menu` and `.menu-item` classes make SeabedAI's other dropdowns: the **Project menu** and the **View menu**. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number, as in *View*, with a `.tick` box that takes `is-on`) with `aria-checked`, and show one of several with a tick that is only visible when checked:
 
 ```html
 <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">
@@ -672,7 +673,7 @@ C["Switch"] = (page("Actions", 330, "Switch", """
     <p class="group-label px-2 pt-2 pb-1">Seabed</p>
     <div class="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-ice/[0.04]" data-row data-key="key-wind">
       <button type="button" role="switch" aria-checked="true" class="switch" aria-labelledby="sw-wind" aria-describedby="sw-wind-hint"></button>
-      <span class="min-w-0 flex-1 leading-tight"><span id="sw-wind" class="block truncate text-sm font-medium">Bathymetry</span><span id="sw-wind-hint" class="mt-0.5 block truncate text-xs text-ice/50">MBES grid, 1 m · Atlas Geosurvey, 2026</span></span>
+      <span class="min-w-0 flex-1 leading-tight"><span id="sw-wind" class="block truncate text-sm font-medium">Bathymetry</span><span id="sw-wind-hint" class="mt-0.5 block truncate text-xs text-ice/50">MBES grid, 1 m · 2026</span></span>
     </div>
     <div id="key-wind" class="mb-2 ml-[1.375rem] border-l border-ice/10 py-1 pr-2 pl-3" aria-label="Depth key">
       <span class="block h-1.5 rounded-full" style="background:linear-gradient(90deg, rgba(0,204,255,1), rgba(2,107,227,1), rgba(0,51,143,1))"></span>
@@ -681,7 +682,7 @@ C["Switch"] = (page("Actions", 330, "Switch", """
     <p class="group-label px-2 pt-2 pb-1">Targets</p>
     <div class="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-ice/[0.04]" data-row>
       <button type="button" role="switch" aria-checked="true" class="switch" aria-labelledby="sw-ais" aria-describedby="sw-ais-hint"></button>
-      <span class="min-w-0 flex-1 leading-tight"><span id="sw-ais" class="block truncate text-sm font-medium">AI detections</span><span id="sw-ais-hint" class="mt-0.5 block truncate text-xs text-ice/50">Boulders, debris, pockmarks · per survey</span></span>
+      <span class="min-w-0 flex-1 leading-tight"><span id="sw-ais" class="block truncate text-sm font-medium">AI detections</span><span id="sw-ais-hint" class="mt-0.5 block truncate text-xs text-ice/50">By AI · per survey</span></span>
       <span class="shrink-0 font-mono text-xs text-ice/55">128</span>
     </div>
     <div class="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-ice/[0.04]" data-row>
@@ -716,7 +717,7 @@ Many settings in one list, each taking effect at once. (The dashboard's **Layers
           aria-labelledby="layer-targets" aria-describedby="layer-targets-hint"></button>
   <span class="min-w-0 flex-1 leading-tight">
     <span id="layer-targets" class="block truncate text-sm font-medium">AI detections</span>
-    <span id="layer-targets-hint" class="mt-0.5 block truncate text-xs text-ice/50">Boulders, debris, pockmarks · per survey</span>
+    <span id="layer-targets-hint" class="mt-0.5 block truncate text-xs text-ice/50">By AI · per survey</span>
   </span>
   <span class="shrink-0 font-mono text-xs text-ice/55">128</span>
 </div>
@@ -724,7 +725,7 @@ Many settings in one list, each taking effect at once. (The dashboard's **Layers
 
 Group rows under a `.group-label` (11px, uppercase, 0.12em tracking, `color-ice` at 45%). A list of layers would group them, for example *Seabed*, *Targets*, *Assets* and *Survey lines*.
 
-The hint says what the layer shows, then where its data comes from and how often it updates, after a middle dot: *MBES grid, 1 m · Atlas Geosurvey, 2026*. The count on the right is how many items the layer draws; leave it out for layers that are a field or a display aid (Bathymetry, Grid).
+The hint says what the layer shows, then where its data comes from and how often it updates, after a middle dot: *MBES grid, 1 m · 2026*. The count on the right is how many items the layer draws; leave it out for layers that are a field or a display aid (Bathymetry, Grid).
 
 ## A key under the row
 
@@ -829,7 +830,7 @@ A slider for a value on a scale, such as the opacity of the layers on the dashbo
 
 ## The consumer provides
 
-`--value`, the filled share of the track, kept in step on `input`: `(value − min) / (max − min) × 100%`. Show the current value as text beside the slider, in mono. The native input gives keyboard support (arrow keys, Home, End).
+`--value`, the filled share of the track, kept in step on `input`: `(value − min) / (max − min) × 100%`. Show the current value as text beside the slider, in mono. The native input gives keyboard support (arrow keys, Home, End). On a touch screen 28px of the track takes the finger; it looks as thin as before.
 """)
 
 # ══ The dashboard's components (platform's home.html, board.js and home.js) ══
@@ -923,7 +924,11 @@ A size and a place. `.card` is positioned absolutely, because the board places i
 
 ## Header
 
-44px: a 16px icon in the brand colour (`color-electric`, by day `color-sea`), the title (15px, 650), the file type in mono if there is one (*XTF*, *Coda*, *Maggy*) and a `.count`. **Expand** and **Hide** appear when the card is pointed at or reached with the keyboard, and always on touch screens.
+44px: a 16px icon in the brand colour (`color-electric`, by day `color-sea`), the title (15px, 650), the file type in mono if there is one (*XTF*, *Coda*, *Maggy*) and a `.count`. **Expand** and **Hide** appear when the card is pointed at or reached with the keyboard, and always on touch screens. In a card under 200px wide the icon goes, and on a touch screen the two buttons too, so the title is never cut.
+
+## Expanded
+
+`is-open` puts the card over the whole board (`.board.has-open`): nothing scrolls behind it, the other cards are `inert`, and Escape or the same button takes it back.
 
 ## Empty
 
@@ -937,10 +942,10 @@ On a board that can move (`.board.is-movable`), a card is dragged by its header 
 # ── Segmented ───────────────────────────────────────────────────────────────
 C["Segmented"] = (page("Actions", 92, "Segmented", """
 <div class="ds-stage ds-row" style="gap:24px">
-  <div class="segmented" role="group" aria-label="Layers on the maps">
-    <button type="button" aria-pressed="true">Project</button>
-    <button type="button" aria-pressed="false">All layers</button>
-  </div>
+  <div role="menu" aria-label="View"><div class="segmented is-quiet" role="group" aria-label="Mosaic layers">
+    <button type="button" role="menuitemradio" aria-checked="true">This project</button>
+    <button type="button" role="menuitemradio" aria-checked="false">All released</button>
+  </div></div>
   <div class="segmented is-floating" role="group" aria-label="View">
     <button type="button" aria-pressed="true">Profile</button>
     <button type="button" aria-pressed="false">Map</button>
@@ -948,7 +953,7 @@ C["Segmented"] = (page("Actions", 92, "Segmented", """
 </div>
 """, script="""
 document.querySelectorAll('.segmented > button').forEach(function (b) {
-  b.addEventListener('click', function () { b.parentElement.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); });
+  b.addEventListener('click', function () { b.parentElement.querySelectorAll('button').forEach(function (o) { o.setAttribute(o.hasAttribute('aria-checked') ? 'aria-checked' : 'aria-pressed', String(o === b)); }); });
 });
 """), """# Segmented
 
@@ -956,27 +961,33 @@ Two or three choices side by side in a pill, one of them always on, in `color-se
 
 ## When to use
 
-A choice that changes what is on screen at once: **Project** or **All layers** on the maps, **Profile** or **Map** on the sub-bottom card. For views of one panel with a lot in each, use **Tab**; for a single on or off, use **Toggle**. With more than three choices, use a menu.
+A choice that changes what is on screen at once: **Profile** or **Map** on the sub-bottom card, **This project** or **All released** for the mosaics in the **View menu**. For views of one panel with a lot in each, use **Tab**; for a single on or off, use **Toggle**. With more than three choices, use a menu.
 
 ## Markup
 
 ```html
-<div class="segmented" role="group" aria-label="Layers on the maps">
-  <button type="button" aria-pressed="true">Project</button>
-  <button type="button" aria-pressed="false">All layers</button>
+<div class="segmented" role="group" aria-label="View">
+  <button type="button" aria-pressed="true">Profile</button>
+  <button type="button" aria-pressed="false">Map</button>
 </div>
 
 <!-- Over a map or a profile: a ground of its own, so it reads on any data -->
 <div class="segmented is-floating" role="group" aria-label="View">…</div>
+
+<!-- In a menu: squarer, like the rows around it. Its buttons are menu items -->
+<div class="segmented is-quiet" role="group" aria-label="Mosaic layers">
+  <button type="button" role="menuitemradio" aria-checked="true">This project</button>
+  <button type="button" role="menuitemradio" aria-checked="false">All released</button>
+</div>
 ```
 
 ## The consumer provides
 
-A name for the group (`aria-label`), one or two words for each choice, and `aria-pressed="true"` on one button at a time. A choice that makes no sense yet is `disabled`, not hidden.
+A name for the group (`aria-label`), one or two words for each choice, and `aria-pressed="true"` (in a menu `aria-checked="true"`) on one button at a time. A choice that makes no sense yet is `disabled`, not hidden.
 
 ## Look
 
-32px (`size-control-sm`), `radius-full`, a 10% border. The chosen side is `color-sea` with a white semibold label (4.98:1); the others are `color-foam`.
+32px (`size-control-sm`), `radius-full`, a 10% border; in a menu 36px with 10px corners and no border. The chosen side is `color-sea` with a white semibold label (4.98:1); the others are `color-foam`.
 """)
 
 # ── Confidence ──────────────────────────────────────────────────────────────
@@ -985,7 +996,7 @@ C["Confidence"] = (page("Dashboard", 200, "Confidence", f"""
   <section class="card relative h-36" aria-label="Side-scan mosaic">
     {card_head(SCANSEARCH, "Side-scan mosaic", "XTF")}
     <div class="card-foot">
-      <div class="foot-row"><p class="foot-name">Subsea survey</p><p class="foot-meta">7 lines · 2.58 m/px · 15.4% covered</p></div>
+      <div class="foot-row"><p class="foot-name">Subsea survey</p><p class="foot-meta">7 lines<span class="foot-extra"> · 2.58 m/px · 15.4% covered</span></p></div>
       <label class="conf"><span>Contacts from <b data-conf-value>60%</b></span><span class="conf-count"><b>1,202</b> in the survey</span>
         <input type="range" class="conf-range" min="30" max="85" step="5" value="60" style="--value:54.5%" aria-label="Show contacts from this AI confidence" data-conf></label>
     </div>
@@ -1036,20 +1047,20 @@ Under a map or a mosaic that shows what AI found. The dots on the map take their
 """)
 
 # ── ProjectMenu ─────────────────────────────────────────────────────────────
+RING = '<path d="M20 1.5h10A8.5 8.5 0 0 1 38.5 10v20A8.5 8.5 0 0 1 30 38.5H10A8.5 8.5 0 0 1 1.5 30V10A8.5 8.5 0 0 1 10 1.5Z"/><path d="M20 1.5h10A8.5 8.5 0 0 1 38.5 10v20A8.5 8.5 0 0 1 30 38.5H10A8.5 8.5 0 0 1 1.5 30V10A8.5 8.5 0 0 1 10 1.5Z" pathLength="100" stroke-linecap="round"/>'
 C["ProjectMenu"] = (page("Navigation", 330, "Project menu", f"""
 <div class="ds-stage">
   <button type="button" class="project-chip" aria-haspopup="menu" aria-expanded="true" aria-controls="pm-menu">
-    <span class="text-electric light:text-sea">{icon(PIN, cls="size-[18px]")}</span>
-    <span class="sr-only">Project:</span><span class="truncate">Sandakan Harbour</span>
-    {CHEVRON_UI}
+    <span class="project-ring is-running" data-tone="ok" style="--done:77"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" aria-hidden="true">{RING}</svg><span>{icon(PIN, cls="size-[14px]")}</span></span>
+    <span class="min-w-0"><span class="project-name"><span class="sr-only">Project:</span><span class="truncate">Sandakan Harbour</span>{CHEVRON_UI.replace("text-ice/50", "text-mist")}</span><span class="project-status"><b data-tone="ok">Processing sub-bottom</b> 9 of 12 lines</span></span>
   </button>
   <div id="pm-menu" class="menu mt-2 w-80" role="menu" aria-label="Project">
     <div class="p-1.5"><p class="px-2.5 pt-1.5 pb-1 text-xs font-medium text-ice/55">Projects</p>
       <div class="menu-row" role="none">
-        <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">{icon(PIN, cls="size-4 shrink-0 text-ice/50")}<span class="min-w-0 flex-1"><span class="block truncate text-ice">Sandakan Harbour</span><span class="block text-xs font-normal text-ice/55">Sample survey · 3 of 4 processed</span></span>{icon('<path d="M20 6 9 17l-5-5"/>', cls="menu-tick size-4 shrink-0 text-electric light:text-sea")}</button>
+        <button type="button" role="menuitemradio" aria-checked="true" class="menu-item">{icon(PIN, cls="size-4 shrink-0 text-ice/50")}<span class="min-w-0 flex-1"><span class="block truncate text-ice">Sandakan Harbour</span><span class="block text-xs font-normal text-ice/60">Sample survey · 3 of 4 processed</span></span>{icon('<path d="M20 6 9 17l-5-5"/>', cls="menu-tick size-4 shrink-0 text-electric light:text-sea")}</button>
         <button type="button" role="menuitem" class="menu-act" aria-label="Close Sandakan Harbour" data-tip="Close project" data-tip-up>{icon('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', sw="2.5", cls="size-3")}</button>
       </div>
-      <button type="button" role="menuitemradio" aria-checked="false" class="menu-item">{icon(PIN, cls="size-4 shrink-0 text-ice/50")}<span class="min-w-0 flex-1"><span class="block truncate text-ice">Harbour crossing</span><span class="block text-xs font-normal text-ice/55">0 of 4 processed</span></span></button>
+      <button type="button" role="menuitemradio" aria-checked="false" class="menu-item">{icon(PIN, cls="size-4 shrink-0 text-ice/50")}<span class="min-w-0 flex-1"><span class="block truncate text-ice">Harbour crossing</span><span class="block text-xs font-normal text-ice/60">0 of 4 processed</span></span></button>
     </div>
     <div class="h-px bg-ice/[0.08]" role="separator"></div>
     <div class="p-1.5"><button type="button" role="menuitem" class="menu-item">{icon(PINPLUS, cls="size-4 shrink-0 text-ice/50")}New project</button></div>
@@ -1057,19 +1068,26 @@ C["ProjectMenu"] = (page("Navigation", 330, "Project menu", f"""
 </div>
 """), """# ProjectMenu
 
-The project you are in is the title of the dashboard. Its name opens the list of projects.
+The project you are in is the title of the dashboard: its name, and under it what is running and how far it is. It opens the list of projects.
 
 ## When to use
 
-Once, at the left of the dashboard's bar, beside the logo. The status of the project follows it as a **Pill** (*Processing*, *Survey live*, *Idle*).
+Once, at the left of the dashboard's bar, where the family's other products have their navigation.
 
 ## Markup
 
 ```html
 <button type="button" class="project-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="projects">
-  <svg class="size-[18px] text-electric light:text-sea" …>…</svg>
-  <span class="sr-only">Project:</span><span class="truncate">Sandakan Harbour</span>
-  <svg class="chevron size-4 shrink-0 text-ice/50 transition-transform" …>…</svg>
+  <span class="project-ring is-running" data-tone="ok" style="--done: 77">
+    <svg viewBox="0 0 40 40" fill="none" stroke-width="3" aria-hidden="true">…the outline of the tile, twice: the track, and the part that is done (pathLength="100")…</svg>
+    <span><svg class="size-[14px]" …>…pin…</svg></span>
+  </span>
+  <span class="min-w-0">
+    <span class="project-name"><span class="sr-only">Project:</span><span class="truncate">Sandakan Harbour</span>
+      <svg class="chevron size-4 shrink-0 text-mist transition-transform" …>…</svg>
+    </span>
+    <span class="project-status"><b data-tone="ok">Processing sub-bottom</b> 9 of 12 lines</span>
+  </span>
 </button>
 
 <div id="projects" class="menu mt-2 w-80" role="menu" aria-label="Project" hidden>
@@ -1089,17 +1107,117 @@ Once, at the left of the dashboard's bar, beside the logo. The status of the pro
 </div>
 ```
 
+## What is running
+
+The line under the name says it in words (*Processing sub-bottom*, *9 of 12 lines*), and the outline of the icon tile fills with the same process: `is-running` and `--done` (0 to 100) on `.project-ring`. Both take `data-tone` from the percentage: `alert` to 33, `warn` to 66, `ok` from 67. With nothing running the ring is a quiet tile and the line says *Survey live* or *Idle*, and how much is done.
+
+## Look
+
+It leads by weight, not by an outline: 15px at 650, the line under it 12px. Pointed at or open it is a 42px box with 10px corners (white by day); the tile is 32px with 8px corners, 5px inside it. The menu lines up with the left edge of the box. It opens when a mouse points at it, and a click keeps it open.
+
 ## No project yet
 
 The button says **Select a project** and takes `is-unset`: a step quieter, in `color-foam`.
 
 ## An item with an action of its own
 
-`.menu-row` holds a menu item and one small action. Pointed at or focused, the item's tick (`.menu-tick`) turns into the action (`.menu-act`); on touch screens both are there. Closing a project deletes nothing, and its processes keep running, so it needs no confirmation.
+`.menu-row` holds a menu item and one small action. Pointed at or focused, the item's tick (`.menu-tick`) turns into the action (`.menu-act`); on touch screens both are always there. Closing a project deletes nothing, and its processes keep running, so it needs no confirmation.
 
 ## The consumer provides
 
 The project's name and how far it has got (*3 of 4 processed*), and the same menu behaviour as **Profile dropdown**.
+""")
+
+# ── ViewMenu: what the board shows, with fit, reset and lock beside it ──────
+SLIDERS = '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>'
+FIT, RESET, LOCK = ('<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>', '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>', '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>')
+SHIP = icon('<path d="M12 2v2"/><path d="M12 9.189V13"/><path d="M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>', cls="size-4")
+LAYERS3 = icon('<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>', cls="size-4")
+DASH3 = icon('<path d="M5 12h14"/>', sw="3", cls="size-3")
+TICK3 = icon('<path d="M20 6 9 17l-5-5"/>', sw="3", cls="size-3")
+def view_row(ico, title, on=True):
+    return f'<button type="button" role="menuitemcheckbox" aria-checked="{str(on).lower()}" class="menu-item"><span class="shrink-0 text-electric light:text-sea">{ico}</span><span class="min-w-0 flex-1 truncate">{title}</span><span class="tick{" is-on" if on else ""}">{TICK3}</span></button>'
+C["ViewMenu"] = (page("Navigation", 360, "View menu", f"""
+<div class="ds-stage" style="max-width:480px">
+  <div class="flex items-center gap-3">
+    <button type="button" class="view-button" aria-haspopup="menu" aria-expanded="true" aria-controls="vm-menu">{icon(SLIDERS, cls="size-4 text-foam")}View{CHEVRON_UI}</button>
+    <div class="board-tools" role="group" aria-label="Layout">
+      <button type="button" aria-label="Fit to screen" data-tip="Fit to screen" data-tip-center>{icon(FIT, cls="size-4")}</button>
+      <button type="button" aria-label="Reset layout" data-tip="Reset layout" data-tip-center>{icon(RESET, cls="size-4")}</button>
+      <button type="button" class="is-on" aria-label="Unlock layout" data-tip="Unlock layout" data-tip-center data-vm-lock>{icon(LOCK, cls="size-4")}</button>
+    </div>
+  </div>
+  <div id="vm-menu" class="menu mt-2" role="menu" aria-label="View">
+    <div class="flex flex-wrap items-center justify-between gap-3 py-2.5 pr-2.5 pl-4"><p class="text-sm font-semibold" id="vm-layers">Mosaic layers</p>
+      <div class="segmented is-quiet" role="group" aria-labelledby="vm-layers"><button type="button" role="menuitemradio" aria-checked="true">This project</button><button type="button" role="menuitemradio" aria-checked="false">All released</button></div></div>
+    <div class="h-px bg-ice/[0.08]" role="separator"></div>
+    <div class="p-1.5" role="group" aria-labelledby="vm-cards">
+      <div class="flex items-center justify-between"><p class="flex items-baseline gap-2 pl-2.5 text-sm font-semibold"><span id="vm-cards">Cards</span><span class="text-[13px] font-normal text-mist tabular-nums" data-vm-count>3 of 4</span></p>
+        <button type="button" role="menuitemcheckbox" aria-checked="mixed" class="menu-item w-auto" data-vm-all>Select all<span class="tick is-on">{DASH3}</span></button></div>
+      <div class="grid gap-x-4 sm:grid-cols-2" data-vm-list>{view_row(SHIP, "Vessel position")}{view_row(SCANSEARCH, "Side-scan mosaic")}{view_row(MAGNET, "Magnetometer")}{view_row(LAYERS3, "Layers", False)}</div>
+    </div>
+  </div>
+</div>
+""", script="""
+(function () {
+  var list = document.querySelector('[data-vm-list]'), rows = [].slice.call(list.children), all = document.querySelector('[data-vm-all]'), lock = document.querySelector('[data-vm-lock]');
+  var dash = all.querySelector('.tick').innerHTML, tick = rows[0].querySelector('.tick').innerHTML;
+  function set(row, on) { row.setAttribute('aria-checked', String(on)); row.querySelector('.tick').classList.toggle('is-on', on); }
+  function sum() {
+    var n = rows.filter(function (r) { return r.getAttribute('aria-checked') === 'true'; }).length, box = all.querySelector('.tick');
+    document.querySelector('[data-vm-count]').textContent = n + ' of ' + rows.length;
+    all.setAttribute('aria-checked', n === rows.length ? 'true' : n ? 'mixed' : 'false'); box.classList.toggle('is-on', n > 0); box.innerHTML = n === rows.length ? tick : dash;
+  }
+  rows.forEach(function (r) { r.addEventListener('click', function () { set(r, r.getAttribute('aria-checked') !== 'true'); sum(); }); });
+  all.addEventListener('click', function () { var on = all.getAttribute('aria-checked') !== 'true'; rows.forEach(function (r) { set(r, on); }); sum(); });
+  lock.addEventListener('click', function () { var on = lock.classList.toggle('is-on'), t = on ? 'Unlock layout' : 'Lock layout'; lock.setAttribute('aria-label', t); lock.dataset.tip = t; });
+})();
+"""), """# ViewMenu
+
+What the board shows, in one menu: the mosaics on the maps and the cards. Fit, reset and lock stand beside it.
+
+## When to use
+
+Once, in the dashboard's bar, to the left of the mode switch. It holds what is chosen now and then. What is used all the time stays on the card it belongs to.
+
+## Markup
+
+```html
+<button type="button" class="view-button" aria-haspopup="menu" aria-expanded="false" aria-controls="view">
+  <svg class="size-4 text-foam" …>…</svg>View<svg class="chevron size-4 text-ice/50 transition-transform" …>…</svg>
+</button>
+
+<div id="view" class="menu view-menu" role="menu" aria-label="View" hidden>
+  <div class="segmented is-quiet" role="group" aria-label="Mosaic layers">…</div>
+  <div class="p-1.5" role="group" aria-label="Cards">
+    <!-- some cards on: a dash; pressing it selects the rest, and pressed again it clears the board -->
+    <button type="button" role="menuitemcheckbox" aria-checked="mixed" class="menu-item w-auto">Select all<span class="tick is-on">…–…</span></button>
+    <button type="button" role="menuitemcheckbox" aria-checked="true" class="menu-item">
+      <svg class="size-4 shrink-0 text-electric light:text-sea" …>…</svg>
+      <span class="min-w-0 flex-1 truncate">Vessel position</span>
+      <span class="tick is-on">…✓…</span>
+    </button>
+  </div>
+</div>
+
+<div class="board-tools" role="group" aria-label="Layout">
+  <button type="button" aria-label="Fit to screen" data-tip="Fit to screen" data-tip-center>…</button>
+  <button type="button" aria-label="Reset layout" data-tip="Reset layout" data-tip-center>…</button>
+  <button type="button" data-lock class="is-on" aria-label="Unlock layout" data-tip="Unlock layout" data-tip-center>…</button>
+</div>
+```
+
+## The consumer provides
+
+The menu behaviour of **Profile dropdown**, except that this one stays open while you choose; `aria-checked` and `is-on` in step; and a word for the lock that says what a click will do (*Lock layout*, *Unlock layout*).
+
+## Look
+
+The button and the tools are 34px pills, like the mode switch and the account, so the right of the bar is one family. The tick stands at the right end of its row, on the same line for every card. A locked board keeps its lock lit.
+
+## Responsive
+
+Under 640px there is no room beside **View**: fit and reset become rows at the foot of the menu, and the menu takes the width of the screen. The lock shows only where cards can be moved, from 1130px.
 """)
 
 # ── Process ─────────────────────────────────────────────────────────────────
@@ -1126,8 +1244,8 @@ In the **Processes** card. The row opens the process's log; the right side is it
 ```html
 <ul>
   <li class="proc">
-    <button type="button" class="proc-main" aria-label="Show the log of Side-scan mosaic">
-      <span class="proc-name">Side-scan mosaic</span><span class="proc-sub">7 XTF lines</span>
+    <button type="button" class="proc-main">
+      <span class="proc-name">Side-scan mosaic</span><span class="proc-sub">7 XTF lines</span><span class="sr-only">Show its log</span>
     </button>
     <span class="proc-state text-ok"><span class="state-mark state-done">…tick…</span>Done</span>
   </li>
@@ -1148,7 +1266,7 @@ In the **Processes** card. The row opens the process's log; the right side is it
 | Done | `text-ok` on the state, with a `.state-done` mark | A small green tick and the word, in `color-ok` |
 | Its log is open | `is-on` | A Sea Blue tint |
 
-The running one leads: it alone has a tint, a semibold name and a larger figure. Finished ones keep a small green *Done*.
+The running one leads: it alone has a tint, a semibold name and a larger figure. Finished ones keep a small green *Done*. When **Run** goes away with the click, the focus moves to the row.
 """)
 
 # ── LogEntry ────────────────────────────────────────────────────────────────
@@ -1198,7 +1316,7 @@ In the **AI QC log** card, newest first. An alert asks for a person, a result is
 
 One short sentence that says what happened, with the figure in it (*about 8 m deep*), and for an alert what to do (*Check the trace there.*); the time; the process; and **Map** when the entry has a place. Add `data-fresh` to a new entry: it fades in once, and stays still with reduced motion.
 
-Filter the list with chips above it (`.log-chips` with `.chip`): *All*, *Alerts* and *Results*, each with its `.count`.
+Filter the list with chips above it (`.log-chips` with `.chip`): *All*, *Alerts* and *Results*, each with its `.count`. New entries never move what is being read, and never close a filter that is open.
 """)
 
 # ── MapTools ────────────────────────────────────────────────────────────────
@@ -1244,6 +1362,10 @@ The map itself, drawn in the `--map-*` colours (see **Colour**), with the keyboa
 ## Look
 
 28px buttons on `--map-ground`, so they read on any data. A tool that is on is `color-electric` on a 15% tint (light: `color-sea`). In a low card the tools lie in a row. `.scale-bar` is mono, 10.5px.
+
+## Touch
+
+Where the page scrolls under a map (`.board.is-long`), the canvas has `touch-action: pan-y`: one finger up or down scrolls the page, sideways it moves the map, and two fingers move and zoom it. Everywhere else, and in an expanded card, the map takes every touch.
 """)
 
 # ── Readings ────────────────────────────────────────────────────────────────

@@ -20,4 +20,4 @@ Every icon-only button gets one, with the same words as its `aria-label`. Also f
 
 ## Look
 
-`color-abyss` text on `color-ice` (light on dark, dark on light), 12px medium, `radius-md`, `shadow-tip`. It opens below the control, aligned to its right edge, 6px away. A disabled control shows no tooltip.
+`color-abyss` text on `color-ice` (light on dark, dark on light), 12px medium, `radius-md`, `shadow-tip`. It opens below the control, aligned to its right edge, 6px away. A disabled control shows no tooltip, and a tap on a touch screen doesn't open one, so it never stays hanging.

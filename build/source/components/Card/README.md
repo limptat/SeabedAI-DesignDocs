@@ -44,7 +44,11 @@ A size and a place. `.card` is positioned absolutely, because the board places i
 
 ## Header
 
-44px: a 16px icon in the brand colour (`color-electric`, by day `color-sea`), the title (15px, 650), the file type in mono if there is one (*XTF*, *Coda*, *Maggy*) and a `.count`. **Expand** and **Hide** appear when the card is pointed at or reached with the keyboard, and always on touch screens.
+44px: a 16px icon in the brand colour (`color-electric`, by day `color-sea`), the title (15px, 650), the file type in mono if there is one (*XTF*, *Coda*, *Maggy*) and a `.count`. **Expand** and **Hide** appear when the card is pointed at or reached with the keyboard, and always on touch screens. In a card under 200px wide the icon goes, and on a touch screen the two buttons too, so the title is never cut.
+
+## Expanded
+
+`is-open` puts the card over the whole board (`.board.has-open`): nothing scrolls behind it, the other cards are `inert`, and Escape or the same button takes it back.
 
 ## Empty
 

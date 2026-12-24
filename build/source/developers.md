@@ -374,7 +374,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
 | `.btn-danger` | `color-alert` text, 10% fill, 35% border |
 | `.panel` | `color-trench`, `radius-2xl`, `color-ice` 7% border, `shadow-panel` |
 | `.field` | `color-abyss` at 70%, `radius-lg`, `size-control`; focus `color-electric` border + 4px ring at 15% |
-| `.pill-live` / `-warn` / `-alert` / `-info` | `color-ok` / `color-warn` / `color-alert` / `color-info` as text, 10% fill, 30% border |
+| `.pill-live` / `-warn` / `-alert` / `-info` | `color-ok` / `color-warn` / `color-alert` / `color-info` as text, 10% fill (`-live` and `-warn` 6% by day), 30% border |
 | `.nav-link`, `.tab` | current item underline `color-electric` (dark) / `color-sea` (light) |
 | `.toggle` | on: `color-ok` fill (80% at night), `color-abyss` label |
 | `.state-done` / `-attention` / `-blocked` | `color-ok-mark` / `color-warn-mark` / `color-alert-mark` fill; icon `color-on-mark` (always ink on amber) |
@@ -382,7 +382,9 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
 | `.menu`, toast | `color-hull`, `radius-xl`, `shadow-menu` / `shadow-toast` |
 | `.dialog` | `color-trench`, `radius-2xl`, `shadow-dialog` |
 | `.card` | `color-trench`, `radius-2xl`, `color-ice` 8% border; title `color-ice`, names `color-foam`, facts `color-mist` |
-| `.segmented`, `.project-chip` | `radius-full`, `color-ice` 3% fill; the chosen side is `color-sea` with a white label |
+| `.segmented` | `radius-full`, `color-ice` 3% fill; the chosen side is `color-sea` with a white label |
+| `.project-chip` | no outline; pointed at or open a 42px box with 10px corners, `color-ice` 5–7% fill, `color-trench` by day. Its ring: the `-mark` colour of how far the process is |
+| `.view-button`, `.board-tools` | 34px, `radius-full`, `color-ice` 3% fill, 8% border; by day `color-trench`. A locked board lights the lock: 10% fill, by day `color-sea` |
 | `.proc.is-busy`, `.bars .is-busy` | `color-info`; finished: a `color-ok` tick and word |
 | `.entry` | alert: `color-warn` mark on an amber tint; result: `color-electric` mark (light `color-sea`); the rest `color-mist` |
 | `.conf-range`, contacts on a map | `--map-conf-lo`, `--map-conf-mid`, `--map-conf-hi` |
@@ -391,7 +393,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
 
 ## Colour mode
 
-In any framework, keep the mode in your state or a small service that writes `data-color-mode` on `<html>` and saves the choice under `seabedai.colorMode.platform`: SeabedAI keeps a mode of its own, apart from the ASH website and these docs, which share `ash-family.colorMode`. `js/color-mode.js` does all of it when `<html>` has `data-own-mode`, and takes the choice along with every link. The login page has `data-own-mode="dark"`: it always opens in dark. Keep this in the `<head>` of `index.html` so the first paint is already in the right mode:
+In any framework, keep the mode in your state or a small service that writes `data-color-mode` on `<html>` and saves the choice under `seabedai.colorMode.platform`: SeabedAI keeps a mode of its own, apart from the ASH website and these docs (which keep theirs under `ash-family.colorMode`). `js/color-mode.js` does all of it when `<html>` has `data-own-mode`, and takes the choice along with every link. The login page has `data-own-mode="dark"`: it always opens in dark. Keep this in the `<head>` of `index.html` so the first paint is already in the right mode:
 
 ```html
 <script>

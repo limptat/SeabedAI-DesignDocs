@@ -15,4 +15,4 @@ A slider for a value on a scale, such as the opacity of the layers on the dashbo
 
 ## The consumer provides
 
-`--value`, the filled share of the track, kept in step on `input`: `(value − min) / (max − min) × 100%`. Show the current value as text beside the slider, in mono. The native input gives keyboard support (arrow keys, Home, End).
+`--value`, the filled share of the track, kept in step on `input`: `(value − min) / (max − min) × 100%`. Show the current value as text beside the slider, in mono. The native input gives keyboard support (arrow keys, Home, End). On a touch screen 28px of the track takes the finger; it looks as thin as before.

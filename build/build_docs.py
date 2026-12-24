@@ -211,7 +211,7 @@ def code_window(tabs, label=None, variants=None, variants_label="Markup"):
         return f'<pre tabindex="0"><code class="hl">{hl(code, lang)}</code></pre>'
     panes = "".join(
         f'<div class="cw-pane" role="{"tabpanel" if len(tabs) > 1 else "region"}" id="cw{w}-p{i}" '
-        f'{"aria-labelledby" if len(tabs) > 1 else "aria-label"}="{f"cw{w}-t{i}" if len(tabs) > 1 else esc(label) + " code"}"{"" if i == 0 else " hidden"}>'
+        f'{"aria-labelledby" if len(tabs) > 1 else "aria-label"}="{f"cw{w}-t{i}" if len(tabs) > 1 else esc(label) + f" code, example {w}"}"{"" if i == 0 else " hidden"}>'
         + body(i, lang, code) + '</div>'
         for i, (_, lang, code) in enumerate(tabs))
     picker = ""
@@ -450,7 +450,7 @@ forced_preview = ('<div class="ds-stage"><div class="panel" style="padding:20px"
                   '<p class="mode-note">This panel follows the page.</p><div data-color-mode="dark" class="forced-demo"><span class="pill pill-warn">Awaiting review</span>'
                   '<span class="mode-note">This sonar view stays dark in both modes.</span></div></div></div>')
 page("colour-mode", "Foundations", "Dark and light mode", "Dark is the default and the brand's home. Light mode swaps the same tokens, so components never need a light version of their own.", [
-    sec("colour-mode", "How it works", "<ul><li>An attribute on <code>&lt;html&gt;</code> sets the mode: <code>data-color-mode=\"dark\"</code> (default) or <code>\"light\"</code>.</li><li>The colour tokens are redefined under that attribute, so every <code>bg-*</code>, <code>text-*</code> and <code>border-*</code> follows on its own.</li><li>The choice stays: on every page, after a reload and in every open tab. Every link takes it along (<code>page.html#dark</code>), so it also arrives where storage is blocked or not shared.</li><li><strong>SeabedAI keeps a mode of its own</strong>, apart from the ASH website, as the other three platforms do. Its pages have <code>data-own-mode</code> on <code>&lt;html&gt;</code>, and the choice is saved under <code>seabedai.colorMode.platform</code>.</li><li><strong>The login page always opens in dark</strong>, whatever mode the website is in: it has <code>data-own-mode=\"dark\"</code>. A switch made there holds in that tab, and goes along when you sign in.</li><li>The ASH website and the family's Design Docs, this site included, share one choice: <code>ash-family.colorMode</code>.</li><li>Switching is instant: no transitions while the mode changes.</li><li>Token names describe a role, not a hue: in light mode <code>color-ice</code> is the deep-water navy text and <code>color-abyss</code> the pale sea-mist page.</li></ul>"),
+    sec("colour-mode", "How it works", "<ul><li>An attribute on <code>&lt;html&gt;</code> sets the mode: <code>data-color-mode=\"dark\"</code> (default) or <code>\"light\"</code>.</li><li>The colour tokens are redefined under that attribute, so every <code>bg-*</code>, <code>text-*</code> and <code>border-*</code> follows on its own.</li><li>The choice stays: on every page, after a reload and in every open tab. Every link takes it along (<code>page.html#dark</code>), so it also arrives where storage is blocked or not shared.</li><li><strong>SeabedAI keeps a mode of its own</strong>, apart from the ASH website, as the other three platforms do. Its pages have <code>data-own-mode</code> on <code>&lt;html&gt;</code>, and the choice is saved under <code>seabedai.colorMode.platform</code>.</li><li><strong>The login page always opens in dark</strong>, whatever mode the website is in: it has <code>data-own-mode=\"dark\"</code>. A switch made there holds in that tab, and goes along when you sign in.</li><li>The family's Design Docs, this site included, share one choice: <code>ash-family.colorMode</code>. The ASH website opens in light and keeps a choice for the visit only; a link from it brings the mode along.</li><li>Switching is instant: no transitions while the mode changes.</li><li>Token names describe a role, not a hue: in light mode <code>color-ice</code> is the deep-water navy text and <code>color-abyss</code> the pale sea-mist page.</li></ul>"),
     sec("colour-mode", "Keeping an area dark", "<p>Put <code>data-color-mode=\"dark\"</code> on any element to keep it dark inside a light page. A sonar viewer can, so its echoes stay true. Switch modes to see it.</p>"
         f'<figure class="example"><div class="ex-preview stripes">{forced_preview}</div>{code_window([("HTML", "html", FORCED)])}</figure>'),
     sec("colour-mode", "One-off light tweaks", "<p>With Tailwind, the stylesheet adds a <code>light:</code> variant for the rare change that only light mode needs. It skips anything inside a forced-dark area. Without Tailwind, write the same as a <code>[data-color-mode=\"light\"]</code> selector.</p>" + code_window([("HTML", "html", '<div class="bg-sea/10 light:bg-sea/[0.07]">…</div>')])),
@@ -463,9 +463,10 @@ page("colour-mode", "Foundations", "Dark and light mode", "Dark is the default a
 # Colour
 def tw_color(n):
     s = n.replace("color-", ""); return f"bg-{s} text-{s} border-{s}" if s != "shade" else "shadow-shade/50"
+def chip_bg(v): return f"background:{v}" if v.startswith("#") else f"background:linear-gradient({v},{v}),#fff"   # a see-through colour lies on white, as its ink assumes
 def swatch(n):
     t = COL[n]; d, l = cval(n, "dark"), cval(n, "light")
-    chips = "".join(f'<button type="button" class="ds-chip" style="background:{v};color:{ink_for(v)}" data-copy="{esc(hexu(v))}" aria-label="Copy {m.lower()} value {esc(hexu(v))}"><span>{m}</span><code>{esc(hexu(v))}</code></button>' for m, v in (("Dark", d), ("Light", l)))
+    chips = "".join(f'<button type="button" class="ds-chip" style="{chip_bg(v)};color:{ink_for(v)}" data-copy="{esc(hexu(v))}" aria-label="{m} {esc(hexu(v))}: copy"><span>{m}</span> <code>{esc(hexu(v))}</code></button>' for m, v in (("Dark", d), ("Light", l)))
     SEARCH.append(dict(t=f"--{n}", s=f"Colour · dark {hexu(d)} · light {hexu(l)}", h=f"tok-{n}", k=t["usage"][:80]))
     return (f'<article class="ds-swatch" id="tok-{n}"><div class="chips">{chips}</div><div class="swatch-body">'
             f'<div class="token-row"><code class="token">--{n}</code>{copy_btn(f"var(--{n})", f"Copy var(--{n})")}</div>'
@@ -487,7 +488,7 @@ for n in TEXT:
 # The maps' own colours (--map-*), read from platform's stylesheet: a table on the Colour page and in llms-full.txt
 MAP_USE = {"sea": "Deep water, the map's ground", "shoal": "Shoal water, blended in as it gets shallower", "land": "Land, flat and quiet", "coast": "Coastlines", "contour": "Depth contours",
            "border": "Borders", "label": "Place names on land, depths", "label-sea": "Names on water", "halo": "Behind a label, so it reads on any data", "ground": "Tools and labels that float on a map or a profile",
-           "signal": "The survey: lines, horizons, the vessel's track", "signal-soft": "The same, quieter: lines still to sail", "text": "Text on a map label", "line": "Scale and guide lines",
+           "signal": "The survey: lines, horizons, the vessel's track", "text": "Text on a map label", "line": "Lines still to sail or to process",
            "conf-lo": "AI confidence: the least sure", "conf-mid": "AI confidence: in between", "conf-hi": "AI confidence: the surest"}
 def _map_vars(css):
     return {k: re.sub(r"\s+", " ", v).strip() for k, v in re.findall(r"--map-([\w-]+)\s*:\s*([^;]+);", css)}
@@ -593,29 +594,29 @@ page("shadow", "Foundations", "Shadow", md_inline(T["shadow"]["note"]) + " Switc
 # Dashboard: how the one screen is put together, with a picture of it in each mode (source/assets/Imagery)
 SHOT = ('<figure class="shot"><img class="shot-dark" src="img/dashboard-dark.jpg" alt="The SeabedAI dashboard in dark mode: one bar and a board of cards, with the vessel, the side-scan mosaic, the sub-bottom profile and the AI QC log" width="1600" height="900" loading="lazy">'
         '<img class="shot-light" src="img/dashboard-light.jpg" alt="The SeabedAI dashboard in light mode: one bar and a board of cards, with the vessel, the side-scan mosaic, the sub-bottom profile and the AI QC log" width="1600" height="900" loading="lazy"></figure>')
-DASH_CLASSES = [["<code>.app-bar</code>", "The bar: 64px from 1024px wide, two rows on a phone. Its tools stay a step behind the project."],
-                ["<code>.board-scroll</code> <code>.board</code>", "The board, which fills the window under the bar. <code>is-movable</code> while cards can be dragged, <code>is-still</code> to place them without gliding."],
+DASH_CLASSES = [["<code>.app-bar</code>", "The bar: 64px from 1024px wide. Below that the project takes a row of its own."],
+                ["<code>.board-scroll</code> <code>.board</code>", "The board, which fills the window under the bar. <code>is-movable</code> while cards can be dragged, <code>is-still</code> to place them without gliding, <code>is-long</code> while the board is taller than the window and scrolls, <code>has-open</code> while a card is expanded."],
                 ["<code>.board-ghost</code>", "Where a dragged card will land."],
                 ["<code>.card</code> and its parts", 'One view of the survey. See <a href="#c-card">Card</a>.']]
 page("dashboard", "Foundations", "Dashboard", "SeabedAI is one screen: one bar and one board of cards. Every view of the survey is a card, built the same way.", [
     sec("dashboard", "", SHOT),
     sec("dashboard", "How it is built", md(GUIDE["The dashboard"])),
-    sec("dashboard", "Its parts", '<p>The bar has the <a href="#c-projectmenu">Project menu</a>, the project\'s status (a <a href="#c-pill">Pill</a>), a <a href="#c-segmented">Segmented control</a> for the layers on the maps, the <em>Cards</em> menu, the lock, the <a href="#c-modeswitch">Mode switch</a> and the account. '
+    sec("dashboard", "Its parts", '<p>The bar has the <a href="#c-projectmenu">Project menu</a>, the <a href="#c-viewmenu">View menu</a> with fit, reset and lock beside it, the <a href="#c-modeswitch">Mode switch</a> and the <a href="#c-profiledropdown">account</a>. '
         'On the cards: <a href="#c-maptools">Map tools</a>, <a href="#c-confidence">AI confidence</a>, <a href="#c-readings">Readings</a>, <a href="#c-process">Process row</a> and <a href="#c-logentry">Log entry</a>.</p>'
         + table(["Classes", "What they're for"], DASH_CLASSES)),
 ])
 
 # Components
 ORDER = ["Button", "Tooltip", "Toast", "Panel", "Tab", "NavLink", "Field", "Pill", "Dialog", "ModeSwitch", "ProfileDropdown", "Toggle", "ValueBox", "Switch", "Progress", "Range",
-         "Card", "Segmented", "Confidence", "ProjectMenu", "Process", "LogEntry", "MapTools", "Readings"]   # the second line: the dashboard's
-LABEL = {"Segmented": "Segmented control", "Confidence": "AI confidence", "ProjectMenu": "Project menu", "Process": "Process row", "LogEntry": "Log entry", "MapTools": "Map tools", "ModeSwitch": "Mode switch", "ValueBox": "Value box", "NavLink": "Nav link", "ProfileDropdown": "Profile dropdown"}
-KEYS = {"Card": [".card"], "Segmented": [".segmented"], "Confidence": [".conf"], "ProjectMenu": [".project-chip"], "Process": [".proc"], "LogEntry": [".entry"], "MapTools": [".map-tools"], "Readings": [".readings", ".tiles", ".gauge"],
+         "Card", "Segmented", "Confidence", "ProjectMenu", "ViewMenu", "Process", "LogEntry", "MapTools", "Readings"]   # the second line: the dashboard's
+LABEL = {"Segmented": "Segmented control", "Confidence": "AI confidence", "ProjectMenu": "Project menu", "ViewMenu": "View menu", "Process": "Process row", "LogEntry": "Log entry", "MapTools": "Map tools", "ModeSwitch": "Mode switch", "ValueBox": "Value box", "NavLink": "Nav link", "ProfileDropdown": "Profile dropdown"}
+KEYS = {"Card": [".card"], "Segmented": [".segmented"], "Confidence": [".conf"], "ProjectMenu": [".project-chip", ".project-ring"], "ViewMenu": [".view-button", ".board-tools", ".tick"], "Process": [".proc"], "LogEntry": [".entry"], "MapTools": [".map-tools"], "Readings": [".readings", ".tiles", ".gauge"],
         "Switch": [".switch", ".group-label"], "Progress": [".progress"], "Range": [".range"], "Button": [".btn"], "Toggle": [".toggle", ".toggle-knob", ".toggle-on", ".toggle-off"], "ModeSwitch": [".mode-switch"], "Field": [".field", ".field-label", ".field-hint", ".field-error"],
         "ValueBox": [".value-box"], "Pill": [".pill", ".pill-live", ".live-dot"], "Toast": [".toast"], "NavLink": [".nav-link"], "Tab": [".tab"],
         "ProfileDropdown": [".user-chip", ".menu", ".menu-item", ".avatar"], "Panel": [".panel", ".panel-title", ".eyebrow-stat"], "Dialog": [".dialog"], "Tooltip": ["[data-tip]"]}
 TWKEYS = {"Card": [".card", ".card-head", ".card-icon", ".card-title", ".card-tag", ".card-acts", ".card-act", ".card-move", ".card-grip", ".card-body", ".card-fill", ".card-list", ".card-foot", ".foot-row", ".foot-name", ".foot-meta",
                    ".card-empty", ".card-empty-in", ".card-empty-title", ".card-empty-text", ".card-empty-busy", ".sketch"],
-          "Segmented": [".segmented"], "Confidence": [".conf", ".conf-count", ".conf-range"], "ProjectMenu": [".project-chip", ".menu-row", ".menu-tick", ".menu-act"],
+          "Segmented": [".segmented"], "Confidence": [".conf", ".conf-count", ".conf-range"], "ProjectMenu": [".project-chip", ".project-ring", ".project-name", ".project-status", ".menu-row", ".menu-tick", ".menu-act"], "ViewMenu": [".view-button", ".view-menu", ".board-tools", ".tick"],
           "Process": [".proc", ".proc-main", ".proc-name", ".proc-sub", ".proc-state"], "LogEntry": [".entry", ".entry-mark", ".entry-text", ".entry-meta", ".entry-place", ".log-bar", ".log-select", ".log-chips"],
           "MapTools": [".chart", ".chart-canvas", ".map-tools", ".map-tool", ".scale-bar", ".chart-tip"], "Readings": [".readings", ".tiles", ".gauge", ".gauge-word", ".gauge-sub"],
           "Switch": [".switch", ".group-label"], "Progress": [".progress"], "Range": [".range"], "Button": [".btn", ".btn-sm", ".btn-lg", ".btn-icon", ".btn-primary", ".btn-secondary", ".btn-ghost", ".btn-danger"],
@@ -623,7 +624,7 @@ TWKEYS = {"Card": [".card", ".card-head", ".card-icon", ".card-title", ".card-ta
           "Field": [".field", ".field-label"], "ValueBox": [".value-box"], "Pill": [".pill", ".pill-live", ".pill-idle", ".pill-warn", ".pill-alert", ".pill-info", ".live-dot"],
           "NavLink": [".nav-link"], "Tab": [".tab"], "ProfileDropdown": [".user-chip", ".chevron", ".menu", ".menu-item"],
           "Panel": [".panel", ".panel-title", ".eyebrow-stat"], "Dialog": [".dialog"], "Tooltip": ["[data-tip]"]}
-HINT = {"Card": "Point at a card to see Expand and Hide. The second one is empty, and leads.", "Segmented": "Click a side to choose it.", "Confidence": "Drag the thumb, or use the arrow keys.", "ProjectMenu": "Point at the selected project: its tick turns into ×.",
+HINT = {"Card": "Point at a card to see Expand and Hide. The second one is empty, and leads.", "Segmented": "Click a side to choose it.", "Confidence": "Drag the thumb, or use the arrow keys.", "ProjectMenu": "Point at the selected project: its tick turns into ×.", "ViewMenu": "Tick a card, or select them all. The lock stays lit while it is on.",
         "Process": "One of each: done, running, waiting and not run yet.", "LogEntry": "An alert, a result and a record.", "MapTools": "Hover the buttons to see their tooltips.", "Readings": "A strip of readings, and a gauge with its tiles.",
         "Switch": "Click a row to turn its layer on or off.", "Progress": "Each tone shows a different state.", "Range": "Drag the thumb, or use the arrow keys.", "Button": "Hover, press and tab through the buttons.", "Toggle": "Click a switch to turn it on or off.", "ModeSwitch": "Click the sun or the moon: it switches this whole page.",
         "Field": "Click into a field to see its focus ring.", "ValueBox": "Hover the icon buttons to see their tooltips.", "Pill": "The live dot pulses unless reduced motion is on.",
@@ -787,9 +788,11 @@ page("token-files", "Reference", "Files", "Every file a developer needs, also in
 DOC_CLASSES = {k[1:] for v in TWKEYS.values() for k in v if k.startswith(".")}
 UTILITY = re.compile(r"^(text|bg|border|ring|shadow|font|size|w|h|p[xytrbl]?|m[xytrbl]?)-")
 OTHER_NOTES = {"scroll-thin": "Thin, quiet scrollbar for lists and panels that scroll.",
-               "app-bar": "The dashboard's bar: the project and its status, which layers the maps show, the board's tools, the colour mode and the account.",
+               "app-bar": "The dashboard's bar: the project with what is running, View, the board's tools, the colour mode and the account.",
                "is-floating": "A segmented control over a map or a profile, on a ground of its own.",
-               "tick": "The box before an item in a menu where any number can be on, such as Cards. is-on fills it.", "is-on": "The one that is on: a tick, a gauge's arc, the process whose log is open.",
+               "is-on": "The one that is on: a tick, the lock, a gauge's arc, the process whose log is open.",
+               "is-long": "On the board, while it is taller than the window and scrolls: a finger on a map then scrolls the page.",
+               "has-open": "On the board, while a card is expanded: nothing scrolls behind it.",
                "is-movable": "On the board, while its cards can be dragged and resized (the lock is open).",
                "card-stage": "A card body with two views in one place, such as the sub-bottom profile and its map; stage-bar holds the control that switches them.",
                "stage-bar": "A card body with two views in one place, such as the sub-bottom profile and its map; stage-bar holds the control that switches them.",
@@ -817,7 +820,7 @@ if _comp:
 # Classes reviewed and documented under Other classes. A new one in platform's components layer gets a NOTE,
 # so the maintainer can decide whether it needs a component page of its own.
 KNOWN_OTHER = {"logo-for-dark", "logo-for-light", "scroll-thin",
-               "account-menu", "role-list", "role-group"}   # the account menu's panel and its role list: layout for one menu, documented with platform's comment
+               "account-menu"}   # the account menu's panel: layout for one menu, documented with platform's comment
 for c in sorted(in_components - DOC_CLASSES - KNOWN_OTHER):
     print(f"NOTE  platform has a new component class .{c}: it is listed under Class reference › Other classes; does it need a component page?")
 other_rows = [[" ".join(f"<code>.{esc(c)}</code>" for c in other[k]), md_inline(esc(k))] for k in order]
@@ -836,7 +839,7 @@ NAV_ORDER = ["overview", "logo", "claude",
              "colour", "typography", "spacing", "size", "radius", "colour-mode", "shadow", "dashboard",
              "c-button", "icons", "states", "c-tooltip", "c-toast", "c-panel", "c-tab", "c-navlink", "c-field", "c-pill",
              "c-dialog", "c-modeswitch", "c-profiledropdown", "c-toggle", "c-valuebox", "c-switch", "c-progress", "c-range",
-             "c-card", "c-segmented", "c-confidence", "c-projectmenu", "c-process", "c-logentry", "c-maptools", "c-readings",
+             "c-card", "c-segmented", "c-confidence", "c-projectmenu", "c-viewmenu", "c-process", "c-logentry", "c-maptools", "c-readings",
              "token-files", "class-reference"]
 for q in PAGES:
     if q["id"] not in NAV_ORDER: print(f"NOTE  page {q['id']} has no place in NAV_ORDER (build_docs.py): it goes last in {q['group']}")
@@ -892,7 +895,7 @@ for n in ORDER:
 others = "".join(f'- {", ".join("`." + c + "`" for c in other[k])}: {k}\n' for k in order if k != "—")
 MODE_MD = """- `data-color-mode="dark"` (the default) or `"light"` on `<html>` sets the mode. The colour tokens are redefined under it, so every `bg-*`, `text-*` and `border-*` follows on its own.
 - SeabedAI keeps a mode of its own, apart from the ASH website: put `data-own-mode` on `<html>` on every page, and `data-own-mode="dark"` on the login page, which always opens in dark (a switch made there holds in that tab, and goes along when you sign in).
-- `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` (`seabedai.colorMode.platform`), keeps open tabs in step and adds the mode to every link (`page.html#dark`), so it stays where storage is blocked. Without `data-own-mode`, a page shares the ASH website's choice (`ash-family.colorMode`), as the Design Docs do. From your own code: `SeabedAI.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
+- `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` (`seabedai.colorMode.platform`), keeps open tabs in step and adds the mode to every link (`page.html#dark`), so it stays where storage is blocked. Without `data-own-mode`, a page shares the choice of the family's Design Docs (`ash-family.colorMode`). From your own code: `SeabedAI.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
 - `data-color-mode="dark"` on any element keeps that area dark inside a light page (a sonar viewer, say).
 - With Tailwind, the `light:` variant is for the rare change only light mode needs; it skips anything inside a forced-dark area.
 - Canvas, D3 and WebGL drawings can't read CSS variables: import the palette from `tokens/seabedai-colors.ts` and redraw when the mode changes."""

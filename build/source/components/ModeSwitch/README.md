@@ -21,4 +21,4 @@ Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-co
 
 ## Look
 
-Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. In the dashboard's bar it is quieter: a 10% `color-ice` fill in both modes, so the project stays the first thing you read. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.
+Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.

@@ -8,17 +8,15 @@
     <div class="flex justify-end">
       <button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="true" aria-controls="pd-menu">
         <span class="grid size-7 shrink-0 place-items-center rounded-full bg-sea text-xs font-semibold text-white" aria-hidden="true">AR</span>
-        <span class="max-w-32 truncate text-sm font-medium">Aisha Rahman</span>
+        <span class="person max-w-32 truncate text-sm font-medium">Aisha Rahman</span>
         <svg class="chevron size-4 shrink-0 text-ice/50 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
     </div>
     <div id="pd-menu" class="menu mt-2 w-64" role="menu" aria-label="Account">
-      <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">
-        <dt class="text-xs text-ice/55">Name</dt>
-        <dd class="truncate text-sm font-semibold">Aisha Rahman</dd>
-        <dt class="text-xs text-ice/55">Role</dt>
-        <dd><span class="inline-flex items-center gap-1.5 rounded-md border border-ice/10 bg-ice/[0.05] px-2 py-0.5 text-xs font-medium text-ice/85">Geophysicist</span></dd>
-      </dl>
+      <div class="flex items-center gap-3 px-4 py-3.5">
+        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sea text-[11px] font-semibold text-white" aria-hidden="true">AR</span>
+        <div class="min-w-0"><p class="person truncate text-sm font-semibold">Aisha Rahman</p><p class="text-xs text-ice/55">Signed in</p></div>
+      </div>
       <div class="h-px bg-ice/[0.08]" role="separator"></div>
       <div class="p-1.5">
         <button type="button" role="menuitem" class="menu-item"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>

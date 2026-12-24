@@ -269,13 +269,26 @@
     const tab = t.closest('[role="tab"]');
     if (tab) { $$('[role="tab"]', tab.closest('[role="tablist"]')).forEach((o) => o.setAttribute('aria-selected', String(o === tab))); return; }
     const part = t.closest('.segmented > button, .log-chips > .chip');
-    if (part) { $$('button', part.parentElement).forEach((o) => o.setAttribute('aria-pressed', String(o === part))); return; }
-    const chip = t.closest('.user-chip, .project-chip');
+    if (part) { $$('button', part.parentElement).forEach((o) => o.setAttribute(o.hasAttribute('aria-checked') ? 'aria-checked' : 'aria-pressed', String(o === part))); return; }
+    // The View menu: ticks, Select all (a dash while only some are on), and the lock
+    const box = t.closest('[role="menuitemcheckbox"]');
+    if (box) {
+      const group = box.closest('[role="group"]'), all = $('[data-vm-all]', group), rows = $$('[data-vm-list] > button', group), on = (b) => b.getAttribute('aria-checked') === 'true';
+      const mark = (b, v) => { b.setAttribute('aria-checked', String(v)); $('.tick', b).classList.toggle('is-on', !!v); };
+      const allTick = $('.tick', all); all.vmDash ||= allTick.innerHTML;
+      if (box === all) { const to = !on(all); rows.forEach((r) => mark(r, to)); } else mark(box, !on(box));
+      const n = rows.filter(on).length; mark(all, n === rows.length ? true : n ? 'mixed' : false);
+      allTick.innerHTML = n && n < rows.length ? all.vmDash : $('.tick', rows[0]).innerHTML; $('[data-vm-count]', group).textContent = `${n} of ${rows.length}`;
+      return;
+    }
+    const lock = t.closest('[data-vm-lock]');
+    if (lock) { const label = lock.classList.toggle('is-on') ? 'Unlock layout' : 'Lock layout'; lock.dataset.tip = label; lock.setAttribute('aria-label', label); return; }
+    const chip = t.closest('.user-chip, .project-chip, .view-button');
     if (chip) {
       const open = chip.getAttribute('aria-expanded') !== 'true';
       chip.setAttribute('aria-expanded', String(open));
       const menu = document.getElementById(chip.getAttribute('aria-controls') || '');
-      if (menu && menu.closest('.ex-preview')) menu.hidden = !open;   // the Profile dropdown and Project menu examples open and close their menus
+      if (menu && menu.closest('.ex-preview')) menu.hidden = !open;   // the Profile dropdown, Project menu and View menu examples open and close their menus
       return;
     }
     const pressed = t.closest('[aria-pressed]');

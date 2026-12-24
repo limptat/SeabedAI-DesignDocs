@@ -27,3 +27,7 @@ The map itself, drawn in the `--map-*` colours (see **Colour**), with the keyboa
 ## Look
 
 28px buttons on `--map-ground`, so they read on any data. A tool that is on is `color-electric` on a 15% tint (light: `color-sea`). In a low card the tools lie in a row. `.scale-bar` is mono, 10.5px.
+
+## Touch
+
+Where the page scrolls under a map (`.board.is-long`), the canvas has `touch-action: pan-y`: one finger up or down scrolls the page, sideways it moves the map, and two fingers move and zoom it. Everywhere else, and in an expanded card, the map takes every touch.

@@ -60,25 +60,29 @@ SeabedAI is ASH's Interpret product: AI interpretation of side-scan, sub-bottom 
 
 - **Focus**: every interactive element shows a solid 2px `color-electric` outline with a 2px offset on keyboard focus (`:focus-visible`). Fields show focus with a `color-electric` border and a 4px ring at 15%.
 - **Hover**: raise the fill or text one step (`color-ice` 6% → 10% fill; 60% → 100% text). Primary buttons go to `#0A78F2` on hover and `#0560C9` when pressed.
-- **Current / selected**: full-strength text plus a 2px underline, `color-electric` in dark mode and `color-sea` in light (`.nav-link`, `.tab`). A selected card (a demo seat) gets a `color-electric` border and a Sea Blue tint.
+- **Current / selected**: full-strength text plus a 2px underline, `color-electric` in dark mode and `color-sea` in light (`.nav-link`, `.tab`). A selected card gets a `color-electric` border and a Sea Blue tint.
 - **Disabled**: a primary button you can't use yet turns neutral, so the eye goes to what you can do; other controls go to 50% opacity with a not-allowed cursor. A disabled button shows no tooltip. A busy button (`aria-busy="true"`, *Signing in…*) keeps its colour and shows a spinner.
 - **Invalid**: `color-alert` border and ring, with the message in words below the field. A wrong password shows one message above the form and clears the password.
 - **On / off**: `.toggle` turns `color-ok` with the knob on the right. The chosen side of a `.segmented` control is `color-sea` with a white label.
-- **Running**: `color-info`, a live dot and the percentage in words. What is running leads, in semibold; what is done keeps a small tick and the word *Done*, in `color-ok`.
+- **Running**: `color-info`, a live dot and the percentage in words. What is running leads, in semibold; what is done keeps a small tick and the word *Done*, in `color-ok`. In the dashboard's bar the running process takes its colour from how far it is instead: `color-alert` to 33%, `color-warn` to 66%, `color-ok` from 67%, always with the words beside it.
 - **Empty**: says what will be here and gives the one thing to do about it. Only the card with the next step has a primary button.
+- **Gone with the click**: when a button goes away with what it starts (*Run*, *New project*), move the focus to the next sensible control in the same place. Never let it fall back to the top of the page.
 - **Dragging**: the card lifts, with a `color-electric` border and a deep shadow; a dashed outline shows where it will land.
 - **AI proposes, specialists approve**: a candidate AI has picked and no one has checked says so in words, in `color-electric` (*Suggested: boulder, 1.4 m*); an approved one gets a `color-ok` tick and who approved it (*Approved by the geophysicist*). Only approved results are released.
 
 ## The dashboard
 
-- **One bar, one board.** The project is the title of the page. There is no navigation, because there is nowhere else to go. The bar has the project and its status, which layers the maps show, the *Cards* menu, the layout lock, the colour mode and the account.
+- **One bar, one board.** The project is the title of the page. There is no navigation, because there is nowhere else to go. The bar is the one AIROV and Smart GeoRisk have, 64px. On the left the project, with what is running and how far it is under its name; on the right the *View* menu (which mosaics and which cards show), fit, reset and lock, the colour mode and the account.
 - **Nine cards**: vessel position, side-scan mosaic, sub-bottom profiler, magnetometer, positioning quality, processing progress, processes, AI QC log and layers (hidden at first). Each is built the same way: its header, what it shows, and a strip with the facts about it. Nothing covers the data that can sit beside it.
 - **The top row is what is happening on the seabed**, with the mosaic the widest. The row under it is how the survey is going. The log runs down the side.
 - **Three inks, three weights.** `color-ice`, semibold: the project, card titles, figures, and what needs you (alerts, the running process). `color-foam`, medium: names, controls, results. `color-mist`, regular: labels, units, times and tags.
-- **Colour is kept for meaning.** Blue is the brand (the card icons), selected or clickable, indigo is running, amber is *check this*, green is a small *done*. Finished work steps back, so the one still running leads.
-- **The board has no gaps**: 24 columns by 12 rows that fill the window, 12px apart. Cards swap when dropped on each other, share the edge between them when resized, and close up when one is hidden. The lock keeps everything where it is.
+- **Colour is kept for meaning.** Blue is the brand (the card icons), selected or clickable, indigo is running on the cards, amber is *check this*, green is a small *done*. Only the bar's own process line and ring go red, amber, green, with the percentage. Finished work steps back, so the one still running leads.
+- **The board has no gaps**: 24 columns by 12 rows that fill the window, 12px apart. Cards swap when dropped on each other, share the edge between them when resized, and close up when one is hidden. The lock keeps everything where it is. The board is kept as you left it, also when you cleared it.
 - **Empty cards** say what will be there and give the one thing to do about it, over a faint sketch of what is coming. Before there is a project, **New project** is the only primary button.
 - **The maps share a pointer.** Point at the profile or at any map, and the same spot is marked on the others.
+- **On a touch screen the page scrolls first.** Where the board scrolls, one finger up or down over a map scrolls the page; sideways, or with two fingers, it moves the map. An expanded card fills the board, takes every touch, and nothing scrolls behind it.
+- **The narrowest cards keep their words.** Under 200px wide a card drops its icon, not a letter of its title; in a strip, the least important fact goes first.
+- **Nothing moves under your eyes.** New log entries come in at the top without shifting what you are reading, and an open menu or filter stays open while data arrives.
 - **AI's part is marked.** Contacts under 75% are dashed and say *Possible*, horizons carry their confidence, what AI found has the spark in the log, and what it doubts has the amber triangle.
 - With reduced motion the maps jump instead of flying, layers appear at once, and cards move without gliding.
 
@@ -107,6 +111,5 @@ SeabedAI is ASH's Interpret product: AI interpretation of side-scan, sub-bottom 
 - Line icons on a 24px grid, 2px stroke, round caps and joins, no fill, drawn inline as SVG with `stroke="currentColor"` so they take the text colour. They come from Lucide (lucide.dev, ISC License): take any new icon from Lucide, so it matches.
 - Default size 16px (`size-4`) beside 13–14px text, 18–20px in large buttons. A confirmation tick uses a 2.5px stroke.
 - A solid glyph only where a shape must read at a glance: the play triangle in "Run detection".
-- Icon-only buttons always have an `aria-label` and a tooltip with the same words (`data-tip`).
-- On the dashboard, AI's spark (sparkles) marks what AI found and the triangle (triangle-alert) what it wants a person to check. A card's own icon, in its header and in the *Cards* menu, is in the brand colour: `color-electric`, by day `color-sea`.
-- The four seats have their own icons: scan-search (geophysicist), waves (hydrographic surveyor), crosshair (positioning surveyor) and database (data manager).
+- Icon-only buttons always have an `aria-label` and a tooltip with the same words (`data-tip`). Tooltips show on hover and keyboard focus, not after a tap, so on a touch screen the icon has to speak for itself.
+- On the dashboard, AI's spark (sparkles) marks what AI found and the triangle (triangle-alert) what it wants a person to check. A card's own icon, in its header and in the *View* menu, is in the brand colour: `color-electric`, by day `color-sea`.

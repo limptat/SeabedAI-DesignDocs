@@ -14,7 +14,7 @@ Many settings in one list, each taking effect at once. (The dashboard's **Layers
           aria-labelledby="layer-targets" aria-describedby="layer-targets-hint"></button>
   <span class="min-w-0 flex-1 leading-tight">
     <span id="layer-targets" class="block truncate text-sm font-medium">AI detections</span>
-    <span id="layer-targets-hint" class="mt-0.5 block truncate text-xs text-ice/50">Boulders, debris, pockmarks · per survey</span>
+    <span id="layer-targets-hint" class="mt-0.5 block truncate text-xs text-ice/50">By AI · per survey</span>
   </span>
   <span class="shrink-0 font-mono text-xs text-ice/55">128</span>
 </div>
@@ -22,7 +22,7 @@ Many settings in one list, each taking effect at once. (The dashboard's **Layers
 
 Group rows under a `.group-label` (11px, uppercase, 0.12em tracking, `color-ice` at 45%). A list of layers would group them, for example *Seabed*, *Targets*, *Assets* and *Survey lines*.
 
-The hint says what the layer shows, then where its data comes from and how often it updates, after a middle dot: *MBES grid, 1 m · Atlas Geosurvey, 2026*. The count on the right is how many items the layer draws; leave it out for layers that are a field or a display aid (Bathymetry, Grid).
+The hint says what the layer shows, then where its data comes from and how often it updates, after a middle dot: *MBES grid, 1 m · 2026*. The count on the right is how many items the layer draws; leave it out for layers that are a field or a display aid (Bathymetry, Grid).
 
 ## A key under the row
 

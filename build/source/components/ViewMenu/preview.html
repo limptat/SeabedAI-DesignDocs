@@ -1,0 +1,42 @@
+<!-- @dsCard group="Navigation" height=360 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>View menu — preview</title></head>
+<body>
+<div class="ds-stage" style="max-width:480px">
+  <div class="flex items-center gap-3">
+    <button type="button" class="view-button" aria-haspopup="menu" aria-expanded="true" aria-controls="vm-menu"><svg class="size-4 text-foam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>View<svg class="chevron size-4 shrink-0 text-ice/50 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="board-tools" role="group" aria-label="Layout">
+      <button type="button" aria-label="Fit to screen" data-tip="Fit to screen" data-tip-center><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+      <button type="button" aria-label="Reset layout" data-tip="Reset layout" data-tip-center><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+      <button type="button" class="is-on" aria-label="Unlock layout" data-tip="Unlock layout" data-tip-center data-vm-lock><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
+    </div>
+  </div>
+  <div id="vm-menu" class="menu mt-2" role="menu" aria-label="View">
+    <div class="flex flex-wrap items-center justify-between gap-3 py-2.5 pr-2.5 pl-4"><p class="text-sm font-semibold" id="vm-layers">Mosaic layers</p>
+      <div class="segmented is-quiet" role="group" aria-labelledby="vm-layers"><button type="button" role="menuitemradio" aria-checked="true">This project</button><button type="button" role="menuitemradio" aria-checked="false">All released</button></div></div>
+    <div class="h-px bg-ice/[0.08]" role="separator"></div>
+    <div class="p-1.5" role="group" aria-labelledby="vm-cards">
+      <div class="flex items-center justify-between"><p class="flex items-baseline gap-2 pl-2.5 text-sm font-semibold"><span id="vm-cards">Cards</span><span class="text-[13px] font-normal text-mist tabular-nums" data-vm-count>3 of 4</span></p>
+        <button type="button" role="menuitemcheckbox" aria-checked="mixed" class="menu-item w-auto" data-vm-all>Select all<span class="tick is-on"><svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></button></div>
+      <div class="grid gap-x-4 sm:grid-cols-2" data-vm-list><button type="button" role="menuitemcheckbox" aria-checked="true" class="menu-item"><span class="shrink-0 text-electric light:text-sea"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="M12 9.189V13"/><path d="M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></span><span class="min-w-0 flex-1 truncate">Vessel position</span><span class="tick is-on"><svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button><button type="button" role="menuitemcheckbox" aria-checked="true" class="menu-item"><span class="shrink-0 text-electric light:text-sea"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span><span class="min-w-0 flex-1 truncate">Side-scan mosaic</span><span class="tick is-on"><svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button><button type="button" role="menuitemcheckbox" aria-checked="true" class="menu-item"><span class="shrink-0 text-electric light:text-sea"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 15 4 4"/><path d="M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z"/><path d="m5 8 4 4"/></svg></span><span class="min-w-0 flex-1 truncate">Magnetometer</span><span class="tick is-on"><svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button><button type="button" role="menuitemcheckbox" aria-checked="false" class="menu-item"><span class="shrink-0 text-electric light:text-sea"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><span class="min-w-0 flex-1 truncate">Layers</span><span class="tick"><svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var list = document.querySelector('[data-vm-list]'), rows = [].slice.call(list.children), all = document.querySelector('[data-vm-all]'), lock = document.querySelector('[data-vm-lock]');
+  var dash = all.querySelector('.tick').innerHTML, tick = rows[0].querySelector('.tick').innerHTML;
+  function set(row, on) { row.setAttribute('aria-checked', String(on)); row.querySelector('.tick').classList.toggle('is-on', on); }
+  function sum() {
+    var n = rows.filter(function (r) { return r.getAttribute('aria-checked') === 'true'; }).length, box = all.querySelector('.tick');
+    document.querySelector('[data-vm-count]').textContent = n + ' of ' + rows.length;
+    all.setAttribute('aria-checked', n === rows.length ? 'true' : n ? 'mixed' : 'false'); box.classList.toggle('is-on', n > 0); box.innerHTML = n === rows.length ? tick : dash;
+  }
+  rows.forEach(function (r) { r.addEventListener('click', function () { set(r, r.getAttribute('aria-checked') !== 'true'); sum(); }); });
+  all.addEventListener('click', function () { var on = all.getAttribute('aria-checked') !== 'true'; rows.forEach(function (r) { set(r, on); }); sum(); });
+  lock.addEventListener('click', function () { var on = lock.classList.toggle('is-on'), t = on ? 'Unlock layout' : 'Lock layout'; lock.setAttribute('aria-label', t); lock.dataset.tip = t; });
+})();
+</script>
+</body>
+</html>

@@ -4,10 +4,10 @@
 <head><meta charset="utf-8"><title>Segmented — preview</title></head>
 <body>
 <div class="ds-stage ds-row" style="gap:24px">
-  <div class="segmented" role="group" aria-label="Layers on the maps">
-    <button type="button" aria-pressed="true">Project</button>
-    <button type="button" aria-pressed="false">All layers</button>
-  </div>
+  <div role="menu" aria-label="View"><div class="segmented is-quiet" role="group" aria-label="Mosaic layers">
+    <button type="button" role="menuitemradio" aria-checked="true">This project</button>
+    <button type="button" role="menuitemradio" aria-checked="false">All released</button>
+  </div></div>
   <div class="segmented is-floating" role="group" aria-label="View">
     <button type="button" aria-pressed="true">Profile</button>
     <button type="button" aria-pressed="false">Map</button>
@@ -15,7 +15,7 @@
 </div>
 <script>
 document.querySelectorAll('.segmented > button').forEach(function (b) {
-  b.addEventListener('click', function () { b.parentElement.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); });
+  b.addEventListener('click', function () { b.parentElement.querySelectorAll('button').forEach(function (o) { o.setAttribute(o.hasAttribute('aria-checked') ? 'aria-checked' : 'aria-pressed', String(o === b)); }); });
 });
 </script>
 </body>

@@ -11,8 +11,8 @@ In the **Processes** card. The row opens the process's log; the right side is it
 ```html
 <ul>
   <li class="proc">
-    <button type="button" class="proc-main" aria-label="Show the log of Side-scan mosaic">
-      <span class="proc-name">Side-scan mosaic</span><span class="proc-sub">7 XTF lines</span>
+    <button type="button" class="proc-main">
+      <span class="proc-name">Side-scan mosaic</span><span class="proc-sub">7 XTF lines</span><span class="sr-only">Show its log</span>
     </button>
     <span class="proc-state text-ok"><span class="state-mark state-done">…tick…</span>Done</span>
   </li>
@@ -33,4 +33,4 @@ In the **Processes** card. The row opens the process's log; the right side is it
 | Done | `text-ok` on the state, with a `.state-done` mark | A small green tick and the word, in `color-ok` |
 | Its log is open | `is-on` | A Sea Blue tint |
 
-The running one leads: it alone has a tint, a semibold name and a larger figure. Finished ones keep a small green *Done*.
+The running one leads: it alone has a tint, a semibold name and a larger figure. Finished ones keep a small green *Done*. When **Run** goes away with the click, the focus moves to the row.

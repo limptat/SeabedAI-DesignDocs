@@ -16,7 +16,7 @@ COLORS = [
     ("color-signature", "#00338f", "#00338f",
      "ASH Signature Blue, shared with AIROV and Smart GeoRisk: large brand moments, the ripple lines on the login's seabed floor by day, and in light mode people's names and large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.5:1 on `color-trench`)."),
     ("color-sea", "#026be3", "#026be3",
-     "Sea Blue, *AI* in the SeabedAI wordmark. Fills of primary buttons (white label, 4.98:1), the chosen side of `.segmented`, avatars, selected seats and, on the login page, the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the light glinting on the login's seabed floor by day. Not text in dark mode (3.5:1)."),
+     "Sea Blue, *AI* in the SeabedAI wordmark. Fills of primary buttons (white label, 4.98:1), the chosen side of `.segmented`, ticked boxes, avatars and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the light glinting on the login's seabed floor by day. Not text in dark mode (3.5:1)."),
     ("color-electric", "#00ccff", "#0079a8",
      "Electric Cyan, *Seabed* in the wordmark. Focus outline on every control, selection, the current-page underline in dark mode, signal text, the icons of the dashboard's cards, and AI on the seabed: the light glinting on the login floor and on what rises from it, detection boxes and their labels, the traced pipeline. As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.40:1, so use it there only at 24px or larger."),
     ("color-aqua", "#45d6c5", "#00857a",
@@ -34,9 +34,9 @@ COLORS = [
     ("color-deep", "#03253f", "#03253f",
      "Deep ocean, the same in both modes: large brand grounds, such as the login brand panel in dark mode, where it rises to `#0B4F79` under the light from the surface (in light mode the panel stays on `color-abyss`). On it, dark-mode text reads strongly: `color-ice` 13.7:1, Electric Cyan 8.2:1, `color-mist` 5.9:1. On the lighter blue at the top, Electric Cyan is 4.6:1: fine for the logo. Sea Blue is for fills, not text (3.14:1). Not an app surface: pages, panels and controls stay on `color-abyss`, `color-trench` and `color-hull`."),
     ("color-ok", "#4ade80", "#15803d",
-     "Green: done, valid, approved, live. `.pill-live`, `.callout-ok`, the switched-on `.toggle` (80% fill at night, solid by day), the success toast's tick and the signed-in mark on the login page. A system colour: never swap in a brand colour (Aqua Teal, Sea Blue, Electric Cyan) for it. Text reads on every surface in both modes (≥8.7:1 dark, ≥4.52:1 light). By day it is 4.38:1 on its own 10% pill tint over white, just under 4.5:1: kept and flagged."),
+     "Green: done, valid, approved, live. `.pill-live`, `.callout-ok`, the switched-on `.toggle` (80% fill at night, solid by day), the success toast's tick. A system colour: never swap in a brand colour (Aqua Teal, Sea Blue, Electric Cyan) for it. Text reads on every surface in both modes (≥8.7:1 dark, ≥4.52:1 light). By day `.pill-live` takes a 6% tint, where it is 4.62:1; on a 10% tint it would be 4.38:1."),
     ("color-warn", "#fbbf24", "#b45309",
-     "Amber: needs attention, waiting, caution (`.pill-warn`, `.callout-warn`, Caps Lock is on, a key figure that needs a look). Text reads on every surface in both modes (≥9.1:1 dark, ≥4.52:1 light). By day it is 4.39:1 on its own 10% pill tint over white, just under 4.5:1: kept and flagged."),
+     "Amber: needs attention, waiting, caution (`.pill-warn`, `.callout-warn`, Caps Lock is on, a key figure that needs a look). Text reads on every surface in both modes (≥9.1:1 dark, ≥4.52:1 light). By day `.pill-warn` takes a 6% tint, where it is 4.64:1; on a 10% tint it would be 4.39:1."),
     ("color-alert", "#f87171", "#c8323f",
      "Red: blocked, missing, errors and destructive actions (`.btn-danger`, `.pill-alert`, `.callout-alert`, invalid fields, the wrong-password message, a key figure that blocks the work). Text reads on every surface and on its own 10% tint in both modes (≥5.4:1 dark, ≥4.53:1 light)."),
     ("color-info", "#a5b4fc", "#4f46e5",
@@ -163,18 +163,18 @@ SPACING = [
 
 RADIUS = [
     ("radius-sm", "4px", "Focus outline of the logo link; small inline marks."),
-    ("radius-md", "6px", "`.btn-sm`, tooltips, the role chip."),
+    ("radius-md", "6px", "`.btn-sm` and tooltips."),
     ("radius-lg", "8px", "`.btn`, `.field`, `.value-box`, `.menu-item`, `.nav-link`."),
     ("radius-xl", "12px", "`.menu` and toasts."),
     ("radius-2xl", "16px", "`.panel`, `.card` and `.dialog`."),
-    ("radius-full", "9999px", "`.pill`, `.toggle`, `.segmented`, `.project-chip`, `.mode-switch`, avatars, live dots."),
+    ("radius-full", "9999px", "`.pill`, `.toggle`, `.segmented`, `.view-button`, `.board-tools`, `.mode-switch`, avatars, live dots."),
 ]
 
 SIZE = [
     ("size-toggle", "24px", "Height of `.toggle`."),
     ("size-pill", "28px", "Height of `.pill`; avatars and mode-switch buttons."),
     ("size-control-sm", "32px", "Height of `.btn-sm` (and width of `.btn-sm.btn-icon`) and `.segmented`."),
-    ("size-control", "40px", "Default height of `.btn`, `.field`, `.value-box`, `.tab` and `.project-chip`."),
+    ("size-control", "40px", "Default height of `.btn`, `.field`, `.value-box` and `.tab`."),
     ("size-control-lg", "48px", "Height of `.btn-lg`: the one main action of an empty state."),
     ("size-header", "64px", "Height of the app header (`.app-bar` from 1024px; on phones it takes two rows)."),
 ]
@@ -396,7 +396,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
 | `.btn-danger` | `color-alert` text, 10% fill, 35% border |
 | `.panel` | `color-trench`, `radius-2xl`, `color-ice` 7% border, `shadow-panel` |
 | `.field` | `color-abyss` at 70%, `radius-lg`, `size-control`; focus `color-electric` border + 4px ring at 15% |
-| `.pill-live` / `-warn` / `-alert` / `-info` | `color-ok` / `color-warn` / `color-alert` / `color-info` as text, 10% fill, 30% border |
+| `.pill-live` / `-warn` / `-alert` / `-info` | `color-ok` / `color-warn` / `color-alert` / `color-info` as text, 10% fill (`-live` and `-warn` 6% by day), 30% border |
 | `.nav-link`, `.tab` | current item underline `color-electric` (dark) / `color-sea` (light) |
 | `.toggle` | on: `color-ok` fill (80% at night), `color-abyss` label |
 | `.state-done` / `-attention` / `-blocked` | `color-ok-mark` / `color-warn-mark` / `color-alert-mark` fill; icon `color-on-mark` (always ink on amber) |
@@ -404,7 +404,9 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
 | `.menu`, toast | `color-hull`, `radius-xl`, `shadow-menu` / `shadow-toast` |
 | `.dialog` | `color-trench`, `radius-2xl`, `shadow-dialog` |
 | `.card` | `color-trench`, `radius-2xl`, `color-ice` 8% border; title `color-ice`, names `color-foam`, facts `color-mist` |
-| `.segmented`, `.project-chip` | `radius-full`, `color-ice` 3% fill; the chosen side is `color-sea` with a white label |
+| `.segmented` | `radius-full`, `color-ice` 3% fill; the chosen side is `color-sea` with a white label |
+| `.project-chip` | no outline; pointed at or open a 42px box with 10px corners, `color-ice` 5–7% fill, `color-trench` by day. Its ring: the `-mark` colour of how far the process is |
+| `.view-button`, `.board-tools` | 34px, `radius-full`, `color-ice` 3% fill, 8% border; by day `color-trench`. A locked board lights the lock: 10% fill, by day `color-sea` |
 | `.proc.is-busy`, `.bars .is-busy` | `color-info`; finished: a `color-ok` tick and word |
 | `.entry` | alert: `color-warn` mark on an amber tint; result: `color-electric` mark (light `color-sea`); the rest `color-mist` |
 | `.conf-range`, contacts on a map | `--map-conf-lo`, `--map-conf-mid`, `--map-conf-hi` |
@@ -413,7 +415,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
 
 ## Colour mode
 
-In any framework, keep the mode in your state or a small service that writes `data-color-mode` on `<html>` and saves the choice under `seabedai.colorMode.platform`: SeabedAI keeps a mode of its own, apart from the ASH website and these docs, which share `ash-family.colorMode`. `js/color-mode.js` does all of it when `<html>` has `data-own-mode`, and takes the choice along with every link. The login page has `data-own-mode="dark"`: it always opens in dark. Keep this in the `<head>` of `index.html` so the first paint is already in the right mode:
+In any framework, keep the mode in your state or a small service that writes `data-color-mode` on `<html>` and saves the choice under `seabedai.colorMode.platform`: SeabedAI keeps a mode of its own, apart from the ASH website and these docs (which keep theirs under `ash-family.colorMode`). `js/color-mode.js` does all of it when `<html>` has `data-own-mode`, and takes the choice along with every link. The login page has `data-own-mode="dark"`: it always opens in dark. Keep this in the `<head>` of `index.html` so the first paint is already in the right mode:
 
 ```html
 <script>
