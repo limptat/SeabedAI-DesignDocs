@@ -6401,6 +6401,7 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
 .toast-outlet .toast { opacity: 0; translate: 0 8px; transition: opacity .3s, translate .3s; }
 .toast-outlet .toast.is-in { opacity: 1; translate: 0 0; }
 .scrim { position: fixed; inset: 0; z-index: 55; background: rgba(2, 10, 28, .6); }
+.nav-open { overflow: hidden; }   /* the page stays put behind the open drawer */
 .scrim[hidden] { display: none; }
 
 @media (max-width: 1279px) {
@@ -16154,10 +16155,16 @@ One primary action: New survey. Add it to the main navigation first.</code></pre
   }
   window.addEventListener('hashchange', () => show(location.hash.slice(1), true));
 
+  $('.skip').addEventListener('click', (e) => { e.preventDefault(); main.focus(); });   // stays on this page: #main isn't one of them
+
+  /* ── While search or the drawer is open, what is behind it can't be reached with Tab ── */
+  const behind = (open, ...parts) => parts.forEach((el) => { el.inert = open; });
+
   /* ── Mobile navigation drawer ── */
   const sidebar = $('#sidebar'), scrim = $('.scrim'), menuBtn = $('.menu-btn');
-  function openNav() { sidebar.classList.add('is-open'); scrim.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); const a = $('a[aria-current="page"]', sidebar) || $('a', sidebar); a.focus(); }
-  function closeNav() { if (!sidebar.classList.contains('is-open')) return; sidebar.classList.remove('is-open'); scrim.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
+  function openNav() { sidebar.classList.add('is-open'); scrim.hidden = false; root.classList.add('nav-open'); behind(true, main, $('.topbar')); menuBtn.setAttribute('aria-expanded', 'true'); const a = $('a[aria-current="page"]', sidebar) || $('a', sidebar); a.focus(); }
+  function closeNav() { if (!sidebar.classList.contains('is-open')) return; sidebar.classList.remove('is-open'); scrim.hidden = true; root.classList.remove('nav-open'); behind(false, main, $('.topbar')); menuBtn.setAttribute('aria-expanded', 'false'); }
+  window.addEventListener('resize', () => { if (!menuBtn.offsetParent) closeNav(); });   // made wide with the drawer open: the page is free again
 
   /* ── Search ── */
   const DATA = JSON.parse($('#search-data').textContent);
@@ -16194,8 +16201,8 @@ One primary action: New survey. Add it to the main navigation first.</code></pre
     closeSearch(false);
     if (location.hash.slice(1) === d.h) show(d.h, true); else location.hash = d.h;
   }
-  function openSearch() { lastFocus = document.activeElement; layer.hidden = false; input.value = ''; render(); input.focus(); }
-  function closeSearch(restore = true) { if (layer.hidden) return; layer.hidden = true; if (restore && lastFocus) lastFocus.focus(); }
+  function openSearch() { lastFocus = document.activeElement; closeNav(); layer.hidden = false; behind(true, $('.topbar'), $('.layout')); input.value = ''; render(); input.focus(); }
+  function closeSearch(restore = true) { if (layer.hidden) return; layer.hidden = true; behind(false, $('.topbar'), $('.layout')); if (restore && lastFocus) lastFocus.focus(); }
   input.addEventListener('input', render);
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
