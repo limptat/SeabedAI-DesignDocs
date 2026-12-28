@@ -385,9 +385,9 @@ The header (64px, `size-header`), and `aria-current="page"` on the current link.
 C["Tab"] = (page("Navigation", 92, "Tab", """
 <div class="ds-stage">
   <div role="tablist" aria-label="Target" class="flex gap-5 border-b border-ice/[0.07] px-4">
-    <button type="button" role="tab" class="tab" aria-selected="false">Sonar <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[11px]">3</span></button>
+    <button type="button" role="tab" class="tab" aria-selected="false">Sonar <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[0.6875rem]">3</span></button>
     <button type="button" role="tab" class="tab" aria-selected="false">Mosaic</button>
-    <button type="button" role="tab" class="tab" aria-selected="true">Audit trail <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[11px]">14</span></button>
+    <button type="button" role="tab" class="tab" aria-selected="true">Audit trail <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[0.6875rem]">14</span></button>
   </div>
 </div>
 """, script="""
@@ -410,7 +410,7 @@ Views of the same thing: a target's Sonar, Mosaic and Audit trail. Not for page 
 <div role="tablist" aria-label="Target" class="flex gap-5 border-b border-ice/[0.07] px-4">
   <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="target-sonar">Sonar</button>
   <button type="button" role="tab" class="tab" aria-selected="true" aria-controls="target-audit">
-    Audit trail <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[11px]">14</span>
+    Audit trail <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[0.6875rem]">14</span>
   </button>
 </div>
 <div id="target-audit" role="tabpanel">…</div>
@@ -519,7 +519,7 @@ C["ProfileDropdown"] = (page("Navigation", 300, "Profile dropdown", f"""
     </div>
     <div id="pd-menu" class="menu mt-2 w-64" role="menu" aria-label="Account">
       <div class="flex items-center gap-3 px-4 py-3.5">
-        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sea text-[11px] font-semibold text-white" aria-hidden="true">AR</span>
+        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sea text-[0.6875rem] font-semibold text-white" aria-hidden="true">AR</span>
         <div class="min-w-0"><p class="person truncate text-sm font-semibold">Aisha Rahman</p><p class="text-xs text-ice/55">Signed in</p></div>
       </div>
       <div class="h-px bg-ice/[0.08]" role="separator"></div>
@@ -545,7 +545,7 @@ The account button at the right of the app header, and the menu it opens with wh
   </button>
   <div id="user-menu" class="menu absolute top-full right-0 z-50 mt-2 w-64" role="menu" aria-label="Account" tabindex="-1" hidden>
     <div class="flex items-center gap-3 px-4 py-3.5">
-      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sea text-[11px] font-semibold text-white" aria-hidden="true">AR</span>
+      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sea text-[0.6875rem] font-semibold text-white" aria-hidden="true">AR</span>
       <div class="min-w-0"><p class="person truncate text-sm font-semibold">Aisha Rahman</p><p class="text-xs text-ice/55">Signed in</p></div>
     </div>
     <div class="h-px bg-ice/[0.08]" role="separator"></div>
@@ -677,7 +677,7 @@ C["Switch"] = (page("Actions", 330, "Switch", """
     </div>
     <div id="key-wind" class="mb-2 ml-[1.375rem] border-l border-ice/10 py-1 pr-2 pl-3" aria-label="Depth key">
       <span class="block h-1.5 rounded-full" style="background:linear-gradient(90deg, rgba(0,204,255,1), rgba(2,107,227,1), rgba(0,51,143,1))"></span>
-      <span class="mt-1 flex justify-between font-mono text-[11px] text-ice/55"><span>−68 m</span><span>−85 m</span><span>−103 m</span></span>
+      <span class="mt-1 flex justify-between font-mono text-[0.6875rem] text-ice/55"><span>−68 m</span><span>−85 m</span><span>−103 m</span></span>
     </div>
     <p class="group-label px-2 pt-2 pb-1">Targets</p>
     <div class="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-ice/[0.04]" data-row>
@@ -737,7 +737,7 @@ A layer whose colours carry meaning shows a key under its row while it is on, in
 ```html
 <div class="ml-[1.375rem] border-l border-ice/10 py-1 pr-2 pl-3" aria-label="Depth key">
   <span class="block h-1.5 rounded-full" style="background:linear-gradient(90deg, #00CCFF, #026BE3, #00338F)"></span>
-  <span class="mt-1 flex justify-between font-mono text-[11px] text-ice/55"><span>−68 m</span><span>−85 m</span><span>−103 m</span></span>
+  <span class="mt-1 flex justify-between font-mono text-[0.6875rem] text-ice/55"><span>−68 m</span><span>−85 m</span><span>−103 m</span></span>
 </div>
 ```
 
@@ -755,11 +755,11 @@ Off: a 10% `color-ice` track with a 15% border and an 80% `color-ice` knob. On: 
 # ── Progress (data ingest, detection runs) ────────────────────────────────────
 C["Progress"] = (page("Status", 170, "Progress", """
 <div class="ds-stage ds-col" style="max-width:420px">
-  <div><div class="flex justify-between text-[13px]"><span>SSS mosaics</span><span class="font-mono text-ice/60">64%</span></div>
+  <div><div class="flex justify-between text-[0.8125rem]"><span>SSS mosaics</span><span class="font-mono text-ice/60">64%</span></div>
     <div class="progress mt-2" role="progressbar" aria-label="SSS mosaics" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><span style="width:64%"></span></div></div>
-  <div><div class="flex justify-between text-[13px]"><span>Sub-bottom profiles</span><span class="font-mono text-ice/60">Up to date</span></div>
+  <div><div class="flex justify-between text-[0.8125rem]"><span>Sub-bottom profiles</span><span class="font-mono text-ice/60">Up to date</span></div>
     <div class="progress mt-2" data-tone="done" role="progressbar" aria-label="Sub-bottom profiles" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span style="width:100%"></span></div></div>
-  <div><div class="flex justify-between text-[13px]"><span>MBES grids</span><span class="font-mono text-ice/60">Paused · 37%</span></div>
+  <div><div class="flex justify-between text-[0.8125rem]"><span>MBES grids</span><span class="font-mono text-ice/60">Paused · 37%</span></div>
     <div class="progress mt-2" data-tone="warn" role="progressbar" aria-label="MBES grids" aria-valuemin="0" aria-valuemax="100" aria-valuenow="37"><span style="width:37%"></span></div></div>
 </div>
 """), """# Progress
@@ -1051,7 +1051,7 @@ RING = '<path d="M20 1.5h10A8.5 8.5 0 0 1 38.5 10v20A8.5 8.5 0 0 1 30 38.5H10A8.
 C["ProjectMenu"] = (page("Navigation", 330, "Project menu", f"""
 <div class="ds-stage">
   <button type="button" class="project-chip" aria-haspopup="menu" aria-expanded="true" aria-controls="pm-menu">
-    <span class="project-ring is-running" data-tone="ok" style="--done:77"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" aria-hidden="true">{RING}</svg><span>{icon(PIN, cls="size-[14px]")}</span></span>
+    <span class="project-ring is-running" data-tone="ok" style="--done:77"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" aria-hidden="true">{RING}</svg><span>{icon(PIN, cls="size-3.5")}</span></span>
     <span class="min-w-0"><span class="project-name"><span class="sr-only">Project:</span><span class="truncate">Sandakan Harbour</span>{CHEVRON_UI.replace("text-ice/50", "text-mist")}</span><span class="project-status"><b data-tone="ok">Processing sub-bottom</b> 9 of 12 lines</span></span>
   </button>
   <div id="pm-menu" class="menu mt-2 w-80" role="menu" aria-label="Project">
@@ -1080,7 +1080,7 @@ Once, at the left of the dashboard's bar, where the family's other products have
 <button type="button" class="project-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="projects">
   <span class="project-ring is-running" data-tone="ok" style="--done: 77">
     <svg viewBox="0 0 40 40" fill="none" stroke-width="3" aria-hidden="true">…the outline of the tile, twice: the track, and the part that is done (pathLength="100")…</svg>
-    <span><svg class="size-[14px]" …>…pin…</svg></span>
+    <span><svg class="size-3.5" …>…pin…</svg></span>
   </span>
   <span class="min-w-0">
     <span class="project-name"><span class="sr-only">Project:</span><span class="truncate">Sandakan Harbour</span>
@@ -1152,7 +1152,7 @@ C["ViewMenu"] = (page("Navigation", 360, "View menu", f"""
       <div class="segmented is-quiet" role="group" aria-labelledby="vm-layers"><button type="button" role="menuitemradio" aria-checked="true">This project</button><button type="button" role="menuitemradio" aria-checked="false">All released</button></div></div>
     <div class="h-px bg-ice/[0.08]" role="separator"></div>
     <div class="p-1.5" role="group" aria-labelledby="vm-cards">
-      <div class="flex items-center justify-between"><p class="flex items-baseline gap-2 pl-2.5 text-sm font-semibold"><span id="vm-cards">Cards</span><span class="text-[13px] font-normal text-mist tabular-nums" data-vm-count>3 of 4</span></p>
+      <div class="flex items-center justify-between"><p class="flex items-baseline gap-2 pl-2.5 text-sm font-semibold"><span id="vm-cards">Cards</span><span class="text-[0.8125rem] font-normal text-mist tabular-nums" data-vm-count>3 of 4</span></p>
         <button type="button" role="menuitemcheckbox" aria-checked="mixed" class="menu-item w-auto" data-vm-all>Select all<span class="tick is-on">{DASH3}</span></button></div>
       <div class="grid gap-x-4 sm:grid-cols-2" data-vm-list>{view_row(SHIP, "Vessel position")}{view_row(SCANSEARCH, "Side-scan mosaic")}{view_row(MAGNET, "Magnetometer")}{view_row(LAYERS3, "Layers", False)}</div>
     </div>

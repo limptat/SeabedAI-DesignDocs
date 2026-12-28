@@ -515,12 +515,12 @@ page("colour", "Foundations", "Colour", md_inline(T["color"]["note"]), [
 TW_TYPE = {"type-display": "text-[clamp(2.2275rem,4.6656vw,4.05rem)] font-semibold leading-[0.97] tracking-[-0.025em] [font-stretch:125%]",
            "type-page-title": "text-[2rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]",
            "type-brand-title": "text-[1.8rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]",
-           "type-title-xl": "text-xl font-semibold", "type-card-title": "text-[15px] font-[650] tracking-[-0.005em]",
-           "type-figure": "text-5xl leading-none font-bold tracking-[-0.025em] [font-stretch:112%]", "type-figure-word": "text-[22px] leading-tight font-bold tracking-[-0.01em] [font-stretch:112%]", "type-title-lg": "text-lg font-semibold", "type-title": "text-base font-semibold",
+           "type-title-xl": "text-xl font-semibold", "type-card-title": "text-[0.9375rem] font-[650] tracking-[-0.005em]",
+           "type-figure": "text-5xl leading-none font-bold tracking-[-0.025em] [font-stretch:112%]", "type-figure-word": "text-[1.375rem] leading-tight font-bold tracking-[-0.01em] [font-stretch:112%]", "type-title-lg": "text-lg font-semibold", "type-title": "text-base font-semibold",
            "type-lead": "text-lg leading-relaxed sm:text-xl", "type-body-lg": "text-base leading-relaxed", "type-body": "text-sm",
-           "type-button": "text-sm font-semibold", "type-label": "text-[13px] font-medium", "type-caption": "text-xs",
-           "type-badge": "text-xs font-bold tracking-wide", "type-micro": "text-[11px] font-medium",
-           "type-mono": "font-mono text-[13px]", "type-mono-data": "font-mono text-lg", "type-mono-overlay": "font-mono text-[11px] sm:text-xs"}
+           "type-button": "text-sm font-semibold", "type-label": "text-[0.8125rem] font-medium", "type-caption": "text-xs",
+           "type-badge": "text-xs font-bold tracking-wide", "type-micro": "text-[0.6875rem] font-medium",
+           "type-mono": "font-mono text-[0.8125rem]", "type-mono-data": "font-mono text-lg", "type-mono-overlay": "font-mono text-[0.6875rem] sm:text-xs"}
 STRETCH = {"type-display": "125%", "type-page-title": "112%", "type-brand-title": "112%", "type-figure": "112%", "type-figure-word": "112%"}
 fams = ""
 for key, stack in T["type"]["families"].items():

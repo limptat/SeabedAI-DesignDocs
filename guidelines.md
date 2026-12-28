@@ -39,6 +39,7 @@ SeabedAI is ASH's Interpret product: AI interpretation of side-scan, sub-bottom 
 - UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. Paragraphs of explanation take line height 1.625.
 - A note (information that isn't an action: who does something when it isn't you, when something becomes available, a short hint) starts with **Note:** and stays in the caption size and colour (`.note`; the word *Note:* in `.note-label`, medium weight).
 - Mono values are never truncated silently: wrap keys with `break-all` or truncate with a copy button next to them.
+- **Text follows the browser's text size.** Set type, and the height of what holds it, in `rem` or with Tailwind's steps, never in px: someone who sets larger text then gets a page where everything grew, not half of it. The sizes here are given in px at the normal size (16px = `1rem`). Check a new screen at 125% and 150%.
 
 ## Space, size and shape
 
@@ -46,7 +47,7 @@ SeabedAI is ASH's Interpret product: AI interpretation of side-scan, sub-bottom 
 - Controls share fixed heights: `size-control` 40px for buttons, fields, value boxes and tabs; `size-control-sm` 32px in dense toolbars; `size-control-lg` 48px for the one main action of a form or an empty state, and the login fields. The app header is `size-header`, 64px.
 - Panels pad `space-5`; dialogs `space-6`. Pages use a `space-4` gutter on phones and `space-6` from 1024px.
 - Corners grow with the size of the surface: `radius-md` small controls, tooltips and detection labels, `radius-lg` buttons and fields, `radius-xl` menus and toasts, `radius-2xl` panels and dialogs, `radius-full` pills, toggles, avatars and dots.
-- The layout works from 320px wide. The dashboard is built for large screens: its board fills the window from 1130px, goes two and three cards abreast from 680px, and is one column on a phone.
+- The layout works from 320px wide. The dashboard is built for large screens: its board fills the window from 1130px, goes two and three cards abreast from 680px, and is one column on a phone. Those widths grow with the browser's text size too.
 
 ## Surfaces and elevation
 
@@ -68,6 +69,7 @@ SeabedAI is ASH's Interpret product: AI interpretation of side-scan, sub-bottom 
 - **Empty**: says what will be here and gives the one thing to do about it. Only the card with the next step has a primary button.
 - **Gone with the click**: when a button goes away with what it starts (*Run*, *New project*), move the focus to the next sensible control in the same place. Never let it fall back to the top of the page.
 - **Dragging**: the card lifts, with a `color-electric` border and a deep shadow; a dashed outline shows where it will land.
+- **High contrast** (Windows): the person's own colours replace these, on a black or a white ground. What is chosen or on takes the highlight colour, bars and state marks keep their own with an edge round them, buttons get an outline, and the logo takes the version for that ground. The stylesheet does this for the shared classes; a drawing of your own needs `CanvasText` where it is ink on the page.
 - **AI proposes, specialists approve**: a candidate AI has picked and no one has checked says so in words, in `color-electric` (*Suggested: boulder, 1.4 m*); an approved one gets a `color-ok` tick and who approved it (*Approved by the geophysicist*). Only approved results are released.
 
 ## The dashboard

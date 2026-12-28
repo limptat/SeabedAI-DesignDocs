@@ -148,7 +148,7 @@
            outline-offset-2 focus-visible:outline-2 focus-visible:outline-electric
            disabled:cursor-not-allowed disabled:opacity-50;
   }
-  .btn-sm { @apply h-8 gap-1.5 rounded-md px-3 text-[13px]; }
+  .btn-sm { @apply h-8 gap-1.5 rounded-md px-3 text-[0.8125rem]; }
   .btn-lg { @apply h-12 px-6 text-base; }
   .btn-icon { @apply w-10 px-0; }
   .btn-sm.btn-icon { @apply w-8; }
@@ -174,7 +174,7 @@
            aria-[invalid=true]:border-alert aria-[invalid=true]:ring-alert/15
            light:border-ice/20 light:placeholder:text-ice/65 light:hover:border-ice/35;
   }
-  .field-label { @apply block text-[13px] font-medium text-ice/70 light:text-ice/80; }
+  .field-label { @apply block text-[0.8125rem] font-medium text-ice/70 light:text-ice/80; }
 
   /* Tooltip for icon-only buttons: put the text in data-tip. Light on dark, dark on light;
      shows below the button, aligned to its right edge, on hover or keyboard focus. */
@@ -201,11 +201,11 @@
 
   /* Read-only value with copy button (IDs, keys, coordinates) */
   .value-box {
-    @apply flex min-h-10 items-center gap-2 rounded-lg border border-ice/[0.08] bg-abyss/60 py-1 pr-1 pl-3 font-mono text-[13px] text-ice light:border-ice/12;
+    @apply flex min-h-10 items-center gap-2 rounded-lg border border-ice/[0.08] bg-abyss/60 py-1 pr-1 pl-3 font-mono text-[0.8125rem] text-ice light:border-ice/12;
   }
 
   /* Status pills */
-  .pill { @apply inline-flex h-7 items-center gap-2 rounded-full border px-3 text-[13px] font-medium whitespace-nowrap; }
+  .pill { @apply inline-flex h-7 items-center gap-2 rounded-full border px-3 text-[0.8125rem] font-medium whitespace-nowrap; }
   .pill-live { @apply border-ok/30 bg-ok/10 text-ok light:bg-ok/[0.06]; }
   .pill-idle { @apply border-ice/12 bg-ice/[0.04] text-ice/70 light:text-ice/80; }
   .pill-warn { @apply border-warn/30 bg-warn/10 text-warn light:bg-warn/[0.06]; }
@@ -220,13 +220,13 @@
   /* App header navigation: full-height links; the current page gets full-strength text and an
      underline on the header's bottom edge (Electric Cyan at night, Sea Blue by day), like .tab. */
   .nav-link {
-    @apply relative flex h-full items-center rounded-lg px-3 text-[16px] font-medium whitespace-nowrap text-ice/60 transition-colors
+    @apply relative flex h-full items-center rounded-lg px-3 text-[1rem] font-medium whitespace-nowrap text-ice/60 transition-colors
            outline-offset-[-12px] hover:text-ice focus-visible:outline-2 focus-visible:outline-electric
            after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-transparent after:transition-colors
            hover:after:bg-ice/20
            aria-[current=page]:text-ice aria-[current=page]:after:bg-electric
            light:text-ice/72 light:aria-[current=page]:text-ice light:aria-[current=page]:after:bg-sea
-           max-sm:px-2 max-sm:text-[15px] max-sm:after:inset-x-2; /* phones: tighter, so four or five links fit beside the logo */
+           max-sm:px-2 max-sm:text-[0.9375rem] max-sm:after:inset-x-2; /* phones: tighter, so four or five links fit beside the logo */
   }
 
   /* Tabs */
@@ -241,7 +241,7 @@
      Markup: <button role="switch" class="toggle"><span class="toggle-knob"></span>Label</button>.
      For an On/Off label use <span class="toggle-off">Off</span><span class="toggle-on">On</span>. */
   .toggle {
-    @apply relative inline-flex h-6 shrink-0 cursor-pointer items-center rounded-full border border-ice/15 bg-ice/10 pr-2.5 pl-[25px] text-[11px] font-medium whitespace-nowrap text-ice/70
+    @apply relative inline-flex h-6 shrink-0 cursor-pointer items-center rounded-full border border-ice/15 bg-ice/10 pr-2.5 pl-[25px] text-[0.6875rem] font-medium whitespace-nowrap text-ice/70
            transition-[padding,background-color,border-color,color] outline-offset-2 focus-visible:outline-2 focus-visible:outline-electric
            aria-checked:border-ok/50 aria-checked:bg-ok/80 aria-checked:pr-[25px] aria-checked:pl-2.5 aria-checked:text-abyss
            light:border-ice/20 light:bg-ice/15 light:aria-checked:border-ok light:aria-checked:bg-ok;
@@ -260,7 +260,7 @@
      switching a live process on.
      Markup: <button type="button" role="switch" aria-checked="false" class="switch" aria-labelledby="…"></button> */
   .switch {
-    @apply relative inline-flex h-[18px] w-8 shrink-0 cursor-pointer rounded-full border border-ice/15 bg-ice/10 transition-colors outline-offset-2
+    @apply relative inline-flex h-[1.125rem] w-8 shrink-0 cursor-pointer rounded-full border border-ice/15 bg-ice/10 transition-colors outline-offset-2
            hover:border-ice/30 focus-visible:outline-2 focus-visible:outline-electric
            aria-checked:border-sea aria-checked:bg-sea aria-checked:hover:border-[#0A78F2] aria-checked:hover:bg-[#0A78F2]
            light:border-ice/25 light:bg-ice/15;
@@ -274,7 +274,7 @@
   .switch[aria-checked="true"]::after { @apply left-[16px] bg-white; }
 
   /* Small uppercase label over a group of rows in a panel or menu (map layers: Survey, Maritime …). */
-  .group-label { @apply text-[11px] font-semibold text-ice/56 uppercase light:text-ice/68; }
+  .group-label { @apply text-[0.6875rem] font-semibold text-ice/56 uppercase light:text-ice/68; }
 
   /* Progress bar. The fill width is set inline (style="width: 62%"); data-tone="done" (ok), "warn" or "alert" recolour it. */
   .progress { @apply relative h-1.5 w-full overflow-hidden rounded-full bg-ice/10 light:bg-ice/12; }
@@ -337,10 +337,10 @@
   }
   .menu-act::before { content: ""; position: absolute; inset: -0.75rem -0.5rem; }
   @media (hover: hover) { .menu-row:is(:hover, :focus-within) > .menu-act { opacity: 1; } .menu-row:is(:hover, :focus-within) .menu-tick { opacity: 0; } }
-  @media (hover: none) { .menu-act { opacity: 1; } .menu-row .menu-tick { margin-right: 2rem; } }
+  @media (hover: none) { .menu-act { @apply top-[calc(50%-0.75rem)] size-6; opacity: 1; } .menu-row .menu-tick { margin-right: 2rem; } }
 
   /* Account menu. In a window too short for it, the menu scrolls, so nothing is ever out of reach. */
-  .account-menu { @apply w-72 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain; scrollbar-width: thin; }
+  .account-menu { @apply w-72 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain; scrollbar-width: thin; }
 
   /* Dialogs */
   .dialog {
@@ -363,9 +363,9 @@
    page heading, tables, callouts, chips, counts, key figures, notes, empty states and the drawer. */
 @layer components {
   /* Page heading: eyebrow, title, one sentence on what the page is for, actions on the right */
-  .page-eyebrow { @apply text-[13px] font-medium text-ice/55 light:text-ice/65; }
+  .page-eyebrow { @apply text-[0.8125rem] font-medium text-ice/55 light:text-ice/65; }
   .page-title { @apply text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]; }
-  .page-lede { @apply mt-2 max-w-3xl text-[15px] leading-relaxed text-pretty text-ice/60 light:text-ice/72; }
+  .page-lede { @apply mt-2 max-w-3xl text-[0.9375rem] leading-relaxed text-pretty text-ice/60 light:text-ice/72; }
 
   /* State marks for checks and tasks: the same four everywhere. Colour is never the only cue: each has its own shape. */
   .state-mark { @apply inline-grid size-4 shrink-0 place-items-center rounded-full; }
@@ -412,7 +412,7 @@
 
   /* Filter chips (aria-pressed) and segmented controls */
   .chip {
-    @apply inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-ice/12 bg-ice/[0.03] px-3 text-[13px] font-medium whitespace-nowrap text-ice/75 transition-colors
+    @apply inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-ice/12 bg-ice/[0.03] px-3 text-[0.8125rem] font-medium whitespace-nowrap text-ice/75 transition-colors
            outline-offset-2 hover:border-ice/25 hover:text-ice focus-visible:outline-2 focus-visible:outline-electric
            aria-pressed:border-electric/60 aria-pressed:bg-sea/15 aria-pressed:text-ice
            light:border-ice/15 light:bg-trench light:aria-pressed:border-sea light:aria-pressed:bg-sea/[0.08];
@@ -420,7 +420,7 @@
   /* Count badge: one filled pill for every count beside a label (tabs, filter chips, panel titles).
      <span class="count">5</span>. .chip-count is the same badge (older markup). */
   .count, .chip-count {
-    @apply inline-grid h-5 min-w-5 place-items-center rounded-full bg-ice/10 px-1.5 align-[1px] font-sans text-[11px] leading-none font-semibold tabular-nums text-ice/75
+    @apply inline-grid h-5 min-w-5 place-items-center rounded-full bg-ice/10 px-1.5 align-[1px] font-sans text-[0.6875rem] leading-none font-semibold tabular-nums text-ice/75
            light:bg-ice/[0.08] light:text-ice/80;
   }
   .tab[aria-selected="true"] :is(.count, .chip-count),
@@ -443,7 +443,7 @@
      cards read as quiet wells and only the figures and bars carry colour. At night the card stays on the panel colour
      with its hairline. */
   .stat { @apply flex min-w-0 flex-col rounded-2xl bg-trench p-4 ring-1 ring-ice/[0.07] light:bg-[#E3EDF2] light:ring-0; }
-  .stat > dt { @apply flex items-center justify-between gap-2 text-[13px] font-medium text-ice/60 light:text-ice/70; }
+  .stat > dt { @apply flex items-center justify-between gap-2 text-[0.8125rem] font-medium text-ice/60 light:text-ice/70; }
   .stat-icon { @apply shrink-0 text-ice/45; }
   .stat > .stat-value { @apply mt-2 font-sans text-[1.75rem] leading-none font-semibold tracking-[-0.01em] tabular-nums [font-stretch:112%]; }
   .stat-of { @apply text-base font-medium tracking-normal text-ice/56 light:text-ice/70; }
@@ -467,7 +467,7 @@
   .link { @apply cursor-pointer rounded-sm font-medium text-electric underline-offset-2 outline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-electric light:text-sea; }
 
   /* Count badge on an icon button */
-  .badge-dot { @apply absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-alert px-1 font-mono text-[10px] leading-none font-semibold text-white ring-2 ring-abyss; }
+  .badge-dot { @apply absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-alert px-1 font-mono text-[0.625rem] leading-none font-semibold text-white ring-2 ring-abyss; }
 
   /* Empty state */
   .empty { @apply flex flex-col items-center px-6 py-10 text-center; }
@@ -563,17 +563,19 @@
      ice   semibold   the project, the card titles, the figures, and what needs you (alerts, the running process)
      foam  medium     names, controls, results
      mist  regular    labels, units, times, tags
-   Colour is kept for meaning: blue = the brand (card icons), selected or clickable, indigo = running, amber = check this, green = a small done. */
+   Colour is kept for meaning: blue = the brand (card icons), selected or clickable, indigo = running, amber = check this, green = a small done.
+   Sizes that hold text are in rem, and so are the widths where a card changes: with larger text set in the browser, everything grows together.
+   The px in these comments are at the normal size, 16px. */
 @layer components {
   /* The header of AIROV and Smart GeoRisk: same height, padding, surface and line. Below 1024px the project takes a row of its own */
   .app-bar { @apply relative z-40 flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-ice/[0.07] bg-abyss px-4 py-2 light:border-ice/10 lg:h-16 lg:flex-nowrap lg:px-6 lg:py-0; }
   /* The project you are in is the title of the page: its name, and under it what is running and how far it is. No outline:
      it leads by weight. Pointed at or open, it is a 42px box with 10px corners; its icon tile is 32px with 8px corners, 5px inside it. */
   .project-chip {
-    @apply flex h-[42px] max-w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-[10px] pr-2.5 pl-[5px] text-left text-ice transition-colors outline-offset-[-2px]
+    @apply flex h-[2.625rem] max-w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-[10px] pr-2.5 pl-[5px] text-left text-ice transition-colors outline-offset-[-2px]
            hover:bg-ice/[0.05] focus-visible:outline-2 focus-visible:outline-electric aria-expanded:bg-ice/[0.07] lg:max-w-[26rem];
   }
-  .project-name { @apply flex items-center gap-1.5 text-[15px] leading-[1.25] font-[650] tracking-[-0.01em]; }
+  .project-name { @apply flex items-center gap-1.5 text-[0.9375rem] leading-[1.25] font-[650] tracking-[-0.01em]; }
   .project-chip.is-unset .project-name { @apply font-semibold text-foam; }
   .project-status { @apply mt-px block truncate text-xs leading-[1.3] text-mist tabular-nums; }
   .project-status > b { @apply mr-0.5 font-medium text-foam; }
@@ -600,7 +602,7 @@
   }
   /* View: the account button's pill, so the right of the bar is one family (34px) */
   .view-button {
-    @apply flex h-[34px] cursor-pointer items-center gap-2 rounded-full border border-ice/[0.08] bg-ice/[0.03] px-3 text-sm font-medium transition-colors outline-offset-2
+    @apply flex h-[2.125rem] cursor-pointer items-center gap-2 rounded-full border border-ice/[0.08] bg-ice/[0.03] px-3 text-sm font-medium transition-colors outline-offset-2
            hover:border-ice/15 hover:bg-ice/[0.06] focus-visible:outline-2 focus-visible:outline-electric
            aria-expanded:border-ice/15 aria-expanded:bg-ice/[0.06]
            light:border-ice/12 light:bg-trench light:hover:border-ice/20 light:aria-expanded:border-ice/20;
@@ -614,11 +616,11 @@
            hover:bg-ice/[0.06] hover:text-ice focus-visible:outline-2 focus-visible:outline-electric light:text-ice/65 light:hover:text-ice;
   }
   .board-tools > button.is-on { @apply bg-ice/10 text-ice light:bg-sea light:text-white; }
-  .board-tools > [data-lock] { @apply max-[1130px]:hidden; }
+  .board-tools > [data-lock] { @apply max-[70.625rem]:hidden; }
 
   .segmented { @apply inline-flex h-8 shrink-0 items-center rounded-full border border-ice/10 bg-ice/[0.03] p-0.5 light:border-ice/15 light:bg-abyss; }
   .segmented > button {
-    @apply h-full cursor-pointer rounded-full px-3 text-[13px] font-medium whitespace-nowrap text-foam transition-colors outline-offset-1
+    @apply h-full cursor-pointer rounded-full px-3 text-[0.8125rem] font-medium whitespace-nowrap text-foam transition-colors outline-offset-1
            hover:text-ice focus-visible:outline-2 focus-visible:outline-electric aria-pressed:bg-sea aria-pressed:font-semibold aria-pressed:text-white
            disabled:cursor-not-allowed disabled:text-ice/30 light:disabled:text-ice/40;
   }
@@ -656,15 +658,15 @@
   .card-head { @apply relative z-[3] flex h-11 shrink-0 items-center gap-2 border-b border-ice/[0.07] pr-2 pl-3.5 select-none light:border-ice/[0.09]; }
   .board.is-movable .card:not(.is-open) .card-head { @apply cursor-grab; }
   .card-icon { @apply shrink-0 text-electric light:text-sea; }
-  .card-title { @apply min-w-0 truncate text-[15px] font-[650] tracking-[-0.005em] text-ice; }
-  .card-tag { @apply shrink-0 pt-px font-mono text-[11px] text-mist; }
+  .card-title { @apply min-w-0 truncate text-[0.9375rem] font-[650] tracking-[-0.005em] text-ice; }
+  .card-tag { @apply shrink-0 pt-px font-mono text-[0.6875rem] text-mist; }
   /* Expand and hide stay quiet until the card is pointed at, or reached with the keyboard */
   .card-acts { @apply ml-auto flex shrink-0 items-center; }
   @media (hover: hover) { .card-acts { @apply absolute inset-y-0 right-0 bg-trench pr-2 pl-1.5; } .card-acts::before { content: ""; @apply absolute inset-y-0 right-full w-6 bg-linear-to-r from-transparent to-trench; } }
   .card-act {
     @apply grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-ice/60 transition-colors outline-offset-1 hover:bg-ice/[0.08] hover:text-ice focus-visible:outline-2 focus-visible:outline-electric light:text-ice/70;
   }
-  .card-act svg { @apply size-[15px]; }
+  .card-act svg { @apply size-[0.9375rem]; }
   @media (hover: hover) {
     .card-acts { opacity: 0; transition: opacity 0.15s; }
     .card:hover .card-acts, .card:has(:focus-visible) .card-acts, .card.is-open .card-acts { opacity: 1; }
@@ -685,12 +687,12 @@
   .card-stage { @apply relative flex min-h-0 flex-1 flex-col; }
   .stage-bar { @apply absolute top-2.5 left-2.5 z-[2]; }
   .foot-row { @apply flex items-center justify-between gap-3; }
-  .foot-name { @apply truncate text-[13px] font-semibold text-foam; }
+  .foot-name { @apply truncate text-[0.8125rem] font-semibold text-foam; }
   .foot-meta { @apply min-w-0 truncate text-xs text-mist tabular-nums; }
-  @container card (max-width: 325px) { .foot-extra { display: none; } }
+  @container card (max-width: 20.3125rem) { .foot-extra { display: none; } }
   /* The narrowest cards (a small laptop, a tablet on its side): the title keeps its room, the icon and the touch screen's buttons give way */
-  @container card (max-width: 200px) { .card-icon { display: none; } }
-  @media (hover: none) { @container card (max-width: 200px) { .card-acts { display: none; } } }
+  @container card (max-width: 12.5rem) { .card-icon { display: none; } }
+  @media (hover: none) { @container card (max-width: 12.5rem) { .card-acts { display: none; } } }
   .stepper { @apply -my-1 -ml-1.5 flex items-center gap-0.5; }
 
   /* Empty: what will be here, and the one thing to do about it, over a faint sketch of it */
@@ -698,17 +700,17 @@
   .card[data-card="vessel"] .card-empty { background: radial-gradient(closest-side, color-mix(in srgb, var(--color-trench) 88%, transparent) 40%, color-mix(in srgb, var(--color-trench) 42%, transparent)); }
   .card-empty-in { @apply relative flex max-w-60 flex-col items-center py-2 text-center; }
   .card-empty .empty-icon { @apply mb-2 size-8 rounded-none bg-transparent text-mist light:bg-transparent; }
-  .card-empty-title { @apply text-[13px] font-medium text-foam; }
+  .card-empty-title { @apply text-[0.8125rem] font-medium text-foam; }
   .card-empty-text { @apply mt-1 text-xs leading-snug text-pretty text-mist; }
   /* The one card that holds the next step leads; the others wait behind it */
   .card-empty.is-lead .empty-icon { @apply mb-3 size-12 rounded-2xl bg-sea/20 text-electric light:bg-sea/10 light:text-sea; }
-  .card-empty.is-lead .card-empty-title { @apply text-[17px] leading-tight font-[650] tracking-[-0.01em] text-ice; }
-  .card-empty.is-lead .card-empty-text { @apply mt-1.5 text-[13px] text-foam; }
-  .card-empty-busy { @apply mt-4 flex items-center gap-1.5 text-[13px] font-medium text-info tabular-nums; }
+  .card-empty.is-lead .card-empty-title { @apply text-[1.0625rem] leading-tight font-[650] tracking-[-0.01em] text-ice; }
+  .card-empty.is-lead .card-empty-text { @apply mt-1.5 text-[0.8125rem] text-foam; }
+  .card-empty-busy { @apply mt-4 flex items-center gap-1.5 text-[0.8125rem] font-medium text-info tabular-nums; }
   .sketch { @apply absolute inset-0 size-full text-ice/[0.13] light:text-ice/[0.14]; mask-image: radial-gradient(60% 60% at 50% 50%, transparent 30%, #000 100%); }
   .sketch path { fill: none; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
-  @container card (max-height: 260px) { .card-empty .empty-icon { display: none; } }
-  @media (hover: none) { @container card (max-width: 270px) { .card-acts > [data-expand] { display: none; } } }
+  @container card (max-height: 16.25rem) { .card-empty .empty-icon { display: none; } }
+  @media (hover: none) { @container card (max-width: 16.875rem) { .card-acts > [data-expand] { display: none; } } }
 
   /* Maps */
   .chart { @apply relative min-h-0 flex-1 overflow-hidden; background: var(--map-sea); }
@@ -723,25 +725,25 @@
     @apply grid size-7 cursor-pointer place-items-center rounded-md text-ice/75 transition-colors outline-offset-1 hover:bg-ice/10 hover:text-ice focus-visible:outline-2 focus-visible:outline-electric
            aria-pressed:bg-electric/15 aria-pressed:text-electric light:aria-pressed:bg-sea/10 light:aria-pressed:text-sea;
   }
-  .map-tool svg { @apply size-[15px]; }
-  @container card (max-height: 230px) { .map-tools { @apply flex-row; } }
-  .scale-bar { @apply pointer-events-none absolute bottom-2.5 left-3 z-[1] flex flex-col gap-1 font-mono text-[10.5px] leading-none text-ice/75; text-shadow: 0 0 3px var(--map-sea), 0 0 6px var(--map-sea); }
+  .map-tool svg { @apply size-[0.9375rem]; }
+  @container card (max-height: 14.375rem) { .map-tools { @apply flex-row; } }
+  .scale-bar { @apply pointer-events-none absolute bottom-2.5 left-3 z-[1] flex flex-col gap-1 font-mono text-[0.65625rem] leading-none text-ice/75; text-shadow: 0 0 3px var(--map-sea), 0 0 6px var(--map-sea); }
   .scale-bar[hidden] { display: none; }
   .scale-bar > i { @apply block h-1.5 border-x-[1.5px] border-b-[1.5px] border-ice/60; }
   .chart-tip { @apply pointer-events-none absolute top-0 left-0 z-[4] rounded-lg border border-ice/10 bg-hull px-3 py-2 text-xs whitespace-nowrap text-ice shadow-lg shadow-shade/40; }
 
   .readings { @apply grid grid-cols-[1fr_1.1fr_0.7fr] gap-x-3 gap-y-2; }
-  .readings dt { @apply text-[11px] text-mist; }
-  .readings dd { @apply mt-0.5 truncate font-mono text-[13.5px] font-semibold tracking-[-0.02em] text-ice tabular-nums; }
+  .readings dt { @apply text-[0.6875rem] text-mist; }
+  .readings dd { @apply mt-0.5 truncate font-mono text-[0.84375rem] font-semibold tracking-[-0.02em] text-ice tabular-nums; }
   .readings.is-off dd { @apply font-normal text-mist; }
   :is(.readings, .tiles) i { @apply text-[0.85em] font-normal text-mist not-italic; }
-  @container card (min-width: 620px) { .readings { grid-template-columns: repeat(6, auto); } }
-  @container card (max-width: 325px) { .readings { column-gap: 0.5rem; } .readings dd { font-size: 12px; } }
-  @container card (max-width: 270px) { .readings { grid-template-columns: repeat(2, 1fr); } }
+  @container card (min-width: 38.75rem) { .readings { grid-template-columns: repeat(6, auto); } }
+  @container card (max-width: 20.3125rem) { .readings { column-gap: 0.5rem; } .readings dd { font-size: 0.75rem; } }
+  @container card (max-width: 16.875rem) { .readings { grid-template-columns: repeat(2, 1fr); } }
 
   /* AI confidence: one hue, faint to bright. The scale is also the filter. */
   .conf { @apply mt-2 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 text-xs text-mist tabular-nums; }
-  .conf b { @apply font-semibold text-ice; } .conf-count b { @apply text-[15px] font-[650] tracking-[-0.01em]; }
+  .conf b { @apply font-semibold text-ice; } .conf-count b { @apply text-[0.9375rem] font-[650] tracking-[-0.01em]; }
   .conf-range {
     @apply col-span-2 mb-1 h-1.5 w-full cursor-pointer appearance-none rounded-full outline-offset-4 focus-visible:outline-2 focus-visible:outline-electric;
     background: linear-gradient(to right, color-mix(in srgb, var(--color-trench) 78%, transparent) var(--value, 0%), transparent var(--value, 0%)), linear-gradient(to right, var(--map-conf-lo), var(--map-conf-mid) 50%, var(--map-conf-hi));
@@ -758,61 +760,61 @@
   .gauge [data-needle] { transform-origin: 100px 100px; transition: transform 0.9s cubic-bezier(0.3, 1.3, 0.5, 1); }
   .gauge .needle { stroke: var(--color-ice); stroke-width: 3.5; stroke-linecap: round; } .gauge .hub { fill: var(--color-ice); }
   [data-tone="off"] .gauge [data-needle] { opacity: 0.35; }
-  .gauge-word { @apply mt-1.5 text-[22px] leading-tight font-bold tracking-[-0.01em] text-ice [font-stretch:112%]; }
+  .gauge-word { @apply mt-1.5 text-[1.375rem] leading-tight font-bold tracking-[-0.01em] text-ice [font-stretch:112%]; }
   .gauge-sub { @apply mt-0.5 font-mono text-xs text-mist; }
-  .spark { @apply hidden w-full; } .spark svg { @apply h-9 w-full; } .spark p { @apply mt-1.5 text-[11px] text-mist; } .spark path { vector-effect: non-scaling-stroke; }
+  .spark { @apply hidden w-full; } .spark svg { @apply h-9 w-full; } .spark p { @apply mt-1.5 text-[0.6875rem] text-mist; } .spark path { vector-effect: non-scaling-stroke; }
   .spark [data-spark] { fill: none; stroke: var(--color-electric); stroke-width: 1.5; } .spark [data-spark-fill] { fill: color-mix(in srgb, var(--color-electric) 12%, transparent); }
   [data-tone="off"] .spark [data-spark] { stroke: color-mix(in srgb, var(--color-ice) 16%, transparent); }
-  @container card (min-height: 350px) { .spark { display: block; } }
+  @container card (min-height: 21.875rem) { .spark { display: block; } }
   .tiles { @apply grid w-full grid-cols-3 gap-1.5; }
   .tiles > div { @apply min-w-0 rounded-lg bg-ice/[0.045] px-1.5 py-1.5; }
-  .tiles dt { @apply truncate text-[11px] text-mist; } .tiles dd { @apply mt-px truncate font-mono text-[13px] font-semibold tracking-[-0.02em] text-ice tabular-nums; }
-  @container card (max-height: 285px) { .tiles { display: none; } }
-  @container card (max-width: 215px) { .tiles { grid-template-columns: 0.8fr 1.4fr 0.7fr; gap: 0.25rem; } .tiles > div { padding-inline: 0.25rem; } }
+  .tiles dt { @apply truncate text-[0.6875rem] text-mist; } .tiles dd { @apply mt-px truncate font-mono text-[0.8125rem] font-semibold tracking-[-0.02em] text-ice tabular-nums; }
+  @container card (max-height: 17.8125rem) { .tiles { display: none; } }
+  @container card (max-width: 13.4375rem) { .tiles { grid-template-columns: 0.8fr 1.4fr 0.7fr; gap: 0.25rem; } .tiles > div { padding-inline: 0.25rem; } }
 
   /* Processing progress */
   .card[data-card="prog"] .card-fill { @apply flex flex-col justify-between gap-3 overflow-y-auto px-3.5 pt-3.5 pb-4; }
   .card[data-card="prog"] .card-fill[hidden] { display: none; }
   .big-figure { @apply text-5xl leading-none font-bold tracking-[-0.025em] text-ice tabular-nums [font-stretch:112%]; } .big-unit { @apply ml-0.5 text-xl font-medium tracking-normal text-mist; }
-  .big-note { @apply mt-1.5 text-[13px] text-foam; }
-  .bars { @apply grid gap-3; } .bars p { @apply mb-1.5 flex items-baseline justify-between gap-2 text-[13px] whitespace-nowrap text-foam; } .bar-value { @apply truncate text-xs text-mist tabular-nums; }
+  .big-note { @apply mt-1.5 text-[0.8125rem] text-foam; }
+  .bars { @apply grid gap-3; } .bars p { @apply mb-1.5 flex items-baseline justify-between gap-2 text-[0.8125rem] whitespace-nowrap text-foam; } .bar-value { @apply truncate text-xs text-mist tabular-nums; }
   .bars .progress { @apply h-1; } .bars .progress[data-tone="done"] > span { @apply bg-ok-mark/55; }
   .bars .is-idle p { @apply text-mist; }
   /* The one that is running leads; the finished ones step back */
   .bars .is-busy p { @apply font-semibold text-ice; } .bars .is-busy .bar-value { @apply font-semibold text-info; }
   .bars .is-busy .progress { @apply h-1.5; } .bars .is-busy .progress > span { @apply bg-info; }
-  @container card (max-height: 300px) { .bars { gap: 0.5rem; } .bars p { margin-bottom: 0.25rem; } .big-figure { font-size: 2rem; } }
-  @container card (max-height: 285px) { .card[data-card="prog"] .card-fill { padding-block: 0.625rem; gap: 0.5rem; } .card[data-card="prog"] .card-fill > div { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; } .big-figure { font-size: 1.625rem; } .big-note { margin: 0; font-size: 0.75rem; } }
-  @container card (min-width: 420px) { .card[data-card="prog"] .card-fill { flex-direction: row; align-items: center; gap: 2rem; } .bars { flex: 1; } }
+  @container card (max-height: 18.75rem) { .bars { gap: 0.5rem; } .bars p { margin-bottom: 0.25rem; } .big-figure { font-size: 2rem; } }
+  @container card (max-height: 17.8125rem) { .card[data-card="prog"] .card-fill { padding-block: 0.625rem; gap: 0.5rem; } .card[data-card="prog"] .card-fill > div { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; } .big-figure { font-size: 1.625rem; } .big-note { margin: 0; font-size: 0.75rem; } }
+  @container card (min-width: 26.25rem) { .card[data-card="prog"] .card-fill { flex-direction: row; align-items: center; gap: 2rem; } .bars { flex: 1; } }
 
   /* Processes */
   .proc { @apply relative flex items-center gap-2 border-b border-ice/[0.06] pr-3 transition-colors last:border-b-0 light:border-ice/[0.09]; }
   .proc:has(.proc-main:enabled):hover { @apply bg-ice/[0.03]; } .proc.is-busy { @apply bg-info/[0.07]; } .proc.is-on { @apply bg-sea/[0.12] light:bg-sea/[0.07]; }
   .proc-main { @apply min-w-0 flex-1 py-3 pl-3.5 text-left outline-none enabled:cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-electric; }
-  .proc-name { @apply block truncate text-[13px] font-medium text-foam; } .proc-sub { @apply mt-0.5 block truncate text-xs text-mist; }
+  .proc-name { @apply block truncate text-[0.8125rem] font-medium text-foam; } .proc-sub { @apply mt-0.5 block truncate text-xs text-mist; }
   .proc.is-busy .proc-name { @apply font-semibold text-ice; }
-  @container card (max-height: 285px) { .proc-main { padding-block: 0.4375rem; } }
-  @container card (max-width: 235px) { .proc-main { padding-left: 0.75rem; } .proc-name { font-size: 12px; } }
-  .proc-state { @apply inline-flex shrink-0 items-center gap-1.5 text-xs font-medium tabular-nums; } .proc-state.is-busy { @apply text-[15px] font-[650] text-info; }
+  @container card (max-height: 17.8125rem) { .proc-main { padding-block: 0.4375rem; } }
+  @container card (max-width: 14.6875rem) { .proc-main { padding-left: 0.75rem; } .proc-name { font-size: 0.75rem; } }
+  .proc-state { @apply inline-flex shrink-0 items-center gap-1.5 text-xs font-medium tabular-nums; } .proc-state.is-busy { @apply text-[0.9375rem] font-[650] text-info; }
 
   /* AI QC log */
   .log-bar { @apply grid shrink-0 gap-2 border-b border-ice/[0.07] px-3 py-2.5 light:border-ice/[0.09]; } .log-bar[hidden] { display: none; }
-  .log-select { @apply h-9 cursor-pointer appearance-none bg-no-repeat pr-8 text-[13px]; background-position: right 0.65rem center; background-size: 1rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238CA3B3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+  .log-select { @apply h-9 cursor-pointer appearance-none bg-no-repeat pr-8 text-[0.8125rem]; background-position: right 0.65rem center; background-size: 1rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238CA3B3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
   .log-chips { @apply flex flex-wrap gap-1.5; } .log-chips .chip { @apply h-7 px-2.5 text-xs; }
   .entry { @apply grid grid-cols-[1.25rem_1fr] gap-x-2 px-3.5 py-2.5; } .entry + .entry { @apply border-t border-ice/[0.05] light:border-ice/[0.08]; }
   .entry-mark { @apply mt-px grid h-4 place-items-center text-ice/30; } .entry-mark:empty::before { content: ""; @apply size-1.5 rounded-full bg-current; }
   .entry[data-type="alert"] .entry-mark { @apply text-warn; } .entry[data-type="result"] .entry-mark { @apply text-electric light:text-sea; }
-  .entry-text { @apply text-[13px] leading-snug text-pretty text-foam; }
+  .entry-text { @apply text-[0.8125rem] leading-snug text-pretty text-foam; }
   /* An alert asks for a person, a result is worth reading, the rest is a record */
   .entry[data-type="alert"] { @apply bg-[rgb(180_83_9/0.2)] light:bg-warn/[0.06]; } .entry[data-type="alert"] .entry-text { @apply font-semibold text-ice; }
   .entry[data-type="result"] .entry-text { @apply font-medium text-ice; }
-  .entry[data-type="info"] { @apply py-2; } .entry[data-type="info"] .entry-text { @apply text-[12.5px] text-mist; }
-  .entry-meta { @apply mt-1 flex flex-wrap items-center gap-x-2.5 text-[11.5px] text-mist; } .entry-place { @apply text-foam no-underline hover:text-electric light:text-foam light:hover:text-sea; } .entry-meta time { @apply font-mono text-[11px]; } .entry-place { @apply ml-auto inline-flex items-center gap-1; }
+  .entry[data-type="info"] { @apply py-2; } .entry[data-type="info"] .entry-text { @apply text-[0.78125rem] text-mist; }
+  .entry-meta { @apply mt-1 flex flex-wrap items-center gap-x-2.5 text-[0.71875rem] text-mist; } .entry-place { @apply text-foam no-underline hover:text-electric light:text-foam light:hover:text-sea; } .entry-meta time { @apply font-mono text-[0.6875rem]; } .entry-place { @apply ml-auto inline-flex items-center gap-1; }
   .entry[data-fresh] { animation: entry-in 0.5s ease-out; }
 
   /* Layers */
   .layer { @apply flex items-center gap-2 rounded-lg px-1.5 py-1.5; } .layer.is-off p { @apply text-mist; } .layer-name { @apply min-w-0 flex-1; }
-  @container card (max-width: 330px) { .layer { flex-wrap: wrap; } .layer-name { flex-basis: calc(100% - 3rem); } .layer > .pill { margin: -0.125rem 0 0.25rem 2.25rem; } }   /* narrow: the pill goes under the name */
+  @container card (max-width: 20.625rem) { .layer { flex-wrap: wrap; } .layer-name { flex-basis: calc(100% - 3rem); } .layer > .pill { margin: -0.125rem 0 0.25rem 2.25rem; } }   /* narrow: the pill goes under the name */
   .opacity { @apply mx-3.5 mt-2 mb-3.5 grid grid-cols-[auto_1fr_3rem] items-center gap-3 border-t border-ice/[0.07] pt-3 text-xs text-ice/65 light:text-ice/75; } .opacity output { @apply text-right text-ice; }
 
   @keyframes card-in { from { opacity: 0; } }
@@ -846,8 +848,19 @@
   .conf-range { margin-bottom: -7px; }
 }
 
-/* High contrast (Windows): colours are replaced there, so what shows a state by its fill alone keeps its own, and buttons get an edge */
+/* High contrast (Windows): the person's own colours replace these, on a black or a white ground, whichever mode the page is in.
+   What shows a state by its fill alone keeps that fill, with an edge that can be seen on both; what is chosen or on takes the
+   highlight colour; drawings that are ink on the page take the colour of the text. */
 @media (forced-colors: active) {
-  .tick, .switch, .toggle, .progress, .range, .conf-range, .state-mark, .live-dot, .project-ring, .gauge, .spark, .mode-switch, .segmented { forced-color-adjust: none; }
+  .switch, .toggle, .progress, .range, .conf-range, .state-mark, .live-dot { forced-color-adjust: none; }
+  .switch, .toggle, .progress, .range, .conf-range { box-shadow: 0 0 0 1px CanvasText; }
   .btn { border: 1px solid ButtonText; }
+  .tick { border-color: CanvasText; } .tick:not(.is-on) > svg { visibility: hidden; }
+  .tick.is-on, .board-tools > button.is-on, .mode-switch > [aria-pressed="true"], .segmented > :is([aria-pressed="true"], [aria-checked="true"]), .chip[aria-pressed="true"], .map-tool[aria-pressed="true"] {
+    forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText;
+  }
+  .gauge path[data-seg]:not(.is-on) { stroke: color-mix(in srgb, CanvasText 28%, Canvas); } .gauge .needle { stroke: CanvasText; } .gauge .hub { fill: CanvasText; }
+  .spark [data-spark] { stroke: CanvasText; }
 }
+@media (forced-colors: active) and (prefers-color-scheme: light) { .logo-for-dark { display: none; } .logo-for-light { display: block; } }
+@media (forced-colors: active) and (prefers-color-scheme: dark) { [data-color-mode] .logo-for-dark { display: block; } [data-color-mode] .logo-for-light { display: none; } }

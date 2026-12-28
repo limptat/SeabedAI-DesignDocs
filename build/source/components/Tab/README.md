@@ -12,7 +12,7 @@ Views of the same thing: a target's Sonar, Mosaic and Audit trail. Not for page 
 <div role="tablist" aria-label="Target" class="flex gap-5 border-b border-ice/[0.07] px-4">
   <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="target-sonar">Sonar</button>
   <button type="button" role="tab" class="tab" aria-selected="true" aria-controls="target-audit">
-    Audit trail <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[11px]">14</span>
+    Audit trail <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[0.6875rem]">14</span>
   </button>
 </div>
 <div id="target-audit" role="tabpanel">…</div>

@@ -151,6 +151,11 @@
     $$('.doc-sec h2', page).forEach((h) => tocObserver.observe(h));
   }
 
+  // A table wider than the page scrolls sideways: only then can the keyboard stop on it
+  function wideTables() { if (current) $$('.table-wrap', current).forEach((t) => { if (t.scrollWidth > t.clientWidth + 1) t.tabIndex = 0; else t.removeAttribute('tabindex'); }); }
+  let settle = 0;
+  window.addEventListener('resize', () => { clearTimeout(settle); settle = setTimeout(wideTables, 150); });
+
   function show(id, fromNav) {
     let target = id ? document.getElementById(id) : null;
     let page = target ? (target.matches('[data-page]') ? target : target.closest('[data-page]')) : null;
@@ -164,6 +169,7 @@
       $('[data-crumb-page]').textContent = page.dataset.title;
       document.title = page.dataset.title + ' · SeabedAI Design Docs';
       setupToc(page);
+      wideTables();
       const sideLink = navLinks.find((a) => a.dataset.nav === page.id);
       if (sideLink) sideLink.scrollIntoView({ block: 'nearest' });
     }

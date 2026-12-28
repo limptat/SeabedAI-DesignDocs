@@ -14,7 +14,7 @@ The account button at the right of the app header, and the menu it opens with wh
   </button>
   <div id="user-menu" class="menu absolute top-full right-0 z-50 mt-2 w-64" role="menu" aria-label="Account" tabindex="-1" hidden>
     <div class="flex items-center gap-3 px-4 py-3.5">
-      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sea text-[11px] font-semibold text-white" aria-hidden="true">AR</span>
+      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sea text-[0.6875rem] font-semibold text-white" aria-hidden="true">AR</span>
       <div class="min-w-0"><p class="person truncate text-sm font-semibold">Aisha Rahman</p><p class="text-xs text-ice/55">Signed in</p></div>
     </div>
     <div class="h-px bg-ice/[0.08]" role="separator"></div>

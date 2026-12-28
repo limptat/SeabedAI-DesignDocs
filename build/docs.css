@@ -156,6 +156,7 @@ main { min-width: 0; outline: none; }
 
 /* Tables */
 .table-wrap { position: relative; overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--color-trench); }
+.table-wrap:focus-visible { outline: 2px solid var(--color-electric); outline-offset: 2px; }
 .table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
 .table-wrap th, .table-wrap td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; color: var(--muted); }
 .table-wrap th { color: var(--color-ice); font-weight: 400; }
@@ -341,6 +342,7 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
   .search-btn .kbd, .version { display: none; }
   .search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* only the icon shows; a screen reader still reads the name */
   .brand-name { display: none; }
+  .brand, .brand img { min-width: 0; } .topbar-inner > :not(.brand) { flex-shrink: 0; }   /* with larger text on a small phone the logo gives way, not the buttons */
   .families, .cards, .type-row, .pager { grid-template-columns: minmax(0, 1fr); }
   .hero-art { grid-template-columns: minmax(0, 1fr); }
   .hero-art svg { grid-column: 1; grid-row: 1; }

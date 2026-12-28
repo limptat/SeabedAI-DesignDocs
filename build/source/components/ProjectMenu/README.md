@@ -12,7 +12,7 @@ Once, at the left of the dashboard's bar, where the family's other products have
 <button type="button" class="project-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="projects">
   <span class="project-ring is-running" data-tone="ok" style="--done: 77">
     <svg viewBox="0 0 40 40" fill="none" stroke-width="3" aria-hidden="true">…the outline of the tile, twice: the track, and the part that is done (pathLength="100")…</svg>
-    <span><svg class="size-[14px]" …>…pin…</svg></span>
+    <span><svg class="size-3.5" …>…pin…</svg></span>
   </span>
   <span class="min-w-0">
     <span class="project-name"><span class="sr-only">Project:</span><span class="truncate">Sandakan Harbour</span>

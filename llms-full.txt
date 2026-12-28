@@ -69,6 +69,7 @@ This file is for Claude and other AI coding tools: everything in SeabedAI Design
 - UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. Paragraphs of explanation take line height 1.625.
 - A note (information that isn't an action: who does something when it isn't you, when something becomes available, a short hint) starts with **Note:** and stays in the caption size and colour (`.note`; the word *Note:* in `.note-label`, medium weight).
 - Mono values are never truncated silently: wrap keys with `break-all` or truncate with a copy button next to them.
+- **Text follows the browser's text size.** Set type, and the height of what holds it, in `rem` or with Tailwind's steps, never in px: someone who sets larger text then gets a page where everything grew, not half of it. The sizes here are given in px at the normal size (16px = `1rem`). Check a new screen at 125% and 150%.
 
 ### Space, size and shape
 
@@ -76,7 +77,7 @@ This file is for Claude and other AI coding tools: everything in SeabedAI Design
 - Controls share fixed heights: `size-control` 40px for buttons, fields, value boxes and tabs; `size-control-sm` 32px in dense toolbars; `size-control-lg` 48px for the one main action of a form or an empty state, and the login fields. The app header is `size-header`, 64px.
 - Panels pad `space-5`; dialogs `space-6`. Pages use a `space-4` gutter on phones and `space-6` from 1024px.
 - Corners grow with the size of the surface: `radius-md` small controls, tooltips and detection labels, `radius-lg` buttons and fields, `radius-xl` menus and toasts, `radius-2xl` panels and dialogs, `radius-full` pills, toggles, avatars and dots.
-- The layout works from 320px wide. The dashboard is built for large screens: its board fills the window from 1130px, goes two and three cards abreast from 680px, and is one column on a phone.
+- The layout works from 320px wide. The dashboard is built for large screens: its board fills the window from 1130px, goes two and three cards abreast from 680px, and is one column on a phone. Those widths grow with the browser's text size too.
 
 ### Surfaces and elevation
 
@@ -98,6 +99,7 @@ This file is for Claude and other AI coding tools: everything in SeabedAI Design
 - **Empty**: says what will be here and gives the one thing to do about it. Only the card with the next step has a primary button.
 - **Gone with the click**: when a button goes away with what it starts (*Run*, *New project*), move the focus to the next sensible control in the same place. Never let it fall back to the top of the page.
 - **Dragging**: the card lifts, with a `color-electric` border and a deep shadow; a dashed outline shows where it will land.
+- **High contrast** (Windows): the person's own colours replace these, on a black or a white ground. What is chosen or on takes the highlight colour, bars and state marks keep their own with an edge round them, buttons get an outline, and the logo takes the version for that ground. The stylesheet does this for the shared classes; a drawing of your own needs `CanvasText` where it is ink on the page.
 - **AI proposes, specialists approve**: a candidate AI has picked and no one has checked says so in words, in `color-electric` (*Suggested: boulder, 1.4 m*); an approved one gets a `color-ok` tick and who approved it (*Approved by the geophysicist*). Only approved results are released.
 
 ### The dashboard
@@ -185,19 +187,19 @@ Dark is the default mode. Names match the Tailwind v4 theme in `tailwind/styles.
 | `type-title-xl` | 20px / 28px / 600 | `text-xl font-semibold` | Heading of a main work area. |
 | `type-title-lg` | 18px / 28px / 600 | `text-lg font-semibold` | Dialog titles, state headings, target names on cards. |
 | `type-title` | 16px / 24px / 600 | `text-base font-semibold` | `.panel-title`: panel and step headings. The project's name in the dashboard's bar is the same size at 650. |
-| `type-card-title` | 15px / 1.5 / 650 / -0.005em | `text-[15px] font-[650] tracking-[-0.005em]` | `.card-title`: the cards on the dashboard. |
+| `type-card-title` | 15px / 1.5 / 650 / -0.005em | `text-[0.9375rem] font-[650] tracking-[-0.005em]` | `.card-title`: the cards on the dashboard. |
 | `type-figure` | 48px / 1 / 700 / -0.025em / width 112% | `text-5xl leading-none font-bold tracking-[-0.025em] [font-stretch:112%]` | `.big-figure`: the one large figure on a card, at font-stretch 112%. Its unit is 20px in `color-mist`. |
-| `type-figure-word` | 22px / 1.25 / 700 / -0.01em / width 112% | `text-[22px] leading-tight font-bold tracking-[-0.01em] [font-stretch:112%]` | `.gauge-word`: a quality said in one word, at font-stretch 112%. |
+| `type-figure-word` | 22px / 1.25 / 700 / -0.01em / width 112% | `text-[1.375rem] leading-tight font-bold tracking-[-0.01em] [font-stretch:112%]` | `.gauge-word`: a quality said in one word, at font-stretch 112%. |
 | `type-lead` | 18px / 1.625 / 400 | `text-lg leading-relaxed sm:text-xl` | Intro on the login panel, 20px from 640px wide; `color-ice` at 70%. |
 | `type-body-lg` | 16px / 1.625 / 400 | `text-base leading-relaxed` | Paragraph under a page title, `color-ice` at 65%. |
 | `type-body` | 14px / 20px / 400 | `text-sm` | Default UI text: fields, list rows, menu items (500), toasts. Explanatory paragraphs in panels and dialogs use line height 1.625. |
 | `type-button` | 14px / 20px / 600 | `text-sm font-semibold` | `.btn` labels; `.btn-sm` is 13px, `.btn-lg` 16px. |
-| `type-label` | 13px / 1.5 / 500 | `text-[13px] font-medium` | `.field-label`, `.pill` text, `.btn-sm` labels. |
+| `type-label` | 13px / 1.5 / 500 | `text-[0.8125rem] font-medium` | `.field-label`, `.pill` text, `.btn-sm` labels. |
 | `type-caption` | 12px / 16px / 400 | `text-xs` | Stat labels (`.eyebrow-stat`), definition labels in the account menu, tooltip text (500). |
-| `type-micro` | 11px / 1.5 / 500 | `text-[11px] font-medium` | Toggle labels (`.toggle`). |
-| `type-mono` | 13px / 1.5 / 400 | `font-mono text-[13px]` | Read-only values in `.value-box`: survey and line IDs, API keys, file names. |
+| `type-micro` | 11px / 1.5 / 500 | `text-[0.6875rem] font-medium` | Toggle labels (`.toggle`). |
+| `type-mono` | 13px / 1.5 / 400 | `font-mono text-[0.8125rem]` | Read-only values in `.value-box`: survey and line IDs, API keys, file names. |
 | `type-mono-data` | 18px / 28px / 400 | `font-mono text-lg` | Large counters and readouts (targets found, approved, area surveyed): `color-electric` in dark mode, `color-signature` in light. |
-| `type-mono-overlay` | 11px / 1.5 / 400 | `font-mono text-[11px] sm:text-xs` | Detection labels and measurements on the seabed: target name and confidence, survey lines, scale bars. |
+| `type-mono-overlay` | 11px / 1.5 / 400 | `font-mono text-[0.6875rem] sm:text-xs` | Detection labels and measurements on the seabed: target name and confidence, survey lines, scale bars. |
 
 ### Spacing
 
@@ -404,7 +406,7 @@ Views of the same thing: a target's Sonar, Mosaic and Audit trail. Not for page 
 <div role="tablist" aria-label="Target" class="flex gap-5 border-b border-ice/[0.07] px-4">
   <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="target-sonar">Sonar</button>
   <button type="button" role="tab" class="tab" aria-selected="true" aria-controls="target-audit">
-    Audit trail <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[11px]">14</span>
+    Audit trail <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[0.6875rem]">14</span>
   </button>
 </div>
 <div id="target-audit" role="tabpanel">…</div>
@@ -592,7 +594,7 @@ The account button at the right of the app header, and the menu it opens with wh
   </button>
   <div id="user-menu" class="menu absolute top-full right-0 z-50 mt-2 w-64" role="menu" aria-label="Account" tabindex="-1" hidden>
     <div class="flex items-center gap-3 px-4 py-3.5">
-      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sea text-[11px] font-semibold text-white" aria-hidden="true">AR</span>
+      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sea text-[0.6875rem] font-semibold text-white" aria-hidden="true">AR</span>
       <div class="min-w-0"><p class="person truncate text-sm font-semibold">Aisha Rahman</p><p class="text-xs text-ice/55">Signed in</p></div>
     </div>
     <div class="h-px bg-ice/[0.08]" role="separator"></div>
@@ -721,7 +723,7 @@ A layer whose colours carry meaning shows a key under its row while it is on, in
 ```html
 <div class="ml-[1.375rem] border-l border-ice/10 py-1 pr-2 pl-3" aria-label="Depth key">
   <span class="block h-1.5 rounded-full" style="background:linear-gradient(90deg, #00CCFF, #026BE3, #00338F)"></span>
-  <span class="mt-1 flex justify-between font-mono text-[11px] text-ice/55"><span>−68 m</span><span>−85 m</span><span>−103 m</span></span>
+  <span class="mt-1 flex justify-between font-mono text-[0.6875rem] text-ice/55"><span>−68 m</span><span>−85 m</span><span>−103 m</span></span>
 </div>
 ```
 
@@ -934,7 +936,7 @@ Once, at the left of the dashboard's bar, where the family's other products have
 <button type="button" class="project-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="projects">
   <span class="project-ring is-running" data-tone="ok" style="--done: 77">
     <svg viewBox="0 0 40 40" fill="none" stroke-width="3" aria-hidden="true">…the outline of the tile, twice: the track, and the part that is done (pathLength="100")…</svg>
-    <span><svg class="size-[14px]" …>…pin…</svg></span>
+    <span><svg class="size-3.5" …>…pin…</svg></span>
   </span>
   <span class="min-w-0">
     <span class="project-name"><span class="sr-only">Project:</span><span class="truncate">Sandakan Harbour</span>

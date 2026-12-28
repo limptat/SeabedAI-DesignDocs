@@ -34,7 +34,7 @@ A layer whose colours carry meaning shows a key under its row while it is on, in
 ```html
 <div class="ml-[1.375rem] border-l border-ice/10 py-1 pr-2 pl-3" aria-label="Depth key">
   <span class="block h-1.5 rounded-full" style="background:linear-gradient(90deg, #00CCFF, #026BE3, #00338F)"></span>
-  <span class="mt-1 flex justify-between font-mono text-[11px] text-ice/55"><span>−68 m</span><span>−85 m</span><span>−103 m</span></span>
+  <span class="mt-1 flex justify-between font-mono text-[0.6875rem] text-ice/55"><span>−68 m</span><span>−85 m</span><span>−103 m</span></span>
 </div>
 ```
 
