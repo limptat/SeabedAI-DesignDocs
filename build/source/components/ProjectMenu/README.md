@@ -4,7 +4,7 @@ The project you are in is the title of the dashboard: its name, and under it wha
 
 ## When to use
 
-Once, at the left of the dashboard's bar, where the family's other products have their navigation.
+Once, at the left of the dashboard's bar, in the place a navigation would have.
 
 ## Markup
 

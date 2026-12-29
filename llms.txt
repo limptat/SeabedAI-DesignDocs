@@ -1,6 +1,6 @@
 # SeabedAI Design Kit
 
-> Design tokens, components and guidelines for building SeabedAI screens. SeabedAI is ASH's Interpret product: AI interpretation of side-scan, sub-bottom and multibeam survey data, released only after specialists approve it, with evidence and confidence on every result.
+> Design tokens, components and guidelines for building SeabedAI screens. SeabedAI is seabed intelligence from every survey line: AI interprets side-scan, sub-bottom and multibeam data, and nothing is released until specialists approve it, with evidence and confidence on every result.
 
 Build SeabedAI screens with the component classes and tokens in `tailwind/styles.css` (Tailwind CSS v4) or `css/seabedai.css` (plain CSS). Never invent colours, fonts or sizes: use the tokens. Dark mode is the default; light mode is the same tokens under `data-color-mode="light"`. Icons come from Lucide (ISC License); the fonts are Archivo and JetBrains Mono (SIL Open Font License 1.1).
 

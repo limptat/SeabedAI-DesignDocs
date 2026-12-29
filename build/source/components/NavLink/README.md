@@ -4,7 +4,7 @@ The main navigation in the app header: full-height links, the current page in fu
 
 ## When to use
 
-SeabedAI is one screen, the dashboard, and has no navigation, so nothing uses this yet. It is here for the day there are more pages, and it is the same as AIROV's and Smart GeoRisk's: only for the top-level product areas, with short labels at every width. For switching views inside a page, use **Tab**.
+SeabedAI is one screen, the dashboard, and has no navigation, so nothing uses this yet. It is here for the day there are more pages: only for the top-level product areas, with short labels at every width. For switching views inside a page, use **Tab**.
 
 ## Markup
 

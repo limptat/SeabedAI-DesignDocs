@@ -1,11 +1,13 @@
 # SeabedAI guidelines
 
-SeabedAI is ASH's Interpret product: AI interpretation of side-scan, sub-bottom and multibeam survey data, released only after specialists approve it, with evidence and confidence on every result.
+SeabedAI is seabed intelligence from every survey line: AI interprets side-scan, sub-bottom and multibeam data, and nothing is released until specialists approve it, with evidence and confidence on every result.
 
 - **Name:** SeabedAI
 - **Tagline:** Know what lies below
-- **Look:** The seabed floor: rippled sand in fine lines fading into deep water, light from the surface drifting slowly across it, and the sand now and then lifting over something hidden beneath it
 - **Line:** Seabed intelligence from every survey line
+- **Field:** Seabed survey: survey data, read by AI and validated by specialists
+- **Company:** An independent product, developed and owned by ASH
+- **Look:** The seabed floor: rippled sand in fine lines fading into deep water, light from the surface drifting slowly across it, and the sand now and then lifting over something hidden beneath it
 - **Personality:** Observant, precise, calm, trustworthy, technical
 - **Modes:** Dark by default, with a light mode for bright rooms and printed charts
 
@@ -32,7 +34,7 @@ SeabedAI is ASH's Interpret product: AI interpretation of side-scan, sub-bottom 
 
 ## Type
 
-- Two families, the same as AIROV and Smart GeoRisk: **Archivo** (`--font-sans`) for everything, **JetBrains Mono** (`--font-mono`) for machine values: IDs, keys, file names (*SSS_L07.xtf*), survey lines (*Line 7*), detection labels (*Boulder 92%*), coordinates and measurements. Both are variable fonts in `fonts/`.
+- Two families: **Archivo** (`--font-sans`) for everything, **JetBrains Mono** (`--font-mono`) for machine values: IDs, keys, file names (*SSS_L07.xtf*), survey lines (*Line 7*), detection labels (*Boulder 92%*), coordinates and measurements. Both are variable fonts in `fonts/`.
 - Archivo's width axis gives headlines their presence: set `type-display` at `font-stretch: 125%`, and `type-page-title`, `type-brand-title` and the large figures (`type-figure`, `type-figure-word`) at 112%. Everything else stays at 100%.
 - Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings, 650 for card titles and the project's name, 700 for the one large figure on a card.
 - Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
@@ -74,7 +76,7 @@ SeabedAI is ASH's Interpret product: AI interpretation of side-scan, sub-bottom 
 
 ## The dashboard
 
-- **One bar, one board.** The project is the title of the page. There is no navigation, because there is nowhere else to go. The bar is the one AIROV and Smart GeoRisk have, 64px. On the left the project, with what is running and how far it is under its name; on the right the *View* menu (which mosaics and which cards show), fit, reset and lock, the colour mode and the account.
+- **One bar, one board.** The project is the title of the page. There is no navigation, because there is nowhere else to go. The bar is 64px. On the left the project, with what is running and how far it is under its name; on the right the *View* menu (which mosaics and which cards show), fit, reset and lock, the colour mode and the account.
 - **Nine cards**: vessel position, side-scan mosaic, sub-bottom profiler, magnetometer, positioning quality, processing progress, processes, AI QC log and layers (hidden at first). Each is built the same way: its header, what it shows, and a strip with the facts about it. Nothing covers the data that can sit beside it.
 - **The top row is what is happening on the seabed**, with the mosaic the widest. The row under it is how the survey is going. The log runs down the side.
 - **Three inks, three weights.** `color-ice`, semibold: the project, card titles, figures, and what needs you (alerts, the running process). `color-foam`, medium: names, controls, results. `color-mist`, regular: labels, units, times and tags.
@@ -91,7 +93,7 @@ SeabedAI is ASH's Interpret product: AI interpretation of side-scan, sub-bottom 
 ## The seabed floor
 
 - The login page's brand panel is the solid ground at the bottom of the sea, seen from just above it: sand ripples in fine lines, in perspective, following the gentle rise and fall of the ground, from the bottom of the panel up to just below the logo, where they fade into deep water. It is SeabedAI's brand moment; don't reuse it as a background inside the app.
-- It is subtle, like the AIROV and Smart GeoRisk panels. Light from the surface drifts slowly over the floor as caustics, and the ripple crests glint where it crosses them; a few flakes of marine snow sink through the water.
+- It is subtle. Light from the surface drifts slowly over the floor as caustics, and the ripple crests glint where it crosses them; a few flakes of marine snow sink through the water.
 - **What lies below.** Every few seconds, somewhere on the floor, the sand lifts over something hidden beneath it. The ripples themselves rise and drape over its shape, finer lines appear between them, softly lit, a light passes over, and it settles back flat while another rises somewhere else: a knoll, a ridge (a buried pipeline), a pair of mounds, a hull, a pockmark. It is the tagline as a picture. Nothing is laid on top of the floor: no labels, boxes, scan lines or markers. The shapes stay low and slow, and keep clear of the logo and the words.
 - Nothing hurries and nothing flashes: it sits behind the headline.
 - Its colours are the `--floor-*` values in the stylesheet: the ripple lines in `color-ice` at night and Signature Blue by day, both faint; the glint and the light on what rises in Electric Cyan at night and Sea Blue by day. The floor and what rises from it are the same on every visit. In dark mode the panel is deep ocean blue, `#0B4F79` under the light from the surface down to `color-deep` at the near floor, beside the darker `color-trench` of the sign-in side; in light mode it stays on `color-abyss`.

@@ -14,13 +14,13 @@ TODAY = datetime.date.today().isoformat()
 # ── Colour ── (name, dark, light, usage)  — order as in src/styles.css
 COLORS = [
     ("color-signature", "#00338f", "#00338f",
-     "ASH Signature Blue, shared with AIROV and Smart GeoRisk: large brand moments, the ripple lines on the login's seabed floor by day, and in light mode people's names and large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.5:1 on `color-trench`)."),
+     "ASH Signature Blue: large brand moments, the ripple lines on the login's seabed floor by day, and in light mode people's names and large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.5:1 on `color-trench`)."),
     ("color-sea", "#026be3", "#026be3",
      "Sea Blue, *AI* in the SeabedAI wordmark. Fills of primary buttons (white label, 4.98:1), the chosen side of `.segmented`, ticked boxes, avatars and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the light glinting on the login's seabed floor by day. Not text in dark mode (3.5:1)."),
     ("color-electric", "#00ccff", "#0079a8",
      "Electric Cyan, *Seabed* in the wordmark. Focus outline on every control, selection, the current-page underline in dark mode, signal text, the icons of the dashboard's cards, and AI on the seabed: the light glinting on the login floor and on what rises from it, detection boxes and their labels, the traced pipeline. As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.40:1, so use it there only at 24px or larger."),
     ("color-aqua", "#45d6c5", "#00857a",
-     "Aqua Teal, an ASH brand colour shared with AIROV and Smart GeoRisk. A brand colour only: never a status. Done, approved and healthy are `color-ok`. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light); in light mode it misses 4.5:1 on `color-abyss` (4.08), so keep it off the page ground there."),
+     "Aqua Teal, an ASH brand colour. A brand colour only: never a status. Done, approved and healthy are `color-ok`. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light); in light mode it misses 4.5:1 on `color-abyss` (4.08), so keep it off the page ground there."),
     ("color-ice", "#e8f2f6", "#0a1a25",
      "Near-white in dark mode, deep-water navy in light: the text and icon colour on `color-abyss`, `color-trench` and `color-hull` (≥13.3:1 in both modes). At low opacity it draws every hairline (7–15%) and tint (3–10%). Secondary text is this at 55–80%."),
     ("color-foam", "#b4c8d4", "#33495a",

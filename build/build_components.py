@@ -85,7 +85,7 @@ Buttons start, confirm and cancel things; `.btn` plus one colour variant and, if
 
 ## The consumer provides
 
-A verb-first label in sentence case, an optional 16px icon (20px in `btn-lg`) before it, and `type="button"` unless it submits a form. Icon-only buttons need `aria-label` and `data-tip`. Toggle-style ghost buttons use `aria-pressed`; add `aria-pressed:bg-ice/10 aria-pressed:text-ice` for the pressed look, as AIROV and Smart GeoRisk do.
+A verb-first label in sentence case, an optional 16px icon (20px in `btn-lg`) before it, and `type="button"` unless it submits a form. Icon-only buttons need `aria-label` and `data-tip`. Toggle-style ghost buttons use `aria-pressed`; add `aria-pressed:bg-ice/10 aria-pressed:text-ice` for the pressed look.
 
 ## States
 
@@ -357,7 +357,7 @@ The main navigation in the app header: full-height links, the current page in fu
 
 ## When to use
 
-SeabedAI is one screen, the dashboard, and has no navigation, so nothing uses this yet. It is here for the day there are more pages, and it is the same as AIROV's and Smart GeoRisk's: only for the top-level product areas, with short labels at every width. For switching views inside a page, use **Tab**.
+SeabedAI is one screen, the dashboard, and has no navigation, so nothing uses this yet. It is here for the day there are more pages: only for the top-level product areas, with short labels at every width. For switching views inside a page, use **Tab**.
 
 ## Markup
 
@@ -1072,7 +1072,7 @@ The project you are in is the title of the dashboard: its name, and under it wha
 
 ## When to use
 
-Once, at the left of the dashboard's bar, where the family's other products have their navigation.
+Once, at the left of the dashboard's bar, in the place a navigation would have.
 
 ## Markup
 
